@@ -45,6 +45,9 @@ import { puzzleDate } from "./text.js";
   export const DATE_NUMBERED = INDEX.dateNumbered || {};
   export const isDateNumbered = (p) => Object.hasOwn(DATE_NUMBERED, p.series) && !!p.date;
 
+  // The puzzles whose printed number another puzzle holds, each with that number (tools/series.py printedTwice).
+  const PRINTED_TWICE = INDEX.printedTwice || {};
+
   // What a solver reads instead of the stored number. Must agree character for character with display_number() in
   // tools/series.py, which writes the archive pages (tests/test_date_numbers.py).
   export function displayNumber(p) {
@@ -52,7 +55,7 @@ import { puzzleDate } from "./text.js";
     if (b) return b.row.volume == null ? `${b.row.shelf} No ${b.position}`
                                         : `${b.row.shelf} ${b.row.volume} No ${b.position}`;
     if (isDateNumbered(p)) return puzzleDate(p).shortWords;
-    return `No ${Number(p.number).toLocaleString("en-GB")}`;
+    return `No ${Number(PRINTED_TWICE[`${p.series}-${p.number}`] || p.number).toLocaleString("en-GB")}`;
   }
 
   // Every id this puzzle has had. Mirrors legacy_ids() in tools/series.py. A book answers to "penguin-5018" and

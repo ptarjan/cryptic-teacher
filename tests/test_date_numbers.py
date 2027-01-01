@@ -119,6 +119,25 @@ def section1():
           and not D.order_flags(day, "canberra-900577", below, above)
           and not D.order_flags(day, "canberra-900527", None, (second, day, "canberra-900577"))
           and bool(D.order_flags(day, "canberra-900528", below, above)))
+    # A number the paper printed over two puzzles (series.py printedTwice): the second shows the printed number,
+    # sorts by its day between its neighbours, and is outside the sequence; its id stays its own.
+    twice = ("independent", 102527)
+    print("TWICE", S.puzzle_id(*twice) == "independent-102527"
+          and S.display_number(*twice) == S.display_number("independent", 2527) == "No 2,527"
+          and S.display_name({"id": "independent-102527"}) == "Independent cryptic crossword No 2,527"
+          and B.named({"series": "independent", "number": 102527}) == "Independent Cryptic No 2,527"
+          and S.is_special(*twice) and not S.is_special("independent", 2527)
+          and sorted([2528, 102527, 2527, 2526], key=lambda n: S.place("independent", n)) == [2526, 102527, 2527, 2528])
+    print("TWICE DAY", [S.printed_twice_on("independent", n, d) for n, d in
+                        ((2527, "1994-11-23"), (102527, "1994-11-23"), (2527, "1994-11-24"), (102527, "1994-11-24"),
+                         (2526, "1994-11-23"))] == [102527, 102527, None, None, None]
+          and all(n == 100000 + r["printed"] and r["after"] < r["printed"] and datetime.date.fromisoformat(r["date"])
+                  for s in S.SERIES for n, r in S.meta(s).get("printedTwice", {}).items()))
+    nov = [("independent", n, datetime.date(1994, 11, d), f"independent-{n}")
+           for n, d in ((2526, 22), (102527, 23), (2527, 24), (2528, 25))]
+    good = []
+    D.check_dates(nov, good)
+    print("TWICE DATES", not good)
     print("PLAIN", S.number_date("cryptic", 30111) is None
           and B.named({"series": "cryptic", "number": 30111}) == "Guardian Cryptic No 30,111")
 
@@ -132,6 +151,7 @@ def section2():
     dated = sorted(k for k in S.SERIES if "numberIsDate" in S.meta(k))
     cases = [{"series": "cryptic", "number": 30127, "date": "2026-10-02"},
              {"series": "quiptic", "number": 999, "date": "2026-10-02"},
+             {"series": "independent", "number": 102527, "date": "1994-11-23"},
              {"series": "book", "number": 3018, "year": 1995},
              # A standalone book: no volume, so no number in its label.
              {"series": "book", "number": 49003, "year": 1969}]
@@ -149,7 +169,8 @@ def section2():
     console.log(JSON.stringify(JSON.parse(process.argv[2]).map((p) => [f.displayNumber(p), f.title(p)])));
     """
     # The index's dateNumbered as index_build.reindex() writes it.
-    got = json.loads(subprocess.run(["node", "-e", js, json.dumps({"books": books, "dateNumbered": S.date_numbered()}),
+    got = json.loads(subprocess.run(["node", "-e", js, json.dumps({"books": books, "dateNumbered": S.date_numbered(),
+                                                          "printedTwice": {"independent-102527": 2527}}),
                                      json.dumps(cases)], capture_output=True, text=True, check=True).stdout)
     ok = picker = True
     for c, (g, t) in zip(cases, got):
@@ -234,7 +255,7 @@ with contextlib.redirect_stdout(buf):
 out = buf.getvalue()
 print(out, end="" if out.endswith("\n") else "\n")
 lines = out.splitlines()
-for k in ("SOME", "PAGES", "ROWS", "NAMES", "SECOND", "ORDERED", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
+for k in ("SOME", "PAGES", "ROWS", "NAMES", "SECOND", "ORDERED", "TWICE", "TWICE DAY", "TWICE DATES", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
     if f"{k} True" not in lines:
         print(f"FAIL: {k}")
         sys.exit(1)

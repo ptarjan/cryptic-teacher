@@ -69,7 +69,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     // weekday, and the series name on its chip as well as its key.
     const series = p.series || "cryptic";
     return [p.number, String(p.number).replace(/(\d)(\d{3})$/, "$1,$2"),
-      displayNumber(p), p.setter, dd.iso, dd.words, dd.day,
+      displayNumber(p), displayNumber(p).replace(/,/g, ""), p.setter, dd.iso, dd.words, dd.day,
       series, seriesName(series),
       p.difficulty ? p.difficulty.band : "", p.joy || "",
       ...(p.tags || []).map((k) => ((INDEX.tags || {})[k] || {}).label || "")].join(" ").toLowerCase();

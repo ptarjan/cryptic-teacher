@@ -10496,6 +10496,8 @@ def _filed_number(d, found, hit):
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))
+    if (second := series_meta.printed_twice_on(filing_series(paper), n, day)) is not None:
+        return second, day, None
     # A number that is only the page's "Solution to No." heading plus one is not one the page prints as its own: on a Telegraph
     # page cited as another puzzle's it numbers nothing (the FT's own papers are cited by their own titles).
     if paper is GALE_TELEGRAPH and list(hit.get("titleReadBy") or ()) == ["solution"] and cited_another(d):

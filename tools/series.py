@@ -86,6 +86,11 @@ import re
 #   (the Telegraph's Christmas puzzles, 100001 on), outside the running
 #   sequence: nothing counts them as the newest, a gap or a date's neighbour
 #   (is_special()).
+# printedTwice — {number: {"printed": P, "after": A, "date": D}}: the paper
+#   printed P over two puzzles. One keeps P; the other, of day D, is filed at
+#   100000 + P, is shown under P as the paper printed it (printed_number()), and
+#   stands in order just after A (place()). A page of D reading P files there
+#   (printed_twice_on()). It counts as a special (is_special()): the sequence holds P once.
 # coverDateLead — the paper dates each issue by its cover, and the puzzle is
 #   online up to this many days before that day: a file dated that far ahead
 #   of today is the true print date, not a misread (tools/puzzle_integrity.py
@@ -137,6 +142,9 @@ SERIES = {
         # The paper's cryptic ended with No 12,501; its setters moved to the
         # i Paper ("ipaper"), which numbers them in its own sequence.
         "lastIssue": 12501,
+        # Wednesday 23 November 1994 (Aquila) and Thursday 24 November (Spurius)
+        # both print "No. 2527"; the 25th is 2528, and 2526 is the 22nd's.
+        "printedTwice": {102527: {"printed": 2527, "after": 2526, "date": "1994-11-23"}},
     },
     # The i Paper's cryptic, set by the Independent's former team: Monday to
     # Saturday, in the i's own numbering. The feed (tools/fetch_ipaper.py)
@@ -701,10 +709,29 @@ def prints_on(series, number, day):
 
 
 def is_special(series, number):
-    """Whether `number` is one of `series`' one-off specials (`specialsFrom`),
+    """Whether `number` is one of `series`' one-off specials (`specialsFrom`) or
+    the second puzzle of a number the paper printed twice (`printedTwice`),
     outside its running sequence. A puzzle whose number is not known is not a special."""
+    if number in meta(series).get("printedTwice", {}):
+        return True
     low = meta(series).get("specialsFrom")
     return series in SERIES and low is not None and number is not None and number >= low
+
+
+def printed_number(series, number):
+    """The number the paper printed over this puzzle: its own, but for the
+    second puzzle of a number printed twice (`printedTwice`)."""
+    row = meta(series).get("printedTwice", {}).get(int(number))
+    return row["printed"] if row else int(number)
+
+
+def printed_twice_on(series, number, day):
+    """The number the second puzzle of a number printed twice is filed at, for a page of `day` that reads `number`
+    (the printed one, or that puzzle's own); None for every other page."""
+    for own, row in meta(series).get("printedTwice", {}).items():
+        if row["date"] == str(day) and number in (own, row["printed"]):
+            return own
+    return None
 
 
 def first_number(series):
@@ -963,8 +990,11 @@ SECOND_OF_DAY = 50
 def place(series, number):
     """Where `number` stands in `series`' order, as a sort key: (number, False), but a date's second puzzle
     (SECOND_OF_DAY) stands directly after that date's first, (the first's number, True). Two numbers with one [0] are
-    one day's two puzzles (tools/integrity_dates.py)."""
+    one day's two puzzles (tools/integrity_dates.py). The second of a number printed twice (printedTwice) stands
+    directly after the puzzle before it in print."""
     number = int(number)
+    if row := meta(series).get("printedTwice", {}).get(number):
+        return (row["after"], True)
     second = "numberIsDate" in meta(series) and SECOND_OF_DAY < number % 100 <= SECOND_OF_DAY + 31
     return (number - SECOND_OF_DAY, True) if second else (number, False)
 
@@ -1033,7 +1063,7 @@ def position_of(series, number):
     already names the volume.
     """
     if not is_book(series):
-        return int(number)
+        return printed_number(series, number)
     return split_number(series, number)[1]
 
 
@@ -1059,7 +1089,7 @@ def display_number(series, number):
     if (day := number_date(series, number)):
         return day.strftime("%-d %b %Y")
     if not is_book(series):
-        return f"No {int(number):,}"
+        return f"No {printed_number(series, number):,}"
     row = book_row(series, number)
     if "volume" not in row:
         return f"{row['shelf']} No {position_of(series, number)}"
@@ -1204,7 +1234,7 @@ def display_name(puzzle):
     if (day := number_date(series, number)):
         name = f"{lead}, {day.strftime('%A %-d %B %Y')}"
         return name + (f" ({puzzle['label']})" if puzzle.get("label") else "")
-    name = lead.format(n=number) if "{n}" in lead else f"{lead} {display_number(series, number)}"
+    name = lead.format(n=printed_number(series, number)) if "{n}" in lead else f"{lead} {display_number(series, number)}"
     return name + (f": {puzzle['title']}" if puzzle.get("title") else "")
 
 

@@ -42,7 +42,7 @@ Shape (see "The wordplay tree" below):
 }
 ```
 
-`number` is the paper's, except where the paper prints none (`numberIsDate` in `tools/series.py`): it is then the print date, `canberra-900527` the Canberra Times of 27 May 1990. A date's second puzzle of the series adds 50 to the day of the month (`series.SECOND_OF_DAY`): `canberra-900577` is the second of that day, with the same `date`, sorting next to the first; its `name` tells the two apart. There is no third form, and no letter suffix.
+`number` is the paper's, except where the paper prints none (`numberIsDate` in `tools/series.py`): it is then the print date, `canberra-900527` the Canberra Times of 27 May 1990. A date's second puzzle of the series adds 50 to the day of the month (`series.SECOND_OF_DAY`): `canberra-900577` is the second of that day, with the same `date`, sorting next to the first; its `name` tells the two apart. Where the paper printed one number over two puzzles, one keeps it and the other adds 100000: `independent-102527` is the "No 2527" of 23 November 1994, `independent-2527` that of the 24th. Its row in `printedTwice` (`tools/series.py`) holds the printed number, which every page shows, and the number it follows in order. There is no other form, and no letter suffix.
 
 `setterNote` is the setter's thanks or apologies printed in brackets after the name ("(with acknowledgements to the shade of W.
 McNaught)", Listener 3148), as printed; `setter` is the name alone. A typist writes the whole byline on the note's `setter:` line,

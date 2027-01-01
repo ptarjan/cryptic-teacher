@@ -566,11 +566,15 @@ def _reindex():
     # series.legacy_ids() off it, so a saved grid or link keeps resolving.
     date_ids = {s: series_meta.meta(s)["dateIdsUntil"] for s in sorted(series_meta.SERIES)
                 if "dateIdsUntil" in series_meta.meta(s)}
+    # Each puzzle whose number the paper printed twice, with the number a reader
+    # is shown for it (series.printed_number).
+    twice = {series_meta.puzzle_id(s, n): series_meta.printed_number(s, n)
+             for s in sorted(series_meta.SERIES) for n in series_meta.meta(s).get("printedTwice", {})}
     # The clue types, their families and blurbs: app.js names and explains a
     # type from this and has no table of its own.
     index = {"latest": puzzles[0]["id"] if puzzles else None,
              "papers": papers, "groups": groups, "books": books, "dateNumbered": dated,
-             "dateIdsUntil": date_ids,
+             "dateIdsUntil": date_ids, "printedTwice": twice,
              "formerIds": {s: series_meta.meta(s)["formerIds"] for s in sorted(series_meta.SERIES)
                            if "formerIds" in series_meta.meta(s)},
              # Each setter who has a page (tools/setters.py), by the name the
