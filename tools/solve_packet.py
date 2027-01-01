@@ -346,6 +346,10 @@ OPEN_WAYS = {
               "to the left. Each list is one player's throws from square 1: a word takes the squares after the word before. A Ladder-word "
               "starts on the last square of the word before and goes straight up; a Snake-word starts there and goes a row down at each "
               "step, one column to either side. State each line's squares.",
+    "aslant": "Each line is named by the two printed numbers its answer starts and ends at, and the answer runs aslant from the first to the "
+              "second, straight or with one change of direction; its length is the longer of the two distances, counting both ends. Where a "
+              "line names several pairs, its answer fills them one after another, and a pair named twice is gone over twice. State "
+              "each line's squares, in the order of its answer's letters.",
     "chequers": "A line named by pairs of numbers runs straight from the first of each pair to the second, and the figures after its "
                 "clue are its length and the sum of its letters, A = 1. The lines A, B, C and so on, with their sum alone, go along the "
                 "clockwise spiral from the top left square, each in alternate squares from the first blank one, and one marked (R) goes in "

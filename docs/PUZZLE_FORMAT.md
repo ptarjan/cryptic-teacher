@@ -1196,6 +1196,11 @@ each pair to the second, and the figures after its clue are its squares and the 
 their sum alone; they go along the clockwise spiral from A, each in alternate squares from the first blank one, reversed where the label
 has `(R)`. The numbers are `marked`, and each line states its `path` (`open_grid.chequers_faults`).
 
+`{"way": "aslant"}` (Listener 1222): each line is named by the two printed numbers its light starts and ends at (`29-27`), and the light
+runs aslant between them, straight or with one change of direction. A line may name several (`19-12, 3-42`), its answer filling them one
+after another; `28-41 and 28-41` goes over the same light twice. The numbers are `marked`, and each line states its `path`
+(`open_grid.aslant_faults`).
+
 `{"way": "courses"}` (Listener 2960): the preamble has two golf courses, a clue being two clues run together, one to each, and each
 hole beginning beside the end of the one before. The barred diagram prints each line's number in two squares (`marked`), and a solved
 line's `path` is two whole lights, one from each (`open_grid.courses_faults`).

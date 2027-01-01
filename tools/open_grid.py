@@ -43,18 +43,86 @@ import source_rows
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
+#: What an `aslant` page (Listener 1222) says of its lights.
+ASLANT = re.compile(r"\bentered\s+aslant\b.*\bnumbers\s+denote\s+the\s+squares\s+at\s+which\s+entries\s+begin\s+and\s+end,\s+some\s+making\s+"
+                    r"one\s+change\s+of\s+direction\s+but\s+not\s+more\s+than\s+one\b", re.I | re.S)
+
+
+def aslant_ways(a, b, size):
+    """The ways aslant from the square `a` to `b` with at most one change of direction, none leaving the grid: the one straight line, or the
+    two sides of a rectangle taken in either order, or [] where the squares are of two colours."""
+    (x, y), (u, v) = a, b
+    across, down = u - x, v - y
+    far = max(abs(across), abs(down))
+    if not far or (across + down) % 2:
+        return []
+    if abs(across) == abs(down):
+        return [straight_from(a, b)]
+    main, side = ((1, 0), (0, 1)) if abs(across) > abs(down) else ((0, 1), (1, 0))
+    on, off = (across, down) if main == (1, 0) else (down, across)
+    sign, out = on // far, []
+    for first in (1, -1):     # the side of the long way the line leaves by
+        turn = (far + first * off) // 2
+        run = [(step * sign, first * (step if step <= turn else 2 * turn - step)) for step in range(far + 1)]
+        out.append([(x + i * main[0] + j * side[0], y + i * main[1] + j * side[1]) for i, j in run])
+    return [run for run in out if all(0 <= c < size[0] and 0 <= r < size[1] for c, r in run)]
+
+
+def aslant_faults(puzzle):
+    """What is wrong with an `aslant` page, solved or not: its preamble says ASLANT. Each line is named by the two printed numbers its light
+    runs between, and by several pairs where its answer fills them one after another: "29-27", "19-12, 3-42", "28-41 and 28-41". Each pair has
+    one of aslant_ways, and every square is on one; a pair named twice is gone over twice. Once solved, each line's `path` is such a way, and
+    the crossings with other lines pay for the choice where there were two (unproved)."""
+    if not ASLANT.search(preamble_grants.stated(puzzle)):
+        return ["openGrid aslant: the preamble does not say that the lights run aslant from number to number with no more than one change of direction"]
+    if odd := sorted(set(puzzle["openGrid"]) - {"way", "ownNames"}):
+        return [f"openGrid aslant: takes no `{odd[0]}`"]
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    printed = {name: (m["x"], m["y"]) for m in puzzle.get("marked") or [] for name in (m.get("text") or "").split()}
+    lines, reached = [], set()
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        label = (item.get("label") or "").strip()
+        ends = [[printed.get(n) for n in pair.split("-")] for pair in re.split(r", | and ", label)]
+        routes = [aslant_ways(*pair, size) if len(pair) == 2 and None not in pair else [] for pair in ends]
+        if not all(routes):
+            return [f"openGrid aslant: line {k}: {label or 'no name'} is no pair of printed numbers with a way aslant between them"]
+        whole = [[sq for run in runs for sq in run] for runs in product(*routes)]
+        reached |= {sq for run in whole for sq in run}
+        lines.append((k, item, whole))
+    if bare := [(x, y) for y in range(size[1]) for x in range(size[0]) if (x, y) not in reached]:
+        return [f"openGrid aslant: no line can run through {bare[0][0]},{bare[0][1]}"]
+    if not all(e.get("solution") for e in puzzle["entries"]) or not any(item.get("solution") for _, item, _ in lines):
+        return []
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out, called, laid, own = [], [], [], []
+    for k, item, whole in lines:
+        word = item.get("solution") or ""
+        run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+        if run not in whole:
+            out.append(f"openGrid aslant: line {k}: the `path` of {word or 'no answer'} is no way aslant between its numbers")
+        elif [letters.get(sq) for sq in run] != list(word):
+            out.append(f"openGrid aslant: line {k}: {word} does not read along its `path`")
+        else:
+            called.append(f"line {k} {word}")
+            laid.append(list(dict.fromkeys(run)))
+            own.append(log2(len(whole)))
+    if not out and (bare := sorted(letters.keys() - {sq for run in laid for sq in run})):
+        out.append(f"openGrid aslant: no line runs through {bare[0][0]},{bare[0][1]}, whose letter nothing shows")
+    return out or unproved(called, laid, sum(own), own)
+
+
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four;
 #: `sixways` in the six of a `hex` board, whose rows each stand half a square further right, never past an edge (Listener 3527).
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "sixways", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+        "armorial", "jigsaw", "pentominoes", "centred", "strides", "knights", "spiral", "joined", "feet", "cited", label_squares.WAY, batched_rows.WAY, "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "bishops", "isosceles", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "pentominoes", "knights", "spiral", "bends", "walk", "cube", "folds", "rows", "maze", "boustrophedon", "superimposed", "elbow", "snakes", "golf", "series", "bricks", "chessmen", "rounds", "chain", "chequers", "aslant", "courses", "pipes", "turns", chess_lights.WAY, knight_tours.WAY, "kings")
 #: The label of a row or column that says how many bars it has, and whether it is entered in reverse (`barsCounted`): "b [6] (rev)".
 BARS_COUNTED = re.compile(r"(\S+) \[(\d+)\]( \(rev\))?")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
@@ -5940,6 +6008,8 @@ def faults(puzzle):
         return out or chain_faults(puzzle)
     if way_of(puzzle) == "chequers":
         return out or chequers_faults(puzzle)
+    if way_of(puzzle) == "aslant":
+        return out or aslant_faults(puzzle)
     if way_of(puzzle) == "pipes":
         return out or pipes_faults(puzzle)
     if way_of(puzzle) == "turns":

@@ -3041,6 +3041,35 @@ def test_a_chequers_page_lays_its_letters_in_alternate_squares_of_the_spiral():
     assert "the squares the page lays it in" in open_grid.chequers_faults(wrong)[0]
 
 
+def test_an_aslant_line_runs_between_its_two_numbers_with_one_bend_at_most():
+    """Listener 1222: a light runs diagonally from number to number, straight or by either of the two bent ways the grid has room for."""
+    assert open_grid.aslant_ways((0, 0), (2, 2), (3, 3)) == [[(0, 0), (1, 1), (2, 2)]]
+    assert open_grid.aslant_ways((0, 1), (2, 1), (3, 3)) == [[(0, 1), (1, 2), (2, 1)], [(0, 1), (1, 0), (2, 1)]]
+    assert open_grid.aslant_ways((1, 0), (1, 2), (3, 3)) == [[(1, 0), (2, 1), (1, 2)], [(1, 0), (0, 1), (1, 2)]]
+    assert open_grid.aslant_ways((2, 0), (0, 0), (3, 3)) == [[(2, 0), (1, 1), (0, 0)]]      # the other way is off the grid
+    assert open_grid.aslant_ways((3, 0), (0, 1), (4, 4)) == [[(3, 0), (2, 1), (1, 2), (0, 1)]]
+    assert open_grid.aslant_ways((0, 0), (1, 0), (3, 3)) == []
+    said = ("Words are entered aslant. The numbers denote the squares at which entries begin and end, some making one change of direction "
+            "but not more than one.")
+
+    def page(labels, preamble=said):
+        marks = [{"x": x, "y": y, "text": t} for x, y, t in ((0, 0, "1"), (1, 0, "2"), (2, 0, "3"), (0, 1, "4"), (2, 1, "5"), (0, 2, "6"), (2, 2, "7"))]
+        return {"preamble": preamble, "openGrid": {"way": "aslant"}, "dimensions": {"cols": 3, "rows": 3}, "marked": marks,
+                "offGrid": [{"label": k, "solution": word, "path": path, "clue": {"text": "x"}} for k, (word, path) in labels.items()],
+                "entries": [{"number": y + 1, "direction": "across", "position": {"x": 0, "y": y}, "length": 3, "solution": word}
+                            for y, word in enumerate(("ABC", "DEF", "GHI"))]}
+    lines = {"1-7": ("AEI", "0,0 1,1 2,2"), "3-6": ("CEG", "2,0 1,1 0,2"), "4-5 and 4-5": ("DHFDBF", "0,1 1,2 2,1 0,1 1,0 2,1")}
+    assert all("too few" in why for why in open_grid.aslant_faults(page(lines)))
+    twice = page({**lines, "1-7 and 1-7": ("AEIAEI", "0,0 1,1 2,2 0,0 1,1 2,2")})
+    assert not any("line 4" in why for why in open_grid.aslant_faults(twice))
+    for told, puzzle in (("does not say", page(lines, "Words are entered aslant.")), ("with a way aslant between", page({**lines, "1-2": ("AB", "0,0 1,0")})),
+                         ("line 4: the `path` of AEIAEI", page({**lines, "1-7 and 1-7": ("AEIAEI", "0,0 1,1 2,2")})),
+                         ("no line can run through 1,0", page({"1-7": lines["1-7"], "3-6": lines["3-6"]})),
+                         ("does not read along", page({**lines, "1-7": ("AEX", "0,0 1,1 2,2")})),
+                         ("is no way aslant", page({**lines, "1-7": ("ABC", "0,0 1,0 2,0")}))):
+        assert told in open_grid.aslant_faults(puzzle)[0], (told, open_grid.aslant_faults(puzzle))
+
+
 def test_a_courses_line_is_two_lights_begun_beside_the_ends_of_the_last_two():
     """Listener 2960: the number in the diagram fixes where each light begins, and the bars where it ends."""
     said = ("The frame represents two 18-hole golf courses in each of which the 'tee' (first letter of each light) of each hole is adjacent to "

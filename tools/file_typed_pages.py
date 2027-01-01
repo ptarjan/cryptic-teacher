@@ -7877,8 +7877,8 @@ def squashed(text):
 
 def names_squares(row):
     """Whether a page's row of listener_open_eye.tsv (seen_open's (words, way), or None) says its clues name squares by what the diagram
-    prints in them (`own-names`, or a light's two ends on a `chequers` page), so that no letter or number printed there names a light."""
-    return bool(row) and row[1] in ("own-names", "chequers")
+    prints in them (`own-names`, or a light's two ends on a `chequers` or `aslant` page), so that no letter or number printed there names a light."""
+    return bool(row) and row[1] in ("own-names", "chequers", "aslant")
 
 
 def clues_name_squares(row, loose, clues):
@@ -10836,7 +10836,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
     except ValueError as err:
         return None, f"held: {err}"
     way, own = ("", False) if said is True else (said.get("way", ""), "ownNames" in said)
-    own = own or way in ("cube", "tours", "chequers")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), a knight's numbers (knight_tours), or two ends (open_grid.chequers_faults)
+    own = own or way in ("cube", "tours", "chequers", "aslant")    # lists naming a light printed the other way "16R" (open_grid.cube_faults), a knight's numbers (knight_tours), or two ends (open_grid.chequers_faults, aslant_faults)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues) if settled is None else settled
