@@ -98,6 +98,12 @@ def flags(*replies, puzzle=base):
 check("the same word at 71 is not flagged", flags(("PARENTAL", 71), ("JUMP", 99))[0] == [])
 check("the same word at 70 or less is flagged", flags(("PARENTAL", 70), ("JUMP", 99))[0] == ["12-across"])
 check("a different word is flagged however sure", flags(("PARENTAL", 99), ("LEAP", 99))[0] == ["16-across"])
+# Listener 974's 26 across, PHOEBEMERYLL: the second solver's PHOEBEMERYL, 93 sure, does not fill the light.
+check("our word with a letter dropped or added is not a different word",
+      flags(("PARENTL", 93), ("JUMPS", 93))[0] == [])
+check("but is flagged at 70 or less", flags(("PARENTL", 70), ("JUMP", 99))[0] == ["12-across"])
+check("a word of another length, or one that fits with a letter changed, is a different word",
+      flags(("PARENT", 99), ("PUMP", 99))[0] == ["12-across", "16-across"])
 check("a word with spaces and case is read as letters", flags(("parental", 90), ("J U M P", 90))[0] == [])
 out = flags(("PARENTAL", 60), ("JUMP", 90))[1]
 check("each light looked at is recorded with its answer, surety and flag",

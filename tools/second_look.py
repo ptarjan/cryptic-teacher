@@ -16,7 +16,8 @@ those lights again from the clue, its enumeration, the crossing letters and any
 other light the clue names (named_lights) alone: never our answer, no tools, no repo (measured 2026-12-06,
 memory cryptic-archive/cryptic-definition-second-look.md: 6-8 of 10 wrong
 definition lights caught, 0-2 of 300 right ones flagged). A light is flagged
-when the second solver's word differs from ours or it is 70% sure or less.
+when the second solver's word differs from ours (by more than one letter dropped or
+added, which cannot fill the light: misspelt) or it is 70% sure or less.
 A flagged light goes to the existing reopen route (tools/reopen_answers.py), which
 blanks it once and has the solve decide afresh; the second solver's word is
 never shown to that solve, so a right answer can stand, and one that stands
@@ -214,12 +215,20 @@ def parse_replies(txt):
     return out
 
 
+def misspelt(ours, answer):
+    """Whether `answer` is `ours` with one letter dropped or added, so a letter too short or long for the light: our word
+    misspelt, no rival to it (Listener 974: PHOEBEMERYL for PHOEBEMERYLL, 93 sure, had the right answer blanked)."""
+    short, long = sorted((ours, answer), key=len)
+    return len(long) == len(short) + 1 and any(long[:i] + long[i + 1:] == short for i in range(len(long)))
+
+
 def verdict(ours, reply):
     """(their answer, sure, flagged), or None when the reply has no usable answer or surety."""
     answer, sure = letters(str(reply.get("answer") or "")), reply.get("sure")
     if not answer or isinstance(sure, bool) or not isinstance(sure, (int, float)):
         return None
-    return answer, int(sure), answer != letters(ours) or sure <= SURE_MAX
+    same = answer == letters(ours) or misspelt(letters(ours), answer)
+    return answer, int(sure), not same or sure <= SURE_MAX
 
 
 def call_timeout(text):
