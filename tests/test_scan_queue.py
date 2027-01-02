@@ -129,7 +129,7 @@ check("a write that goes through says so, and a file new to the corpus counts as
       (True, {"wrote": True, "newWhole": True}),
       (q.file_puzzle(lambda path, puzzle, generator: None, "t", "p", {"id": "x-1"}, v), v))
 held = Path(tmp) / "held.json"
-held.write_text('{"entries": [{"solution": "A"}, {"solution": ""}]}')
+held.write_text('{"entries": [{"number": 1, "direction": "across", "solution": "A"}, {"number": 2, "direction": "down", "solution": ""}]}')
 v = {}
 check("(mirror) a held file still unanswered, written again, is no new whole puzzle", (True, {"wrote": True}),
       (q.file_puzzle(lambda path, puzzle, generator: None, "t", str(held), {"id": "x-1"}, v), v))
