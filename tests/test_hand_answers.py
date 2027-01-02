@@ -1028,7 +1028,9 @@ solved_tea = copy.deepcopy(solved)
 solved_tea["entries"][2]["solution"] = "TEA"
 check("a typed solution of the day after files the puzzle of the day before", printed() == "filed")
 check("a later day's is not its solution", "solution of the day before" in printed(day="000103"))
-check("nor one under another heading", "heading" in printed(heading="Yesterday's cryptic"))
+check("nor one under another heading", "heading" in printed(heading="Yesterday's quick"))
+check("the heading may say cryptic, or English cryptic, as the Canberra Times did from 1992", [printed(heading=h) for h in
+      ("Yesterday's cryptic", "Yesterday's English Cryptic")] == ["filed"] * 2)
 check("the heading may say puzzle or crossword", [printed(heading=h) for h in
       ("Solution of yesterday's puzzle", "SOLUTION TO YESTERDAY'S CROSSWORD.")] == ["filed"] * 2)
 check("but another day's solution is not it", "heading" in printed(heading="Solution of Saturday's puzzle"))
