@@ -455,7 +455,7 @@ def fill_queue(days, hist):
         for s, (got, queued) in counts.items():
             if not got or (counted and (s not in row or row[s][progress.DOWNLOADED] is None)):
                 continue
-            c = row.setdefault(s, [None, None, 0, 0, 0, None, None, None])
+            c = row.setdefault(s, [None, None, 0, 0, 0, *[None] * (len(progress.PHASES) - 5)])
             if c[progress.DOWNLOADED] is None or c[progress.DOWNLOADED] == 0:
                 c[progress.DOWNLOADED:progress.QUEUED + 1] = [got, queued]
                 filled.add(day)

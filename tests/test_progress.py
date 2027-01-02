@@ -79,8 +79,8 @@ q["2026-10-04"]["times"][7] = 9           # and the recoverable beside it is kep
 hist["2026-10-04"] = hist["2026-10-03"]
 assert R.fill_queue(q, hist) == ["2026-10-02", "2026-10-03", "2026-10-04"]
 assert q["2026-10-04"]["times"][5:8] == [2, 1, 9] and "canberra" not in q["2026-10-04"], q["2026-10-04"]
-assert q["2026-10-03"]["times"] == [10, 3, 3, 2, 1, 2, 1, None] \
-    and q["2026-10-03"]["canberra"] == [None, None, 0, 0, 0, 1, 1, None], q
+assert q["2026-10-03"]["times"] == [10, 3, 3, 2, 1, 2, 1, None, None, None] \
+    and q["2026-10-03"]["canberra"] == [None, None, 0, 0, 0, 1, 1, None, None, None], q
 assert q["2026-10-05"]["times"][5:7] == [100, 40], "a recorded night is kept"
 assert "canberra" not in q["2026-10-05"], "a counted night's missing series stays missing"
 assert all(a >= b for r in q.values() for c in r.values() for a, b in zip(P.nested(c)[:5], P.nested(c)[1:5]))
