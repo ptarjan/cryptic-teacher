@@ -621,7 +621,7 @@ def cmd_clear(args):
         save(data)
     # A named id with no record counts too: a run cut off leaves none, and its repair must still end its rest.
     released = [i for i in args.ids or gone if i not in data[args.kind]]
-    if released and not args.auto:
+    if released and not getattr(args, "auto", False):  # callers in code build args
         json_merge.write_atomic(cleared_path(), json.dumps({**cleared(), **dict.fromkeys(released, int(time.time()))},
                                                            indent=1, sort_keys=True) + "\n")
     # --reason picks records, it does not explain the clear: a named id it left
