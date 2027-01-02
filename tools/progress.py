@@ -319,10 +319,14 @@ def split(c, buckets, gridless=0, aside=0, held=None):
     the piles being worked, the unread pages first, then the largest. What is left over is an issue printed
     since the count, and the target grows by it. A puzzle no bucket explains is "unsorted", in the target.
 
+    Nothing is "unsorted" for want of a file the count already had: `filed` for that sum is never under the count's
+    own `acquired`, since a row of the history may be older than its count (pile_track.counted: yesterday's row read
+    Canberra's files filed overnight as 188 puzzles no bucket explained).
+
     With `held` (held_since of this series; {} for none) the count says which puzzles each pile is, so a bucket loses
     only those now on the site, and no other new file comes off a pile. The surplus rule is for a count with no
     "waiting"."""
-    known, _, filed, solved, hinted = c[:5]
+    known, acquired, filed, solved, hinted = c[:5]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
     answers_later, hints_later = _later(c, filed, solved, hinted)
@@ -334,7 +338,7 @@ def split(c, buckets, gridless=0, aside=0, held=None):
     absent["by-hand"] += aside
     outside = sum(absent.values())
     piles["grid"] += gridless - aside
-    over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
+    over = sum(piles.values()) - max((known or 0) - outside - max(filed, acquired or 0), 0)
     piles["unsorted"] += max(-over, 0)
     for key in sorted(piles, key=lambda k: (k != "read", -piles[k])) if held is None else ():
         off = min(max(over, 0), piles[key])

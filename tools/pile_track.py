@@ -369,9 +369,9 @@ def counted(state, now):
     stamp = f"{day} {counts.get('at')} {sum(sum(b.values()) for b in piles.values())} {site}"
     if state.get("counted") == stamp:
         return
-    lists = progress.clue_lists()
+    lists, aside = progress.clue_lists(), progress.aside_clue_lists()
     sizes = {f"{s}/{key}": n for s, c in row.items()
-             for key, n in progress.split(c, piles.get(s, {}), lists[s]).piles.items()}
+             for key, n in progress.split(c, piles.get(s, {}), lists[s], aside[s]).piles.items()}
     fell = {**{f"{s}/{key}": d for s, keys in counts.get("moved", {}).items() for key, d in keys.items()},
             **{f"{s}/{key}": d for (s, key), (_, d) in progress.site_piles(days).items()}}
     site_at = row_at()
