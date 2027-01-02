@@ -58,6 +58,8 @@ check("its heading is the English one's", ftp.label(ftp.chosen(two)) == ("Englis
 for head, said in (("English cryptic 931\nBy HENDRA ACROSS", ("English cryptic 931", "Hendra")),
                    ("English Cryptic 2206\nBy. CRISPA , ACROSS", ("English cryptic 2206", "Crispa")),
                    ("English cryptic 1525\nBy ARAUCARFA A Roncc", ("English cryptic 1525", "Araucaria")),
+                   ("English cryptic 1600\nBy ENIQMATIST", ("English cryptic 1600", "Enigmatist")),
+                   ("English cryptic 1601\nBy LOQODAEDALUS", ("English cryptic 1601", "Logodaedalus")),
                    ("English Cryptic 2283\nBy DECEMBER", ("English cryptic 2283", None)),
                    ("CRYPTIC 449C", ("", None))):
     check(f"label of {head!r}", ftp.label(f"Canberra Times, Thursday 17 August 1989, page 12\n{head}\nACROSS\n1 A clue (4)") == said)

@@ -413,8 +413,8 @@ def kind(ocr, title):
 
 
 #: The setters the English cryptic names on five pages or more: a name near one of them is the OCR's spelling of it ("Araucarfa").
-SETTERS = ("Altair", "Araucaria", "Audreus", "Bunthorne", "Crispa", "Custos", "Gemini", "Gordius", "Hendra", "Janus", "Mercury",
-           "Orlando", "Pasquale", "Rufus", "Shed")
+SETTERS = ("Altair", "Araucaria", "Audreus", "Bunthorne", "Crispa", "Custos", "Enigmatist", "Gemini", "Gordius", "Hendra", "Janus",
+           "Logodaedalus", "Mercury", "Orlando", "Pasquale", "Rufus", "Shed")
 
 
 def label(ocr):
@@ -424,7 +424,8 @@ def label(ocr):
     m = re.search(r"english cryptic\s*(\d+(?:\s*\(?c\b\)?)?)?", head, re.IGNORECASE)
     if m:
         number = re.sub(r"\W", "", m.group(1) or "").upper()
-        setter = byline.name_in(head[m.end():m.end() + 40])
+        # "By. CRISPA": a speck after "by" is the OCR's, not the byline's end.
+        setter = byline.name_in(re.sub(r"(?i)\bby[.,:]", "by ", head[m.end():m.end() + 40]))
         setter = next(iter(difflib.get_close_matches(setter or "", SETTERS, 1, 0.7)), setter)
         return (f"English cryptic {number}" if number else "English cryptic"), setter
     m = re.search(r"times crossword(?: puzzle)?\s+no\.?\s*([\d,]+)", head, re.IGNORECASE)
