@@ -445,9 +445,13 @@ def pdf_done(rel, ledgers):
     return bool(row) and bool(reader.read_done(row))
 
 
-def saved_plan(plan_file):
+def saved_plan(plan_file, asked_at=None, back=None):
     """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made,
-    or since the unit's own reread cutoff ("again") where a fix landed later than the plan. A page added by hand as
+    or since the unit's own reread cutoff ("again") where a fix landed later than the plan. A read "annotation asked" has one
+    more cutoff, when its page was last asked for (`asked_at`, {(paper, rel): time} of the open requests): without it a
+    page read at any time since the plan was made, then asked again, was never queued and nothing said so (1-1: seven
+    asked reads at the front of the file). The read asked for is newer than that time, so it drops again. `back`, a list,
+    gets the rels only that ask keeps. A page added by hand as
     "never read" and in truth read before the plan was made is dropped too (never_read_stands): no read could close it, its
     unit finding nothing due and writing no row (12-30: 211 Sunday Times pages, up to 26 starts each, one a queue restart).
     Read directly: its key holds the cache's folder, which moved; its units name editions only."""
@@ -464,9 +468,17 @@ def saved_plan(plan_file):
 
     def ledger(u):
         return "filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"
+    def due(u):
+        read = done[ledger(u)].get(u["rel"], "")
+        if read <= max(since, u.get("again") or ""):
+            return True
+        if u.get("reason") != "annotation asked" or read > (asked_at or {}).get((u.get("paper"), u["rel"]), ""):
+            return False
+        if back is not None:
+            back.append(u["rel"])
+        return True
     left = [u for u in reads
-            if done[ledger(u)].get(u["rel"], "")
-            <= max(since, u.get("again") or "")
+            if due(u)
             and not (u.get("reason") == "never read" and not u.get("again") and never_read_stands(u, stood[ledger(u)], top))]
     # The queue starts over from this plan at each code change (12-25: every ~30 min): 128 finished PDFs were read 4-5 times.
     ledgers = {}

@@ -24,6 +24,24 @@ def test_a_unit_read_after_the_plan_but_before_its_own_cutoff_is_still_due(tmp_p
     assert [u["rel"] for u in local_mirror.saved_plan(str(plan))[1]] == ["b", "d"]
 
 
+def test_a_page_asked_for_since_its_last_read_is_queued_though_read_since_the_plan(tmp_path):
+    top = tmp_path / local_mirror.EDITIONS
+    top.mkdir(parents=True)
+    rows = [{"edition": rel, "readAt": "2026-12-26T20:00:00Z"} for rel in "abc"]
+    (top / "filed.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (top / "filed-gale.jsonl").write_text("")
+    os.environ["CT_DOWNLOADS"] = str(tmp_path)
+    reads = [{"rel": rel, "paper": "times", "reason": "annotation asked"} for rel in "abc"]
+    made = datetime.datetime(2026, 12, 23, 10, tzinfo=datetime.timezone.utc).timestamp()
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"at": made, "plan": [[], reads, []]}))
+    asked_at = {("times", "a"): "2027-01-02T04:33:00+00:00", ("times", "b"): "2026-12-25T00:00:00+00:00"}
+    back = []
+    assert [u["rel"] for u in local_mirror.saved_plan(str(plan), asked_at, back)[1]] == ["a"]  # b: read since, c: not asked
+    assert back == ["a"]
+    assert local_mirror.saved_plan(str(plan))[1] == []
+
+
 def test_a_page_added_as_never_read_but_read_before_the_plan_is_dropped(tmp_path):
     # Its unit found nothing due and wrote no row, so every restart of the queue started it again (12-30: 211 pages).
     import file_archive_org_puzzles as fa

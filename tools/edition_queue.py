@@ -1323,21 +1323,23 @@ def planned_paper(key, cache, reread, asked, stamps, out=None):
 
 def asked_planned():
     """_asked()'s answer, worked out in a child of its own (it reads the three ledgers' last rows) when per_paper:
-    the child's _REDO and _ASKED_WHY come back with it."""
+    the child's _REDO, _ASKED_WHY, _DOUBTED and _ASKED_AT come back with it."""
     if not per_paper():
         return _asked()
 
     def work():
-        got = (_asked(), set(_REDO), dict(_ASKED_WHY), set(_DOUBTED))
+        got = (_asked(), set(_REDO), dict(_ASKED_WHY), set(_DOUBTED), dict(_ASKED_AT))
         drop_reads(*map(str, scan_queue.LEDGERS.values()))
         return got
-    asked, redo, why, doubted = own_child("asks", work)
+    asked, redo, why, doubted, at = own_child("asks", work)
     _REDO.clear()
     _REDO.update(redo)
     _DOUBTED.clear()
     _DOUBTED.update(doubted)
     _ASKED_WHY.clear()
     _ASKED_WHY.update(why)
+    _ASKED_AT.clear()
+    _ASKED_AT.update(at)
     return asked
 
 
@@ -1426,6 +1428,8 @@ _QUEUE = {}
 #: {(paper key, source): what the open requests said} as _asked last saw them:
 #: the puzzle and the checks that met a misread, for the "annotation asked" log line.
 _ASKED_WHY = {}
+#: {(paper, source): the latest time, UTC ISO, an open request asked for it}
+_ASKED_AT = {}
 #: The (paper key, source)s of puzzles whose hints wait to be redone (scan_queue.redo_requests): read first of all.
 _REDO = set()
 #: The (paper key, source)s whose open request names a doubted answer (scan_queue.DOUBTED_ANSWER): read before everything
@@ -1527,6 +1531,7 @@ def _asked_now():
     why = {}
     redo = set()
     doubted = set()
+    at = {}
     try:
         for req in scan_queue.all_open_requests():
             # A source of its own, not the ledger row's string: one string kept of a row keeps the row's page.
@@ -1536,6 +1541,8 @@ def _asked_now():
                 if p is not None:
                     asked.setdefault(p.key, set()).add(req["source"])
                     why.setdefault((p.key, req["source"]), []).append(_ask_detail(req))
+                    ts = scan_queue.when(req["requestedAt"]).astimezone(datetime.timezone.utc).isoformat(timespec="seconds")
+                    at[p.key, req["source"]] = max(ts, at.get((p.key, req["source"]), ""))
                     if scan_queue.HINT_REDO in (req.get("why") or ()):
                         redo.add((p.key, req["source"]))
                     if scan_queue.DOUBTED_ANSWER in (req.get("why") or ()):
@@ -1556,6 +1563,8 @@ def _asked_now():
     _DOUBTED.update(doubted)
     _ASKED_WHY.clear()
     _ASKED_WHY.update({k: "; ".join(v)[:300] for k, v in why.items()})
+    _ASKED_AT.clear()
+    _ASKED_AT.update(at)
     return asked
 
 
@@ -6065,8 +6074,14 @@ class _Poller:
             if notes is not None:  # a series whose folder is not in the copy starts nothing, silently: say so
                 import source_folders
                 notes.extend(source_folders.notes({k: fa.FILERS[k] for k in self.papers if k in fa.FILERS}))
-            scans, reads, fetches = local_mirror.saved_plan(self.plan_file)
-            return scans, without_closed_asks(without_filed_pdfs(reads)), fetches
+            asked, back = asked_planned(), []
+            scans, reads, fetches = local_mirror.saved_plan(self.plan_file, _ASKED_AT, back)
+            said = self.__dict__.setdefault("said_asked_back", set())
+            if notes is not None and set(back) - said:
+                notes.append(f"saved plan: {len(set(back) - said)} reads asked for since their last read are queued, "
+                             "though read since the plan was made")
+                said.update(back)
+            return scans, without_closed_asks(without_filed_pdfs(reads), asked), fetches
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)
