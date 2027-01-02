@@ -167,6 +167,8 @@ CAUSES = [
     ("clues-dont-parse", "refused", "a clue list does not parse",
      ("clues() (list_start drops what OCR read before a list's first number); "
       "what is left breaks mid-list, then --reread"), True, "tools/file_trove_puzzles.py"),
+    ("typed-grid-disagrees", "pending", "no article text is cached, and the typed grid does not take the typed clues",
+     "the clues named in the detail: a second look at the page, or the grid", True, "tools/file_typed_pages.py"),
     ("id-taken", "refused", "another article of the same day holds the puzzle id",
      "none: the day's other article is filed", False, "tools/file_trove_puzzles.py"),
     ("crashed", "refused", "the reader raised on this article",

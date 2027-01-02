@@ -2183,7 +2183,7 @@ def as_light_refs(puzzle):
     """The `ownNames` page `puzzle` as the `lightRefs` page it is (names_lights), or None. A line that only points on
     (groups.points_on: "See 8d and 30b") has no answer of its own (`noAnswer`): its light is a part of the answer of each line it
     points at, and the page is none where one of those has no such line. So has "Same as 44a", of a light as long as that one."""
-    if {**(puzzle.get("openGrid") or {}), "lightRefs": True} != {"ownNames": True, "lightRefs": True}:
+    if puzzle.get("openGrid") not in ({"ownNames": True}, {"ownNames": True, "lightRefs": True}):    # or a bare True
         return None
     lines = puzzle.get("offGrid") or []
     points = [item for _, item in off_grid(puzzle) if item.get("label") and not (item.get("clue") or {}).get("enumeration")
