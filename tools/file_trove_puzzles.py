@@ -88,6 +88,7 @@ due only the articles waiting on that cause.
 """
 import argparse
 import datetime
+import difflib
 import gzip
 import hashlib
 import json
@@ -96,6 +97,7 @@ import re
 import sys
 import time
 from pathlib import Path
+import byline
 import canberra_london_numbers
 import clue_preamble
 import dir_cache
@@ -410,14 +412,20 @@ def kind(ocr, title):
     return "an Australian cryptic" if "australian" in found else "not a cryptic"
 
 
+#: The setters the English cryptic names on five pages or more: a name near one of them is the OCR's spelling of it ("Araucarfa").
+SETTERS = ("Altair", "Araucaria", "Audreus", "Bunthorne", "Crispa", "Custos", "Gemini", "Gordius", "Hendra", "Janus", "Mercury",
+           "Orlando", "Pasquale", "Rufus", "Shed")
+
+
 def label(ocr):
     """(the paper's own label, setter) off the article head: "English cryptic
-    715C" and its byline, "The Times Crossword No 15,038", or ("", None)."""
+    715C" or "English cryptic 931" and its byline, "The Times Crossword No 15,038", or ("", None)."""
     _, head = header(ocr)
-    m = re.search(r"english cryptic\s*(\d+\s*\(?c\)?)?(?:\s*by\s+([A-Z][A-Za-z' ]+))?", head, re.IGNORECASE)
+    m = re.search(r"english cryptic\s*(\d+(?:\s*\(?c\b\)?)?)?", head, re.IGNORECASE)
     if m:
         number = re.sub(r"\W", "", m.group(1) or "").upper()
-        setter = (m.group(2) or "").strip().title() or None
+        setter = byline.name_in(head[m.end():m.end() + 40])
+        setter = next(iter(difflib.get_close_matches(setter or "", SETTERS, 1, 0.7)), setter)
         return (f"English cryptic {number}" if number else "English cryptic"), setter
     m = re.search(r"times crossword(?: puzzle)?\s+no\.?\s*([\d,]+)", head, re.IGNORECASE)
     if m:

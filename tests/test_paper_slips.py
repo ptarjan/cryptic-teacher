@@ -89,7 +89,7 @@ CELLS = {"23-across": 10, "24-across": 4, "25-across": 4, "24-down": 4}
 def heads(text, count, **more):
     clues = {"23-across": (text, count), "25-across": ("Words", "4"), "24-down": ("Words", "4"),
              **{k.replace("_", "-"): v for k, v in more.items()}}
-    return typed.spaced_heads("canberra-0", [clues, clues], CELLS)
+    return typed.odd_heads("canberra-0", [clues, clues], CELLS)
 
 
 def test_a_space_for_a_comma_links_where_the_count_fills_both():
@@ -108,9 +108,46 @@ def test_numbers_that_are_words_link_nothing():
     assert not heads("25 years in jail", "5-5,4")
     assert not heads("99 years in jail", "5-5,4")
     one = {"23-across": ("24 hours in a day", "5-5,4")}
-    assert not typed.spaced_heads("canberra-0", [one], CELLS)
-    assert not typed.spaced_heads("canberra-0", [one, {"23-across": ("hours in a day", "5-5,4")}], CELLS)
-    assert not typed.spaced_heads("canberra-0", [one, {**one, "24-across": ("Words", "4")}], CELLS)
+    assert not typed.odd_heads("canberra-0", [one], CELLS)
+    assert not typed.odd_heads("canberra-0", [one, {"23-across": ("hours in a day", "5-5,4")}], CELLS)
+    assert not typed.odd_heads("canberra-0", [one, {**one, "24-across": ("Words", "4")}], CELLS)
+
+
+def read_as(text, count, light="23-across", **more):
+    """What number_slips makes of `light`'s typed line with the row odd_heads() proves for it, if any."""
+    clues = {light: (text, count), **{k.replace("_", "-"): v for k, v in more.items()}}
+    rows = typed.odd_heads("canberra-0", [clues, clues], CELLS)
+    assert len(rows) < 2
+    return rows and typed.number_slips("canberra-0", clues, rows)[light][0]
+
+
+def test_an_odd_separator_links_where_the_count_fills_both():
+    for head in ("24. ", ".24 ", ". 24 ", ", 24. ", "; 24 ", "/ 24 ", "- 24 ", "and 24. ", "& 24ac. ", "24 across. ", "24 across "):
+        assert read_as(f"{head}Thinkers' diet", "10,4") == "(23, 24) Thinkers' diet", head
+    assert read_as("24. 'Thinkers' diet", "10,4") == "(23, 24) 'Thinkers' diet"
+    assert read_as("24 ... and so on", "10,4") == "(23, 24) ... and so on"
+
+
+def test_a_head_runs_on_into_a_light_of_the_other_way_it_names():
+    for head in ("and 24 ac. ", "24ac ", ", 24A "):
+        assert read_as(f"{head}Vulgar dance", "8", light="24-down") == "(24, 24A) Vulgar dance", head
+    assert not read_as("and 24. Vulgar dance", "8", light="24-down")    # its own number again, no way said
+
+
+def test_a_further_light_may_only_point_back():
+    for said in ("See 23", "See 23 across"):
+        assert read_as("24. Thinkers' diet", "10,4", **{"24_across": (said, None)}) == "(23, 24) Thinkers' diet"
+    for said in ("See 23 down", "See 25", "Words"):
+        assert not read_as("24. Thinkers' diet", "10,4", **{"24_across": (said, None)}), said
+
+
+def test_words_after_the_number_stay_words():
+    assert not read_as("24. Thinkers' diet", "10")
+    assert not read_as("24-hour diet", "10,4")
+    assert not read_as("24.5 is a number", "10,4")
+    assert not read_as("24 down the drain", "10,4", **{"24_across": ("Words", "4")})
+    assert read_as("24 down the drain", "10,4") == "(23, 24) down the drain"
+    assert not read_as("(23, 24) Words", "10,4")    # a label already read
 
 
 if __name__ == "__main__":

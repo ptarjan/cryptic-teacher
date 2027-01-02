@@ -55,6 +55,12 @@ two = page("Australian cryptic 296\nACROSS\n", OTHER, "DOWN\n", OTHER,
            "Solution tomorrow\nYesterday's solution\nEnglish cryptic 1068C\nBy CUSTOS ACROSS\n", ACROSS, "DOWN\n", DOWN)
 whole("two puzzles: the English one is taken", two, "02 Jan 1990 - Australian cryptic 296 - Trove")
 check("its heading is the English one's", ftp.label(ftp.chosen(two)) == ("English cryptic 1068C", "Custos"))
+for head, said in (("English cryptic 931\nBy HENDRA ACROSS", ("English cryptic 931", "Hendra")),
+                   ("English Cryptic 2206\nBy. CRISPA , ACROSS", ("English cryptic 2206", "Crispa")),
+                   ("English cryptic 1525\nBy ARAUCARFA A Roncc", ("English cryptic 1525", "Araucaria")),
+                   ("English Cryptic 2283\nBy DECEMBER", ("English cryptic 2283", None)),
+                   ("CRYPTIC 449C", ("", None))):
+    check(f"label of {head!r}", ftp.label(f"Canberra Times, Thursday 17 August 1989, page 12\n{head}\nACROSS\n1 A clue (4)") == said)
 check("no Australian clue in its lists", not any("Quiet" in t for t in ftp.sections(ftp.chosen(two)).values()))
 reading = "ACROSS\n" + OTHER + "DOWN\n" + OTHER + "English cryptic 1068\nACROSS\n" + ACROSS + "DOWN\n" + DOWN
 check("a reading of both puzzles' columns is parsed as the English one",

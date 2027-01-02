@@ -99,7 +99,7 @@ copy not answering: saved_scans) holds the page and says so. Only a scan that wa
     twice, a label left on a clue's words, and a clue of the Concise's lists, which the page can print for the same lights.
 A page of two typings that prints no preamble, its blocks typed alike, has two slips of the paper's own taken (own_slips), each
 with its row, written as the page files: the one count that does not fill its light where every other count does
-(settled_grid.one_misprint; the count files as printed), and a linked head printed "25 26" for "25, 26" (spaced_heads).
+(settled_grid.one_misprint; the count files as printed), and a linked head printed "25 26" or "2 .3" for "25, 26" (odd_heads).
 Under a preamble that says the print holds misprints (holds_misprints; preambles.json's row or a reader's note) no clue
 word is corrected: a line-end hyphen stands as typed, and a reader's word one letter off ours holds the page until a
 look reads it so.
@@ -6762,35 +6762,107 @@ def number_slips(pid, clues, table=None):
     return out
 
 
-#: The further numbers a linked head prints after its own with a space and no comma: "24 8 17 for angry ..." of "23 24 8 17 for ...".
-SPACED_TAILS = re.compile(r"(?:\d{1,2}\s+)+(?=\W*[^\W\d_])")
+#: One further number of a linked head, whatever the page sets before and after it where a comma belongs: "26 ", "24. ", ".3 ",
+#: ", 7. ", "and 24 ac. ". A way is a letter or "ac", "dn" against the number, or the word where the clue's own words
+#: cannot open on it: closed with a stop, or in small letters before a capital.
+ODD_TAIL = re.compile(r"[\s.,;:&/+\u2013\u2014-]*(?:\band\s+)?(?<!\d)(\d{1,2})(?!\d)"
+                      r"(?:\s*([Aa]c|[Dd]n)\b\.?|([AD])\b|\s*([Aa]cross|[Dd]own)\.|\s+(across|down)(?=\s+[\"'(\u2018\u201c]*[A-Z]))?"
+                      r"(?=\s|[,;:&/]\s*\d|[.,;:]\s)")
 
 
-def spaced_heads(pid, lists, lengths):
-    """{(pid, light): clue_number_wrong row} of the linked heads the page prints with a space for a comma, "25 26 Shetland iris
-    (4, 4)" for "25, 26 ...", which number_slips then reads as it does a comma out of place. Only where every one of two or
-    more `lists` ({light: (text, count)}) has the line, its count fills no run of these lights but one from the head on, the
-    head alone among them, and each further light is one of the same way with no line of its own in any list. Numbers past
-    those are the clue's words ("8 17 for angry monarch's attendants")."""
+def odd_tails(light, text):
+    """[(further light, where its number ends in `text`)] of the numbers `text`, typed after the number of `light`, opens on,
+    each of the way said beside it, else `light`'s own. A bare number after one of the other way is either's: none from there."""
+    way, at, out = light.split("-")[1], 0, []
+    while m := ODD_TAIL.match(text, at):
+        said = next((w for w in m.groups()[1:] if w), "")
+        its = ("across" if said[0] in "aA" else "down") if said else way
+        if not said and out and not out[-1][0].endswith(way):
+            break
+        out.append((f"{int(m[1])}-{its}", at := m.end()))
+    return out
+
+
+def only_points(light, head, clues):
+    """Whether `clues` have no line for `light`, or only a pointer at `head` that names no light of the other way."""
+    said = re.search(r"\d\s?(a|d)", clues.get(light, ("",))[0], re.IGNORECASE)
+    return light not in clues or points_at(light, head, clues) and (not said or said[1].lower() == head.split("-")[1][0])
+
+
+def odd_heads(pid, lists, lengths):
+    """{(pid, light): clue_number_wrong row} of the linked heads the page prints with something else for a comma, "25 26 Shetland
+    iris (4, 4)", "22 24. Thinkers' diet" or "2 .3 Lofty comment" for "25, 26 ...", which number_slips then reads as it does
+    a comma out of place. Only where every one of two or more `lists` ({light: (text, count)}) has the line, its count fills
+    no run of these lights but one from the head on, the head alone among them, and each further light has no line of its own
+    in any list but a pointer at this one. Numbers past those are the clue's words ("8 17 for angry monarch's attendants")."""
     out = {}
     for light, (text, count) in (lists[0].items() if len(lists) > 1 else ()):
-        number, way = light.split("-")
         found = set()
         for clues in lists:
             said, n = clues.get(light) or ("", None)
-            m = SPACED_TAILS.match(said or "")
-            run = [light, *(f"{int(t)}-{way}" for t in m[0].split())] if m and n else [light]
+            run = [light, *(k for k, _ in odd_tails(light, said or ""))] if n and not labelled(light, said) else [light]
             fits = [tuple(run[:i]) for i in range(1, len(run) + 1) if len(set(run[:i])) == i and set(run[:i]) <= set(lengths)
                     and sum(lengths[k] for k in run[:i]) == settled_grid.printed_total((said, n))]
-            found.add(fits[0] if len(fits) == 1 and len(fits[0]) > 1 and not any(k in c for k in fits[0][1:] for c in lists) else None)
+            found.add(fits[0] if len(fits) == 1 and len(fits[0]) > 1
+                      and all(only_points(k, light, c) for k in fits[0][1:] for c in lists) else None)
         if len(found) != 1 or not (group := found.pop()):
             continue
-        rest = re.sub(rf"^(?:\d+\s+){{{len(group) - 1}}}", "", text)
-        numbers = [k.split("-")[0] for k in group]
-        out[pid, light] = (f"{' '.join(numbers)} {rest} ({count})", f"{', '.join(numbers)} {rest} ({count})", (
-            f"two readers typed the numbers {' '.join(numbers)} with no comma between them; the count fills {' and '.join(group)} "
-            f"together, and the page has no line for {' or '.join(group[1:])}"))
+        rest = re.sub(r"^\s*[.,;:]?\s+", "", text[odd_tails(light, text)[len(group) - 2][1]:])
+        if not re.search(r"[^\W\d_]", rest):
+            continue
+        number, way = light.split("-")
+        numbers = [number, *(n + ("" if its == way else its[0].upper()) for n, its in (k.split("-") for k in group[1:]))]
+        printed = f"{number} {text[:len(text) - len(rest)].rstrip()}"
+        out[pid, light] = (f"{printed} {rest} ({count})", f"{', '.join(numbers)} {rest} ({count})", (
+            f"two readers typed the numbers {printed} with no plain comma between them; the count fills {' and '.join(group)} "
+            f"together, and the page has no clue of its own for {' or '.join(group[1:])}"))
     return out
+
+
+#: The name a typist gives the English cryptic of a page whose Australian one took the plain id, "canberra-890817-english".
+ENGLISH_BESIDE = re.compile(r"([a-z]+-\d+)-english")
+
+
+def cryptic_typed(ocr, title, lists):
+    """(what the heading over the typed puzzle says, the text it is printed in) of a Trove article `ocr` headed `title`, whose
+    typed readings are `lists` ({light: (text, count)} each). A page that names no Australian cryptic is (None, `ocr`), or "other" where ten or
+    more clues were typed and its text has under three: they are of a puzzle beside it, which Trove keeps as another article.
+    One that does is asked which of its puzzles (file_trove_puzzles.puzzles) prints the typed clues: "australian",
+    "cryptic" or "quick", or "" where the text does not tell, its puzzles run together or its clues unreadable."""
+    import file_trove_puzzles as ftp
+
+    def names_it(text):
+        return any(ftp.said(line) == "australian" for line in ftp.heading_lines(text.splitlines()))
+    printed = ftp.puzzles(ocr, title)
+    said = {w for clues in lists for text, _ in clues.values() if len(w := held_copies.words(text)) > 11}
+    if not (names_it(ocr) or ftp.said(title) == "australian" or any(what == "australian" for what, _, _ in printed)):
+        whole = held_copies.words(ocr)
+        return "other" if len(said) >= 10 and sum(w in whole for w in said) < 3 else None, ocr
+    ranked = sorted(((sum(w in held_copies.words(text) for w in said), what or "", text) for what, _, text in printed), reverse=True)
+    held, what, text = ranked[0]
+    if held < 3 or any(2 * other >= held for other, _, _ in ranked[1:]) or (what != "australian" and names_it(text)):
+        return "", ocr
+    return what, text
+
+
+def english_beside(stems, editions, heading, filed):
+    """({plain id: stem}, {stem: why it is held}) of the typed `stems` named ENGLISH_BESIDE. Such a page is the plain id's puzzle
+    where the plain id's own typing is of the same article (`editions`, {stem: article}) and is the Australian cryptic, a
+    series not filed here, or not in the article at all (`heading(stem)`, cryptic_typed's word); never where the plain id is on the site (`filed`)."""
+    ids, held = {}, {}
+    for stem, plain in sorted((m[0], m[1]) for m in map(ENGLISH_BESIDE.fullmatch, stems) if m):
+        if plain in filed:
+            held[stem] = f"held: {plain} is already on the site"
+        elif plain not in stems:
+            held[stem] = f"held: no typing of {plain} shows that puzzle to be the page's Australian cryptic"
+        elif not editions.get(stem) or editions[stem] != editions.get(plain):
+            held[stem] = f"held: --editions does not give {stem} and {plain} one article"
+        elif (what := heading(plain)) not in ("australian", "other"):
+            held[stem] = (f"held: {plain} is the page's {what} crossword, not its Australian one" if what else
+                          f"held: the article's text does not show {plain} to be its Australian cryptic")
+        else:
+            ids[plain] = stem
+    return ids, held
 
 
 #: A count with its words told after a dash, "(9 \u2013 2 words)" (No 605's 13 across): the write gate reads the dash and
@@ -13121,7 +13193,25 @@ def main(argv=None):
         said = {p.get("number") for e in day_editions(fa, of_day, series, day)
                 for p in (of_day[e].get("scan") or {}).get("puzzles") or ()} - {None}
         return said.pop() if len(said) == 1 else None if said or series in OWN_ROUTES else day_gap(fa, series, day)
-    ids, unknown = identified(typed, printed, told, titled, days)
+
+    def heading_of(stem):
+        """cryptic_typed() of typed page `stem`, or (None, None) where its article's text is not cached."""
+        import file_trove_puzzles as ftp
+        d = ftp.CACHE / str(told_edition.get(stem))
+        if not (d / "ocr.txt").exists():
+            return None, None
+        title = json.loads((d / "meta.json").read_text(encoding="utf-8")).get("title") or "" if (d / "meta.json").exists() else ""
+        return cryptic_typed((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"), title,
+                             [typed_clues([folder / f"{stem}.txt"])[0] or {} for folder in typed[stem].values()])
+    plain = {m[1] for stem in typed if (m := ENGLISH_BESIDE.fullmatch(stem))}
+    beside, apart = english_beside(typed, told_edition, lambda stem: heading_of(stem)[0],
+                                   held_copies.filed_ids(fa.ROOT, plain) if plain else ())
+    ids, unknown = identified([stem for stem in typed if stem not in {*beside, *beside.values(), *apart}], printed, told, titled, days)
+    ids.update({pid: (stem, "") for pid, stem in beside.items()})
+    unknown.update(apart)
+    # the plain id's row is the English cryptic's: its Australian one has a row of its own
+    unknown.update({f"{pid}-australian": f"gate: the heading is not the English cryptic's: {pid} is typed from the page's other cryptic"
+                    for pid in beside})
     pages = {pid: typed[stem] for pid, (stem, _) in ids.items()}
     stem_of = {pid: stem for pid, (stem, _) in ids.items()}
     day_of = {pid: day for pid, (_, day) in ids.items()}
@@ -13499,7 +13589,7 @@ def main(argv=None):
         row["result"] = "filed" if args.file else "files"
 
     def own_slips(pid, grids, rows_):
-        """Lay the rows of the page's own slips that its two typings prove (spaced_heads, settled_grid.one_misprint), where both
+        """Lay the rows of the page's own slips that its two typings prove (odd_heads, settled_grid.one_misprint), where both
         typed the grid `rows_` it is filed on: into the tables now, for every gate to read, and into `slipped` for
         the files once the page is filed. A page with a preamble, which may say why a count is off, proves none."""
         folders = [d for name, d in pages[pid].items() if name in grids and (d / f"{stem_of[pid]}.txt").exists()]
@@ -13508,7 +13598,7 @@ def main(argv=None):
         if why or len(drawn) < 2 or any(g != rows_ for g in drawn) or misprints_said(pid) \
                 or any(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()):
             return
-        heads = {key: row for key, row in spaced_heads(pid, lists, lengths_of(rows_)).items() if key not in source_rows.CLUE_NUMBER_WRONG}
+        heads = {key: row for key, row in odd_heads(pid, lists, lengths_of(rows_)).items() if key not in source_rows.CLUE_NUMBER_WRONG}
         source_rows.CLUE_NUMBER_WRONG.update(heads)
         lists = [number_slips(pid, clues) for clues in lists]
         counts = {}
@@ -15237,6 +15327,18 @@ def main(argv=None):
         if record and pid in shown:
             row["date"] = meta["date"]
 
+    def other_heading(pid):
+        """Why a typed Canberra page is not the English cryptic's: a reader's note or the cached article heads it as another."""
+        heads = [note_of(folder / f"{stem_of[pid]}.note.txt").get("title") for folder in pages[pid].values()]
+        import file_trove_puzzles as ftp
+        if named := next((h for h in heads if h and ftp.said(h) == "australian"), None):
+            return f"gate: the heading is not the English cryptic's: {named}"[:300]
+        what, text_under[pid] = heading_of(stem_of[pid])
+        if what == "":
+            return "held: the page prints an Australian cryptic, and the article's text does not tell whether it is the one typed"
+        return f"gate: the heading is not the English cryptic's: the typed clues are the page's {what} crossword's" \
+            if what not in (None, "cryptic") else None
+
     def canberra_page(pid):
         """A Trove article (--editions "id", "page" = the article) filed by file_trove_puzzles.consider with the typed
         clues in place of its OCR's lists."""
@@ -15277,7 +15379,7 @@ def main(argv=None):
             if not drawn:
                 row["result"] = why
                 return
-        text_of = "" if untexted else (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
+        text_of = "" if untexted else text_under[pid]
         lettered, why = lettered_clues([folder / f"{stem_of[pid]}.loose" for folder in pages[pid].values()])
         if why:
             row["result"] = why
@@ -15407,6 +15509,7 @@ def main(argv=None):
 
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
     saved_files = saved_scans.Scans()
+    text_under = {}  # {pid: the cached text its puzzle is printed in}, other_heading()
     slipped = {}  # {pid: {table: {(pid, light): row}}}, own_slips()
     shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
     weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh(), looked_over_slips()
@@ -15419,7 +15522,9 @@ def main(argv=None):
             rows[pid]["result"] = "already filed"
             continue
         try:
-            if take_forms(pid) and two_or_settled(pid):
+            if series == "canberra" and (why := other_heading(pid)):
+                rows[pid]["result"] = why
+            elif take_forms(pid) and two_or_settled(pid):
                 alone = not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values())
                 (figured_page if alone else filed_page if pid in filed else routes.get(series, scan_page))(pid)
         except Exception as e:  # one bad page is a row, not the end of the run
