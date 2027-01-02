@@ -14,7 +14,8 @@ const { EVENTS, LADDER, ROOT, assert, beacons, clueText, defTexts, entryId, ev, 
 {
   const puzzles = global.window.CRYPTIC_PUZZLES;
   // Nor an `unclued` one: its grid has squares no entry covers, so filling every entry below would not finish it.
-  const id = Object.keys(puzzles).sort().find((k) => !puzzles[k].unclued
+  // Nor one with clue lines off the grid (Azed 2025): each has an answer box of its own to fill.
+  const id = Object.keys(puzzles).sort().find((k) => !puzzles[k].unclued && !(puzzles[k].offGrid || []).length
     && (puzzles[k].entries || []).every((e) => e.solution));
   assert(id, "some puzzle in the corpus ships every solution, all of it clued");
   const open = () => openFromPicker(id);
