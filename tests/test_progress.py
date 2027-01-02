@@ -308,6 +308,10 @@ assert P.steady_rate([("2026-12-01", 90), ("2026-12-03", 70), ("2026-12-04", 60)
 # index's filed/solved/hinted, keeps the recorded known and queue, and stays
 # nested; the page says the time it was built.
 from datetime import datetime
+import tempfile
+from unittest import mock
+import page_progress
+import solutions_wanted
 night = dict(P.load(path))
 night["2026-10-09"] = {"times": [10, 3, 4, 3, 2, 30, 4], "azed": [None, None, 1, 1, 1, None, None]}
 P.save(night, path)
@@ -353,6 +357,18 @@ assert total == 24 and rows[0][3] == B.NO_DATE, rows
 assert main.index("<h2>What") < main.index("<h2>By paper") < main.index("<h2>On the site") < main.index("<h2>Not in our")
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
+# Answers held while their print is looked for are not dated before the release; without the hold, as before.
+pace = [0, 1.0, 1.0, None, 0, None]
+with tempfile.TemporaryDirectory() as tmp, mock.patch.object(solutions_wanted, "COLD_HOLD", Path(tmp) / "hold.tsv"):
+    solutions_wanted.COLD_HOLD.write_text("times-h\t2026-10-20\tsought\nazed-h\t2026-11-20\tsought\n")
+    lacking = [{"id": "times-h", "series": "times", "hasSolutions": False},
+               {"id": "azed-h", "series": "azed", "hasSolutions": True}]
+    holds = page_progress.hold_days(lacking, "2026-10-09", {})
+    assert holds == {"times": 11}, holds
+    assert page_progress.held_to(pace, holds["times"]) == [0, 11, 11, None, 0, None]
+    assert page_progress.held_to(pace, holds.get("azed", 0)) == pace
+    assert page_progress.hold_days(lacking, "2026-10-20", {}) == {}, "the hold is over on its release day"
+
 # A page built after London midnight, before the day's count, opens no new day: its live point is the history's
 # day, not a calendar date with the one before it missing. A count already made for that date moves it on.
 from datetime import timezone

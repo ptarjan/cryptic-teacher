@@ -4,9 +4,10 @@ Part of tools/build_seo_pages.py, which imports every name here.
 """
 
 import collections
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import set_aside
+import solutions_wanted
 import coverage_plans
 import progress  # the phase history /progress/ draws
 import puzzle_io
@@ -114,6 +115,25 @@ def done_by(wait, today):
     return when.strftime("%-d %b" if wait < 60 else "%b %Y")
 
 
+def hold_days(puzzles, today, later):
+    """{series: days from `today` to the last release of its filed puzzles that lack answers and are held from a
+    solve (tools/data/cold_hold.tsv), none of them set aside}."""
+    now = date.fromisoformat(today)
+    holds = {pid: until for pid, (until, _, _) in solutions_wanted.hold_lines()[0].items() if now < until}
+    aside = {*set_aside.load(), *later}
+    out = {}
+    for p in puzzles:
+        pid = p.get("id")
+        if pid in holds and pid not in aside and not p.get("hasSolutions"):
+            out[p["series"]] = max(out.get(p["series"], 0), (holds[pid] - now).days)
+    return out
+
+
+def held_to(wait, days):
+    """`wait` (waits()) with no date for answers, or for the hints that follow them, before a hold of `days` ends."""
+    return [max(w, days) if STAGES[i] in ("solved", "filed") and w is not None else w for i, w in enumerate(wait)]
+
+
 def split_kinds(series, sp):
     """A Split's puzzles left, by kind of work; they add up to its target less its hinted."""
     out = dict.fromkeys(coverage_plans.KINDS, 0)
@@ -165,7 +185,7 @@ def pile_list(series, sp, wait, today, moved=None, trends=None):
 ASIDE = ("cut-scan", "by-hand")
 
 
-def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
+def paper_bars(splits, wait, today, pages=(), moved=None, trends=None, holds=None):
     """Each paper's own bar over its target, the most left first, opening to its piles; the
     finished ones are named in a line after. A paper in `pages` links to its page (Paul 10-12: "clicking By
     series should take you to that series")."""
@@ -184,7 +204,7 @@ def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
     rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
                    f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'
                    f'<span class="hn">{sum(papers[s].piles.values()):,} left</span></summary>'
-                   f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s), trends)}{aside(s)}</details>' for s in left)
+                   f'{pile_list(s, papers[s], held_to(wait, (holds or {}).get(s, 0)), today, (moved or {}).get(s), trends)}{aside(s)}</details>' for s in left)
     return (f'<div class="hbars papers">{rows}</div>'
             + (f'<p>Finished: {", ".join(map(name, done))}. Every puzzle of theirs with a known free copy is done.</p>'
                if done else ""))
@@ -256,6 +276,10 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     wait = waits(days, today, stages)
     if stages[3] and counts.get("readPace", 0) >= 1:  # the unread pages' own nightly fall, where it is recorded
         wait[3] = stages[3] / counts["readPace"]
+    later = set_aside.load_later()
+    holds = hold_days(idx["puzzles"], today, later)
+    # A paper's piles are floored by its own holds (paper_bars), every sum over papers by the last of them.
+    unheld, wait = wait, held_to(wait, max(holds.values(), default=0))
     moved = {s: dict(fell) for s, fell in counts.get("moved", {}).items()}
     for (s, key), (_, day) in progress.site_piles(days).items():
         moved.setdefault(s, {})[key] = day
@@ -272,7 +296,6 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     whole = done_by(None if None in wait else max(wait), today)
     lead = f"{stages[0]:,} of the {target:,} puzzles in our target have full hints: {share}. {left:,} left"
     lead += f", done by about {whole}." if left and whole != NO_DATE else "."
-    later = set_aside.load_later()
     onsite = [why for p in idx["puzzles"] if (why := set_aside.on_site(
         p.get("id"), p.get("hasSolutions"), p.get("annotated") or puzzle_io.takes_no_hints(p), p.get("later"), later))]
     held += len(onsite)  # set aside, and on the site still
@@ -298,7 +321,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
             "<h2>What\u2019s left</h2>", news(nights, counts.get("at")), left_chart(nights),
             left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),
             "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
-            paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),
+            paper_bars(splits, unheld, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at")), holds),
             aside_fold(splits, {p.get("id") for p in idx["puzzles"]}, onsite=onsite),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
