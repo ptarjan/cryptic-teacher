@@ -429,6 +429,9 @@ class Log:
                 self.paused = False
                 return [self.out("──", "resumed: the game is over, image work goes on")]
             return []
+        if body == "game over" and self.paused:  # the queue's own word: its desktop watcher may log elsewhere
+            self.paused = False
+            return [self.out("──", "resumed: the game is over, image work goes on")]
         if head == "desktop-bound:":
             if "yielding" in body and not self.paused:
                 self.paused = True
