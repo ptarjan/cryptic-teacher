@@ -669,7 +669,20 @@ def ends_on_function(text, preamble):
     return bool(named and re.search(rf"(?<!\w){named[1]} ?\(\d+(?:, ?\d+)+\)[\])]*$", text or ""))
 
 
-def left_count(text, totals=(), at=(None, None)):
+#: A figure in a bracket that the clue's closing quote shuts in with the words ("stark ----' (8)\" (13)").
+QUOTED_COUNT = re.compile(r"\((\d{1,2})\)[\"'\u2019\u201d]+")
+
+
+def quoted_count(text, count):
+    """[the last token] of a clue that ends on a bracketed figure inside its closing quote, before the printed `count`
+    of its own and another number than it: the words' own, as the setter quotes a line with a gap. Else []."""
+    last = (text.split() or [""])[-1]
+    m = QUOTED_COUNT.fullmatch(last)
+    return [last] if m and count and int(m.group(1)) != sum(counts(count)) and \
+        re.search(r"[\"'\u2018\u201c]", text[:-len(last)]) else []
+
+
+def left_count(text, totals=(), at=(None, None), printed=()):
     """`text` cut of the count a scan reader left on it, or None when it holds none. A scanned clue ends at its
     own printed count, and the count has its own key, so a trailing bracket of figures (or of nothing: a count
     lost to "()") is that count, whether the reader lost a comma ("(74)" for "7,4"), a digit ("(37)") or the
@@ -679,7 +692,10 @@ def left_count(text, totals=(), at=(None, None)):
     cut into parts of one or two with the commas lost, fill one of `totals` (the light's, its group's) together:
     "(910)" is 9,10 over nineteen squares. Text with no letter before the bracket is no clue's words and is
     left to the caller. `at`, (puzzle id, light): a line the page was seen to end on another light's count keeps it
-    (ends_uncounted)."""
+    (ends_uncounted). `printed`: the clue's `asPrinted`; a bracket among them that a closing
+    quote shuts in is the words'."""
+    if printed and (last := (text or "").split()[-1:]) and last[0] in printed and last[0][-1] in "\"'\u2019\u201d":
+        return None
     if ends_uncounted(*at, text) or totals and bracketed_pointer(text, totals):
         return None
     m = _LEFT.search(text or "")

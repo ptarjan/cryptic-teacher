@@ -7,6 +7,8 @@ import _path  # puts tools/ on sys.path
 misprinted number is matched to the one light that points back, and a pointer may bracket its direction."""
 import sys
 
+import enumeration
+import file_trove_puzzles as trove
 import file_typed_pages as ft
 import repair_fetched
 
@@ -43,6 +45,32 @@ def test_a_number_before_the_count_and_an_unlisted_word_stay():
     odd = 'Came mostly from other "thimble ninkers," \'tis said'
     assert kept(odd, "6") == (['ninkers,"'], odd)
     assert kept(odd, "6", ())[0] is None  # one reading alone keeps nothing
+
+
+QUOTED = "\"'He had great fortitude of mind.' 'No, Sir, stark ----' (8)\""
+
+
+def test_a_count_shut_in_the_closing_quote_stays():
+    assert kept(QUOTED, "13") == (["(8)\""], QUOTED)
+    assert kept(QUOTED, "13", ())[0] is None  # one reading alone keeps nothing
+    assert kept(QUOTED, "8")[0] is None  # its own count, left on the words
+    assert enumeration.quoted_count(QUOTED, None) == []  # no count of its own: this is it
+    assert enumeration.quoted_count("Stark one (8)\"", "13") == []  # a stray mark, no quote opened
+
+
+def test_a_scans_left_count_is_still_cut():
+    assert enumeration.left_count(QUOTED) == QUOTED[:-len(" (8)\"")]
+    assert enumeration.left_count(QUOTED, printed=["(8)\""]) is None
+    assert enumeration.left_count("Stark (8)", printed=["(8)"]) == "Stark"
+
+
+def test_a_heading_with_its_c_read_as_g_is_settled_by_the_clues():
+    def page(clue):
+        rows = lambda ns: "\n".join(f"{n} {clue} (7)" for n in ns)
+        return f"CRYPTIG 287Q\nACROSS\n{rows(range(1, 29, 3))}\nDOWN\n{rows(range(2, 28, 3))}\n"
+    what = lambda clue: [p[0] for p in trove.puzzles(page(clue), "CRYPTIC287C")]
+    assert what("Sailor returns with a strange old parrot") == ["cryptic"]
+    assert what("Stoppage") == ["quick"]
 
 
 def test_a_labels_wrong_number_is_the_light_that_points_back():

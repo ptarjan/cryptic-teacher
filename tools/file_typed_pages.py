@@ -97,6 +97,9 @@ copy not answering: saved_scans) holds the page and says so. Only a scan that wa
     "leaf"): dated by the edition, its number checked the same way. A typed .grid must equal the picture's (two typed
     alike where the reader reads none). Held too: a light one reading types
     twice, a label left on a clue's words, and a clue of the Concise's lists, which the page can print for the same lights.
+A page of two typings that prints no preamble, its blocks typed alike, has two slips of the paper's own taken (own_slips), each
+with its row, written as the page files: the one count that does not fill its light where every other count does
+(settled_grid.one_misprint; the count files as printed), and a linked head printed "25 26" for "25, 26" (spaced_heads).
 Under a preamble that says the print holds misprints (holds_misprints; preambles.json's row or a reader's note) no clue
 word is corrected: a line-end hyphen stands as typed, and a reader's word one letter off ours holds the page until a
 look reads it so.
@@ -6273,9 +6276,9 @@ def misprint_proven(told, clues):
         return None, f"no answer that fills {unfilled}"
     held = dict(zip(lit[light], answers[light]))
     shared = {k: [a == held[c] for a, c in zip(answers[k], lit[k]) if c in held] for k in proof["crossings"] if k != light}
-    if len(shared) < (1 if half_turned(rows) else 2) or not all(v == [True] for v in shared.values()):
+    if len(shared) < (1 if settled_grid.half_turned(rows) else 2) or not all(v == [True] for v in shared.values()):
         return None, f"its crossing answers do not bear out {proof['answer']}: {sorted(proof['crossings'])}"
-    if open_ := sorted(uncounted & clued if half_turned(rows) else uncounted):
+    if open_ := sorted(uncounted & clued if settled_grid.half_turned(rows) else uncounted):
         return None, f"no count for {open_}, which a wrong bar could cut or join unseen"
     return {light: len(lit[light])}, None
 
@@ -6289,16 +6292,6 @@ def misprint_row(told, proven, clues):
         f"which {proof['answer']} fills, crossing {' and '.join(proof['crossings'].values())}: bars typed blind and bars measured on the picture agree, every printed number "
         f"starts its light, every other count fills its own, two readings give the count, and the light was looked at "
         f"enlarged ({proof['looked']})")]
-
-
-def half_turned(rows):
-    """Whether every bar and block of `rows` has its half-turn twin."""
-    R, C = len(rows), len(rows[0])
-    bars = {(r, c, r, c + 1) for r in range(R) for c in range(C - 1) if rows[r][c] in "r+"}
-    bars |= {(r, c, r + 1, c) for r in range(R - 1) for c in range(C) if rows[r][c] in "b+"}
-    blocks = {(r, c) for r in range(R) for c in range(C) if rows[r][c] == "#"}
-    return (bars == {(R - 1 - y, C - 1 - x, R - 1 - r, C - 1 - c) for r, c, y, x in bars}
-            and blocks == {(R - 1 - r, C - 1 - c) for r, c in blocks})
 
 
 def printed_back(puzzle, printed):
@@ -6766,6 +6759,37 @@ def number_slips(pid, clues, table=None):
         elif printed and meant and meant.startswith(f"{number} ") and (tail := linked_form(light, text)).startswith(",") \
                 and held_copies.exact(f"{number}{tail}") == held_copies.exact(held_copies.COUNT.sub("", printed)):
             out[light] = held_copies.COUNT.sub("", meant)[len(number) + 1:], count
+    return out
+
+
+#: The further numbers a linked head prints after its own with a space and no comma: "24 8 17 for angry ..." of "23 24 8 17 for ...".
+SPACED_TAILS = re.compile(r"(?:\d{1,2}\s+)+(?=\W*[^\W\d_])")
+
+
+def spaced_heads(pid, lists, lengths):
+    """{(pid, light): clue_number_wrong row} of the linked heads the page prints with a space for a comma, "25 26 Shetland iris
+    (4, 4)" for "25, 26 ...", which number_slips then reads as it does a comma out of place. Only where every one of two or
+    more `lists` ({light: (text, count)}) has the line, its count fills no run of these lights but one from the head on, the
+    head alone among them, and each further light is one of the same way with no line of its own in any list. Numbers past
+    those are the clue's words ("8 17 for angry monarch's attendants")."""
+    out = {}
+    for light, (text, count) in (lists[0].items() if len(lists) > 1 else ()):
+        number, way = light.split("-")
+        found = set()
+        for clues in lists:
+            said, n = clues.get(light) or ("", None)
+            m = SPACED_TAILS.match(said or "")
+            run = [light, *(f"{int(t)}-{way}" for t in m[0].split())] if m and n else [light]
+            fits = [tuple(run[:i]) for i in range(1, len(run) + 1) if len(set(run[:i])) == i and set(run[:i]) <= set(lengths)
+                    and sum(lengths[k] for k in run[:i]) == settled_grid.printed_total((said, n))]
+            found.add(fits[0] if len(fits) == 1 and len(fits[0]) > 1 and not any(k in c for k in fits[0][1:] for c in lists) else None)
+        if len(found) != 1 or not (group := found.pop()):
+            continue
+        rest = re.sub(rf"^(?:\d+\s+){{{len(group) - 1}}}", "", text)
+        numbers = [k.split("-")[0] for k in group]
+        out[pid, light] = (f"{' '.join(numbers)} {rest} ({count})", f"{', '.join(numbers)} {rest} ({count})", (
+            f"two readers typed the numbers {' '.join(numbers)} with no comma between them; the count fills {' and '.join(group)} "
+            f"together, and the page has no line for {' or '.join(group[1:])}"))
     return out
 
 
@@ -9585,9 +9609,9 @@ def label_groups(clues, cells, links=None, lineless=(), shared=None):
 
 def keep_printed(puzzle, alike):
     """Lay in `asPrinted` the tokens the write's mends would take off or change in a clue of `alike` (typed alike to the
-    letter twice): a count inside the words ("Little girl (10), outwardly brash"), else the one or two words the paper
-    misspelt ("soneone") or set as no word is spelt ("ninkers"). A clue the mends change in more words than that is left for
-    the write check to hold. A page typed once has its misprint typed alike by a closer look at the clue. In any clue typed
+    letter twice): a count inside the words ("Little girl (10), outwardly brash") or in its closing quote
+    (enumeration.quoted_count), else the one or two words the paper misspelt ("soneone") or set as no word is spelt
+    ("ninkers"). A clue the mends change in more words than that is left for the write check to hold. A page typed once has its misprint typed alike by a closer look at the clue. In any clue typed
     with its count, a number before that count is the words' own ("round about 51 (5)"), no count read twice. A
     clue of figures and signs alone ("9−1+0=0") has no word to check: all of it is the print's."""
     import file_archive_org_puzzles as fa
@@ -9610,6 +9634,9 @@ def keep_printed(puzzle, alike):
         inner = [w for w in text.split()[:-1] if re.fullmatch(r"\(\d{1,2}\)\W*", w)]
         gone = (inner or list((collections.Counter(text.split()) - collections.Counter(now[light].split())))) if lost else \
             [raw for raw, why in fa.suspect(text, printed=clue.get("asPrinted") or ()) if why == "not a word"]
+        # a bracketed figure at the end is the words' only by enumeration.quoted_count: else it is the count, left on them
+        gone = [w for w in gone if not (w == end[0] and enumeration.QUOTED_COUNT.fullmatch(w))]
+        gone += enumeration.quoted_count(text, clue.get("enumeration"))
         if 0 < len(gone) <= 2:
             clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *gone]))
 
@@ -13471,6 +13498,27 @@ def main(argv=None):
             clues_only.write(record)
         row["result"] = "filed" if args.file else "files"
 
+    def own_slips(pid, grids, rows_):
+        """Lay the rows of the page's own slips that its two typings prove (spaced_heads, settled_grid.one_misprint), where both
+        typed the grid `rows_` it is filed on: into the tables now, for every gate to read, and into `slipped` for
+        the files once the page is filed. A page with a preamble, which may say why a count is off, proves none."""
+        folders = [d for name, d in pages[pid].items() if name in grids and (d / f"{stem_of[pid]}.txt").exists()]
+        drawn = [*grids.values()] if len(folders) > 1 else []
+        lists, why = typed_lists({d: d for d in folders}, stem_of[pid], moved_of(pid))
+        if why or len(drawn) < 2 or any(g != rows_ for g in drawn) or misprints_said(pid) \
+                or any(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()):
+            return
+        heads = {key: row for key, row in spaced_heads(pid, lists, lengths_of(rows_)).items() if key not in source_rows.CLUE_NUMBER_WRONG}
+        source_rows.CLUE_NUMBER_WRONG.update(heads)
+        lists = [number_slips(pid, clues) for clues in lists]
+        counts = {}
+        if (found := settled_grid.one_misprint(drawn, lists, further_lights)) and (pid, found[0]) not in source_rows.PRINTED_COUNT_WRONG:
+            light, printed, cells = found
+            counts[pid, light] = (printed, str(cells), f"two readers drew the grid alike and give {light} {cells} squares, two typed the "
+                                  f"count {printed}, and every other count of the page fills its light")
+            source_rows.PRINTED_COUNT_WRONG.update(counts)
+        slipped[pid] = {"clue_number_wrong": heads, "printed_count_wrong": counts}
+
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
@@ -13625,6 +13673,8 @@ def main(argv=None):
                 gale_page(pid, fa.TOOL, puzzle, own, {})
             return
         lengths = full_squares.room(copy_)
+        if not further and pid not in grid_told and not parted:
+            own_slips(pid, typed_grids(args.readings, stem_of[pid]), held_rows(fa, copy_))
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
         clues, by, alike, readers = got
@@ -15254,6 +15304,8 @@ def main(argv=None):
                        for name, folder in pages[pid].items()}
         bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
         drawn = typed_grid(None, grids)[0] if grids else None
+        if not further:
+            own_slips(pid, grids, drawn)
         if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)),
                               alone=bare, lengths=lengths_of(drawn) if drawn else None)):
             return
@@ -15355,6 +15407,7 @@ def main(argv=None):
 
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
     saved_files = saved_scans.Scans()
+    slipped = {}  # {pid: {table: {(pid, light): row}}}, own_slips()
     shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
     weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh(), looked_over_slips()
     witnessed = {}  # {pid: {clue text: why a guard refuses it unseen}}
@@ -15377,6 +15430,11 @@ def main(argv=None):
         if rows[pid].get("result") == "filed" and pid in grid_told:
             settled_grid.record(grid_told[pid])
             sharded_table.update("printed_count_wrong", {f"{pid}/{light}": list(row) for light, row in misprints.get(pid, {}).items()})
+        for table, new in slipped.get(pid, {}).items():
+            if rows[pid].get("result") == "filed":
+                sharded_table.update(table, {f"{p}/{light}": list(row) for (p, light), row in new.items()})
+            elif new:
+                rows[pid].setdefault("slips", {})[table] = {light: list(row) for (_, light), row in new.items()}
         if rows[pid].get("result") == "filed" and marked_of.get(pid):
             sharded_table.update("printed_letters", {
                 f"{pid}/{light}": [text, text, f"the cut shows the mark, read as {row[2]} by {row[3]}, {row[4]}"]

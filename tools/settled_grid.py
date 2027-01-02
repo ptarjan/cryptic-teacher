@@ -297,6 +297,59 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
     return None
 
 
+def half_turned(rows):
+    """Whether every bar and block of `rows` has its half-turn twin."""
+    R, C = len(rows), len(rows[0])
+    bars = {(r, c, r, c + 1) for r in range(R) for c in range(C - 1) if rows[r][c] in "r+"}
+    bars |= {(r, c, r + 1, c) for r in range(R - 1) for c in range(C) if rows[r][c] in "b+"}
+    blocks = {(r, c) for r in range(R) for c in range(C) if rows[r][c] == "#"}
+    return (bars == {(R - 1 - y, C - 1 - x, R - 1 - r, C - 1 - c) for r, c, y, x in bars}
+            and blocks == {(R - 1 - r, C - 1 - c) for r, c in blocks})
+
+
+#: A count that is figures alone: "(4 or 6)" and "(two words)" say more than one number of squares.
+FIGURES = re.compile(r"\d{1,2}(?:\s*[,\-\u2013'. ]\s*\d{1,2})*")
+
+
+def one_misprint(grids, lists, tails_of=None):
+    """(light, the count printed, its squares) of the one count that two typings of a page print alike and its light does not
+    fill, or None. `grids`: the rows each typed; `lists`: each one's clues ({light: (text, count)}); `tails_of` as by_counts takes it.
+
+    A count is the paper's slip, and no misread square or hidden link, only where nothing else of the page is off:
+    - the grids are one, with every block and bar at its half-turn twin;
+    - each list has a clue for every light and for no other, and every light has a count of its own or is in a linked clue whose
+      count fills all its lights. A light left with neither could be the rest of the misfit's answer;
+    - one count alone does not fill its light. Two could be one wrong square, or two clues under each other's numbers;
+    - the light stands in no link, and the count is over its squares by less than the page's shortest light. A count over by more
+      can be of an answer that runs on through lights with clues of their own ("4, 11, 4 Whistler's alleged reply", its label
+      left on the words);
+    - its half-turn twin is another light, whose squares are as many: a pair of squares
+      misread at the one is misread at the other, whose count would not fit either. A light that is its own twin has only its
+      count against its squares, so it passes only where the two differ by an odd number, which no such pair can give."""
+    import reconstruct_grid as rg
+    if len(grids) < 2 or len(lists) < 2 or any(g != grids[0] for g in grids) or not half_turned(rows := grids[0]):
+        return None
+    lights = {f"{n}-{way}": cells for (n, way), cells in rg.light_cells(rows).items()}
+    size, off = {k: len(cells) for k, cells in lights.items()}, {}
+    if by_counts(lights, lists, misprinted=off, tails_of=tails_of) or len(off) != 1:
+        return None
+    (light,) = off
+    for clues in lists:
+        links = {k: [k, *(tails_of(k, clues, size) if tails_of else ())] for k in clues if printed_total(clues[k])}
+        if set(clues) - set(lights) or set(lights) - {k for group in links.values() for k in group} \
+                or any(len(group) > 1 and light in group for group in links.values()):
+            return None
+    printed = lists[0][light][1]
+    if any(clues[light][1] != printed for clues in lists) or not FIGURES.fullmatch(printed or ""):
+        return None
+    if total(printed) - size[light] >= min(size.values()):
+        return None
+    turned = {(len(rows) - 1 - y, len(rows[0]) - 1 - x) for y, x in lights[light]}
+    if turned == set(lights[light]) and (total(printed) - size[light]) % 2 == 0:
+        return None
+    return light, printed, size[light]
+
+
 def steady_shift(pid, preamble):
     """{"across", "down": squares a light has more than its count} of a page whose preamble says that every light of one
     way differs from its count by one same number (source_rows.counts_altered: Listener 2487), or None. A row that leaves

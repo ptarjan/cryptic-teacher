@@ -540,8 +540,9 @@ POINTER = re.compile(r"(?:yesterday\W{0,2}s|another|last \w+\W{0,2}s)\W+(?:(?:en
                      r"|(?:cryptic|quick)(?: crossword| puzzle)*\W+tomorrow", re.IGNORECASE)
 #: The footer that says what the puzzle over it was ("another" read "soother" among its misreadings).
 FOOTER = re.compile(r"\bsolution\s+and\s+\w+\s+(cryptic|quick)\b", re.IGNORECASE)
-#: A heading that says cryptic and numbers it as a Quick ("CRYPTIC 423Q"): one of the two is a misreading.
-BOTH_NAMES = re.compile(r"\bcryptic\W+\d{3,4} ?Q\W*$", re.IGNORECASE | re.MULTILINE)
+#: A heading that says cryptic and numbers it as a Quick ("CRYPTIC 423Q", or "CRYPTIG 287Q" with its C read as
+#: a G): one of the two is a misreading.
+BOTH_NAMES = re.compile(r"\bcrypti[cg]\W+\d{3,4} ?Q\W*$", re.IGNORECASE | re.MULTILINE)
 #: Words to a clue count under which a list is a Quick's ("Stoppage (9)"); a cryptic's clues run to seven or so.
 QUICK_WORDS = 4
 #: A heading that names the English cryptic ("English cryptic 1068", "Enalish Crvntic").
@@ -551,7 +552,7 @@ ENGLISH = re.compile(r"\be?n[a-z]{3,5}sh\b", re.IGNORECASE)
 TITLE_MARKS = (
     ("australian", re.compile(r"\baus[a-z]{3,9}n\W+(?:\w+\W+)?(?:cr[vy]|crossword|cr[a-z]?pt|[cg]ryp|cyp)", re.IGNORECASE)),
     # A heading that says both, "CRYPTIC 423Q": puzzles() settles it by the clues under it.
-    ("cryptic", re.compile(r"\bcryptic\W+\d{3,4} ?[Qq]\W*$", re.IGNORECASE)),
+    ("cryptic", re.compile(r"\bcrypti[cg]\W+\d{3,4} ?[Qq]\W*$", re.IGNORECASE)),
     ("quick", re.compile(r"\b(?:qu|ou)[a-z]{0,2}c[a-z]{0,3}\W{0,4}(?:cr|puzzle|clues|\d)|^\W*(?:quick|straightforward)\b"
                          r"(?:\W+clues)?\W*$|\bholiday crossword|\b(?-i:\d{3,4} ?Q)\W*$", re.IGNORECASE)),
     ("cryptic", re.compile(r"cryptic|\b(?:cr[vy][a-z*^?\[\]]{1,4}[ck]|cr[a-z]?pt[a-z]?c|[cg]?ryptic|cyptic)\b|\btimes crossword"
@@ -2999,7 +3000,8 @@ def consider(d, taken, typed=None, drawn=None, unprinted=(), told_day=None):
     if typed is not None:
         for e in puzzle["entries"]:
             clue = e.get("clue") or {}
-            if f"{e['number']}-{e['direction']}" in typed[1] and (odd := typed_printed(clue.get("text") or "")):
+            if f"{e['number']}-{e['direction']}" in typed[1] and (odd := [
+                    *typed_printed(text := clue.get("text") or ""), *enumeration.quoted_count(text, clue.get("enumeration"))]):
                 clue["asPrinted"] = odd
         as_printed_counts(puzzle, printed)
         pointer_counts(puzzle, typed[0])

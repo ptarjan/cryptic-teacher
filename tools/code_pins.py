@@ -1644,6 +1644,11 @@ STANDS = {
     # pages alone have. Reasoned, not measured on kept results.
     "7f53e34060e7e0da": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "36ac7e1b2f7f642e": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # enumeration.left_count leaves a bracketed figure that the clue's closing quote shuts in (`stark ----' (8)"`) where the clue's
+    # asPrinted names it. Only enumeration.quoted_count lays such a token, for clues two typings give alike:
+    # ocr_clues.suspect, which every other writer of asPrinted goes by, never flags one. So no kept read or join changes. Reasoned, not measured on kept results.
+    "f6abf06a0c297b57": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "a563554c428f1919": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

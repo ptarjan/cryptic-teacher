@@ -21,6 +21,7 @@ import puzzle_io
 import puzzle_write
 import reconstruct_grid
 import scan_queue
+import settled_grid
 import source_rows
 
 
@@ -1972,7 +1973,7 @@ def misprinted(rows):
 
 def test_a_misprinted_count_stands_on_its_whole_proof_and_nothing_less():
     clues, told = misprinted(["....", ".b..", "....", "...."])
-    assert not typed.half_turned(told["rows"])
+    assert not settled_grid.half_turned(told["rows"])
     assert typed.misprint_proven(told, clues) == ({"1-across": 4}, None)
     light, (printed, cells, why) = typed.misprint_row(told, {"1-across": 4}, clues)
     assert (light, printed, cells) == ("1-across", "5", "4") and "which ABCD fills" in why
@@ -2005,8 +2006,8 @@ def test_a_count_that_leaves_open_how_many_words_is_read_as_its_total():
 
 
 def test_a_half_turned_grid_may_leave_an_unclued_light_uncounted():
-    assert typed.half_turned(["..b.", ".b..", "...."]) and not typed.half_turned(["..b.", "....", "...."])
-    assert typed.half_turned(["#...", "....", "...#"]) and not typed.half_turned(["#...", "....", "...."])
+    assert settled_grid.half_turned(["..b.", ".b..", "...."]) and not settled_grid.half_turned(["..b.", "....", "...."])
+    assert settled_grid.half_turned(["#...", "....", "...#"]) and not settled_grid.half_turned(["#...", "....", "...."])
     clues, told = misprinted(["....", "....", "...."])
     assert "no count for" in typed.misprint_proven(told, {**clues, "2-down": {"text": "x"}})[1]
     del clues["2-down"]

@@ -729,7 +729,8 @@ def check_shape(puzzle, today, flags):
         # left on the words is that count misread, whatever it reads (enumeration.left_count; the writer cuts it).
         elif (from_ocr(puzzle)
               and not e["clue"].get("pairedCount")
-              and enumeration.left_count(clue, {e.get("length"), group_total}, (pid, eid)) is not None):
+              and enumeration.left_count(clue, {e.get("length"), group_total}, (pid, eid),
+                                         e["clue"].get("asPrinted") or ()) is not None):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
                           f"left on its words; cut it (source_rows.mend_left_counts)"))
         # The same count kept after the words, inside them, or said twice beside a count of words: the print's count has its
