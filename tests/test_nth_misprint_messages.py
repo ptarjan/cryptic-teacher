@@ -25,6 +25,14 @@ check("first of two misprints", hm.alteration_letter(entries[0], nth=1) == "S")
 check("second of two misprints", hm.alteration_letter(entries[1], nth=2) == "D")
 check("one misprint has no second", hm.alteration_letter(altered(1, "HOT", "HAT"), nth=2) is None)
 check("two differences name no letter without nth", hm.alteration_letter(entries[0]) is None)
+def squeezed(frm, op, gives, sol):
+    """An answer changed once and then given a letter more (Listener 3848)."""
+    return {**altered(1, sol, frm), "alteration": {"from": frm, "steps": [{"op": op, "gives": gives}, {"op": "insertion"}]}}
+
+
+check("the right letter of a misprint then lengthened", hm.alteration_letter(squeezed("HARES", "substitution", "CARES", "CHARES"), True) == "H")
+check("a jumble then lengthened has no misprint", hm.alteration_letter(squeezed("RIMU", "anagram", "MUIR", "MUDIR"), True) is None)
+check("the letter gained is read where not `correct`", hm.alteration_letter(squeezed("RIMU", "anagram", "MUIR", "MUDIR")) == "D")
 for msg in (first, second):
     check(f"nth {msg['nth']} read, a lost clue's light too", not hm.message_problems(page(msg)))
 check("wrong letters refused", hm.message_problems(page({**first, "text": "SD"})))

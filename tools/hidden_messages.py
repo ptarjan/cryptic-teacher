@@ -303,11 +303,18 @@ def alteration_letter(entry, correct=False, nth=None):
     gives E, and none may be left), gains (the solution is longer) or substitutes
     (the two are the same length and differ in one place: the letter entered, or
     with `correct` the one `from` has there), or None. With `nth` (1 or 2) the two differ in two places, and it is
-    the nth of those."""
+    the nth of those.
+    With `correct`, an answer changed again after its first step is read at that step alone: Listener 3848 enters HARES
+    misprinted as CARES, which gives H, and then squeezes in a letter for CHARES; RIMU jumbled and then given a D has no misprint."""
     alt = entry.get("alteration")
     if not isinstance(alt, dict) or not alt.get("from"):
         return None
     a, b = letters(alt["from"]), letters(entry.get("solution"))
+    steps = alt.get("steps") or []
+    if correct and not nth and len(steps) > 1 and steps[0].get("gives"):
+        b = letters(steps[0]["gives"])
+        if steps[0].get("op") != "substitution" or len(a) != len(b):
+            return None
     if len(a) == len(b):
         diff = [x if correct else y for x, y in zip(a, b) if x != y]
         if nth:
