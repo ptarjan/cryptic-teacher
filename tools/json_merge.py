@@ -227,8 +227,7 @@ def unasked_list(merged):
     """`merged` without the empty `fullSquares` one side's reading opened, where the other side's reading stands and grants no
     such squares (listener-3543)."""
     if isinstance(merged, dict) and merged.get("fullSquares") == []:
-        import full_squares
-        if not full_squares.granted(merged):
+        if not any("fullSquares" in g["grants"] for g in merged.get("preambleGrants") or []):
             del merged["fullSquares"]
     return merged
 
