@@ -1,0 +1,20 @@
+The puzzle is solved but not annotated. I withdrew it, so nothing from this run ships, and no `tools/_ann_canberra-900703.json` was written.
+
+**Solve:** all 28 answers fit every crossing. The letters left out of the across answers spell DAVID WILLCOCKS, a KNIGHTED ORGANIST and DIRECTOR. The 12 unchecked letters in those three unclued words match "Dr Keith Cairo".
+
+**What blocked it:** `apply_solution.py` refused the fill because four definitions sit in the middle of their clues:
+
+| Entry | Answer | Definition |
+|---|---|---|
+| 13-down | HEBRAISTIC | "Jewish" |
+| 18-down | SLEEPING | "resting" |
+| 21-down | TRAVEL | "go" |
+| 22-down | DAYBED | "old sofa" |
+
+The preamble asks only that each down clue contain a definition and a mixture of the answer's letters, so a definition can sit anywhere. The filed `preambleGrants` doesn't include `definitionAnywhere`. The pattern in `tools/definitions.py` that should catch this also misses it, because of the words "(one word or more)" and "required answer".
+
+**What happens next:** the withdrawal asks for `definitionAnywhere` on the down clues. If the preamble's re-reading grants it, the puzzle is queued again. The fill is saved in `.ct-runs/cloud/canberra-900703.fill` and should then pass that check as it stands.
+
+No entries beat me; the four above were refused only for where their definitions sit.
+
+all CONFIDENT
