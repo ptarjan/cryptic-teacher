@@ -232,6 +232,8 @@ progress.clue_lists = lambda: {"tls": 0}
 state, at, pt.row_at = {"piles": {}}, pt.row_at, lambda: T - 60
 pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 1
+# The count had filed 20 and the row, older, 10: those ten are no unexplained puzzles, and the other ten of 30 still are.
+assert state["piles"]["tls/unsorted"]["n"] == 10, state
 state["piles"]["tls/hints"]["n"] = 7
 pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 7, "the same count is taken once"

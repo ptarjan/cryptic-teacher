@@ -665,9 +665,3 @@ assert R.waiting_keys("2026-10-09", _missing) == {"canberra": {"trove/no-grid": 
 assert R.waiting_keys("2026-10-10", _missing) is None, "another day's list is not these piles'"
 assert R.waiting_keys("2026-10-09", Path(TMPDIR) / "absent.json") is None
 print("piles lose only their own puzzles: ok")
-
-# A row older than its count makes no "unsorted" pile of what the count had filed; a puzzle no bucket and no file
-# explains still shows.
-assert P.split([100, 90, 70, 70, 70], {"trove/no-grid": 10}).piles.get("unsorted", 0) == 0
-assert P.split([100, 90, 70, 70, 70], {"trove/no-grid": 4}).piles["unsorted"] == 6
-print("a stale row makes no unsorted pile: ok")

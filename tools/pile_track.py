@@ -356,6 +356,16 @@ def count_at(state, name):
     return state.get("site_at", at) if name.split("/", 1)[1] in pile_reasons.HINTS else at
 
 
+def caught_up(c, gridless):
+    """The history row `c` with the files its count has and it has not: a row is older than the night's count until the
+    day's own is recorded, and what was filed between read as puzzles no bucket explained (01-02: 188 of Canberra's).
+    They count as finished, so no pile grows by them. The count's `acquired` holds the `gridless` clue lists too,
+    which no row files."""
+    filed, solved, hinted = c[progress.FILED:progress.HINTED + 1]
+    new = max((c[progress.ACQUIRED] or 0) - gridless - filed, 0)
+    return [*c[:progress.FILED], filed + new, solved + new, hinted + new, *c[progress.HINTED + 1:]]
+
+
 def counted(state, now):
     """Set each pile's size from the newest nightly count, once a count; the times stay. A row counted at noon and read
     at four knows nothing of what moved between, so those moves are put on top of it (12-27: without them Nation's 40
@@ -371,7 +381,7 @@ def counted(state, now):
         return
     lists, aside = progress.clue_lists(), progress.aside_clue_lists()
     sizes = {f"{s}/{key}": n for s, c in row.items()
-             for key, n in progress.split(c, piles.get(s, {}), lists[s], aside[s]).piles.items()}
+             for key, n in progress.split(caught_up(c, lists[s]), piles.get(s, {}), lists[s], aside[s]).piles.items()}
     fell = {**{f"{s}/{key}": d for s, keys in counts.get("moved", {}).items() for key, d in keys.items()},
             **{f"{s}/{key}": d for (s, key), (_, d) in progress.site_piles(days).items()}}
     site_at = row_at()
