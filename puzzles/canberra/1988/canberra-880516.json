@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-02",
+  "check": "27 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "HOUSEBOUND",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "USED",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ENGINEER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "INFINITE",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CELERY",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,30 @@
    "clue": {
     "text": "Going home? — and staying there!",
     "enumeration": "10"
+   },
+   "solution": "HOUSEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going home",
+      "at": 0,
+      "meaning": "'bound' as in 'bound for': on the way back to where you live"
+     },
+     {
+      "text": "staying there",
+      "at": 18,
+      "meaning": "unable to leave the building, perhaps through illness"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue turns on 'bound', which can mean heading for a place or tied to it.",
+     "definitionFit": "One sense is being on the way to your home; the other is being confined indoors and unable to get out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Going"
+    }
    }
   },
   {
@@ -42,6 +99,40 @@
    "clue": {
     "text": "Wealthy bridegroom concealed being of mixed parentage",
     "enumeration": "6"
+   },
+   "solution": "HYBRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being of mixed parentage",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed",
+       "at": 19,
+       "note": "concealed means kept out of sight, so look for a run of letters within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wealthy bridegroom",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich man kept quiet about his ancestry on his wedding day.",
+     "walkthrough": "'Being' looks like a verb, as in 'concealed being'; it is a noun, a living creature.",
+     "definitionFit": "An animal or plant bred from two different species or varieties, such as a mule, is one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -55,6 +146,29 @@
    "clue": {
     "text": "Accustomed to being exploited",
     "enumeration": "4"
+   },
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accustomed",
+      "at": 0,
+      "meaning": "familiar with something through habit, and followed by 'to'"
+     },
+     {
+      "text": "being exploited",
+      "at": 14,
+      "meaning": "taken advantage of by somebody for their own ends"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one weary complaint; the two halves are separate meanings of one word, pronounced differently.",
+     "definitionFit": "One sense is being familiar with a thing; the other is being treated as a mere tool by someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accustomed"
+    }
    }
   },
   {
@@ -68,6 +182,29 @@
    "clue": {
     "text": "Contrive to become a soldier",
     "enumeration": "8"
+   },
+   "solution": "ENGINEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrive",
+      "at": 0,
+      "meaning": "to bring something about by clever planning"
+     },
+     {
+      "text": "a soldier",
+      "at": 19,
+      "meaning": "a member of the army corps that builds bridges and clears mines, also called a sapper"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a scheme to enlist, but 'to become' only joins two separate meanings.",
+     "definitionFit": "As a verb it is to arrange something skilfully; as a noun it can be a member of the army's construction corps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contrive"
+    }
    }
   },
   {
@@ -81,6 +218,82 @@
    "clue": {
     "text": "Be reasonable; to start otherwise can raise little hopes where birds are concerned",
     "enumeration": "14"
+   },
+   "solution": "ORNITHOLOGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where birds are concerned",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to start",
+       "at": 15,
+       "note": "to start means to come first, so this piece opens the run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "otherwise",
+       "at": 24,
+       "gives": "OR",
+       "note": "otherwise means 'if not', as in 'hurry, otherwise you will be late'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raise",
+         "at": 38,
+         "note": "in a down entry, raising something turns it to read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 34,
+         "gives": "TIN",
+         "note": "a can is a metal container for food"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "little",
+         "at": 44,
+         "note": "little means only a small part, so just the opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hopes",
+         "at": 51
+        }
+       ]
+      },
+      {
+       "words": "Be reasonable",
+       "at": 0,
+       "gives": "LOGICAL",
+       "note": "reasonable means following sound reasoning; 'Be' adds no letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to be sensible, as false optimism does nothing for birds.",
+     "walkthrough": "'Can raise' looks like a verb phrase, but 'can' is a noun. 'Little' loosely asks for two letters, HO, and 'Be' is there only for the sentence.",
+     "definitionFit": "The adjective describes anything to do with the scientific study of birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -94,6 +307,48 @@
    "clue": {
     "text": "Retreats, embracing the Parisian, and settles down comfortably",
     "enumeration": "7"
+   },
+   "solution": "NESTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settles down comfortably",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 10,
+       "note": "to embrace is to put your arms round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Retreats",
+       "at": 0,
+       "gives": "NESTS",
+       "note": "a retreat is a snug, sheltered place, like a bird's home"
+      },
+      {
+       "words": "the Parisian",
+       "at": 20,
+       "gives": "LE",
+       "note": "a Parisian speaks French, and 'le' is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs away while hugging a French person, then gets cosy.",
+     "walkthrough": "'Retreats' looks like a verb but is a plural noun, and 'the Parisian' is a word, not a person.",
+     "definitionFit": "To snuggle into a cosy position, as in an armchair, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retreats"
+    }
    }
   },
   {
@@ -107,6 +362,45 @@
    "clue": {
     "text": "However that may be a New York custom",
     "enumeration": "6"
+   },
+   "solution": "ANYWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However that may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "New York",
+       "at": 22,
+       "gives": "NY"
+      },
+      {
+       "words": "custom",
+       "at": 31,
+       "gives": "WAY",
+       "note": "a custom is an established manner of doing things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker concedes that some habit may come from New York.",
+     "walkthrough": "'However that may be' sounds like a remark about the custom, but it is a complete phrase to be replaced.",
+     "definitionFit": "Both are used to dismiss what was just said and move on: 'in any case'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
    }
   },
   {
@@ -120,6 +414,51 @@
    "clue": {
     "text": "Born to be suave, disfigured by a birthmark",
     "enumeration": "6"
+   },
+   "solution": "NAEVUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a birthmark",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "N",
+       "note": "N is an abbreviation for born, from the Latin natus"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disfigured",
+         "at": 18,
+         "note": "disfigured means spoiled in appearance, so the letters lose their proper shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suave",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A natural charmer has his looks spoiled by a blemish.",
+     "walkthrough": "'Born' is usually B or NEE in crosswords; here it is the Latin abbreviation found in reference books.",
+     "definitionFit": "It is the medical term for a mole or other coloured mark on the skin from birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Born"
+    }
    }
   },
   {
@@ -139,6 +478,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WITHPERMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By your leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "on can mean next to, so one piece is set against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "will go together",
+       "at": 15,
+       "gives": "WITH",
+       "note": "things that go together accompany one another; the word wanted is a preposition meaning 'accompanying'"
+      },
+      {
+       "words": "each",
+       "at": 35,
+       "gives": "PER",
+       "note": "as in a price of ten pounds each, or for every head"
+      },
+      {
+       "words": "flight",
+       "at": 40,
+       "gives": "MISSION",
+       "note": "a military sortie by aircraft, or a journey into space"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple politely announce that they will always fly as a pair.",
+     "walkthrough": "'Leave' sounds like departing, with flights in view; it means consent.",
+     "definitionFit": "The phrase is a polite way to say 'if you will allow it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -152,6 +539,40 @@
    "clue": {
     "text": "Uncomfortable digs seen to cause irritability",
     "enumeration": "8"
+   },
+   "solution": "EDGINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritability",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Uncomfortable",
+       "at": 0,
+       "note": "uncomfortable means not at ease, so the letters cannot settle and take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "digs seen",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shabby lodgings put someone in a bad mood.",
+     "walkthrough": "'Digs' is British slang for rented lodgings in the surface; here the word is only a source of letters.",
+     "definitionFit": "Someone who is on edge is nervous and easily annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digs"
+    }
    }
   },
   {
@@ -165,6 +586,42 @@
    "clue": {
     "text": "Comparatively good journalist has gone ahead",
     "enumeration": "8"
+   },
+   "solution": "BETTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has gone ahead",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Comparatively good",
+       "at": 0,
+       "gives": "BETTER",
+       "note": "'comparatively' asks for the comparative form of the adjective 'good'"
+      },
+      {
+       "words": "journalist",
+       "at": 19,
+       "gives": "ED",
+       "note": "ED is short for editor, a senior newspaper journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairly decent reporter has set off in front.",
+     "walkthrough": "'Comparatively' seems to mean 'fairly', but it is the grammatical term: good, then its comparative.",
+     "definitionFit": "To have gone ahead of a rival or a record is to have surpassed it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Comparatively"
+    }
    }
   },
   {
@@ -178,6 +635,59 @@
    "clue": {
     "text": "Plant could gain Lawrence about a pound",
     "enumeration": "6"
+   },
+   "solution": "NETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gain",
+       "at": 12,
+       "gives": "NET",
+       "note": "to gain a sum after all costs is to clear it as profit"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 26,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lawrence",
+         "at": 17,
+         "gives": "TE",
+         "note": "T. E. Lawrence, the soldier and writer known as Lawrence of Arabia, by his initials"
+        },
+        {
+         "words": "a pound",
+         "at": 32,
+         "gives": "L",
+         "note": "L is the sign for a pound sterling, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory might bring someone called Lawrence roughly one pound.",
+     "walkthrough": "'Plant' suggests a factory beside the talk of money; it is one that grows, and stings.",
+     "definitionFit": "It is a common weed whose leaves sting the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
    }
   },
   {
@@ -191,6 +701,44 @@
    "clue": {
     "text": "Spittoon needs a vigorous dip and scour",
     "enumeration": "8"
+   },
+   "solution": "CUSPIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spittoon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vigorous",
+       "at": 17,
+       "note": "vigorous means full of energy, so the letters are thrown about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dip",
+       "at": 26
+      },
+      {
+       "words": "scour",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dirty receptacle has to be dunked and scrubbed hard.",
+     "walkthrough": "The answer is the chiefly American word for the vessel, from the Portuguese for 'to spit'.",
+     "definitionFit": "Each is a receptacle for people to spit into, once common in bars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dip"
+    }
    }
   },
   {
@@ -204,6 +752,63 @@
    "clue": {
     "text": "Esteemed artist comes over a bit of a bear",
     "enumeration": "5"
+   },
+   "solution": "RATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Esteemed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes over",
+       "at": 16,
+       "note": "in a down entry, coming over something means standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist",
+       "at": 9,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 27,
+         "note": "a bit of something is only part of it, so just the opening stretch is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bear",
+         "at": 36,
+         "gives": "TEDDY",
+         "note": "a cuddly toy bear, named after Theodore Roosevelt"
+        },
+        {
+         "gives": "DY"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A respected painter strikes people as somewhat grumpy.",
+     "walkthrough": "'Comes over' looks like 'seems', but in a down clue it gives a position. The opening three letters, TED, are wanted from the toy.",
+     "definitionFit": "If you think highly of someone, you value them: 'I always esteemed her as a singer'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -223,6 +828,57 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ALEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beer parlour",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "jumping around",
+         "at": 15,
+         "note": "around means on both sides of, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flea",
+         "at": 10,
+         "gives": "LOUSE",
+         "note": "used loosely for another small wingless insect that lives on blood"
+        },
+        {
+         "words": "eh",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A startled drinker spots an insect hopping about the bar.",
+     "walkthrough": "'Jumping around' looks like an anagram signal for 'a flea'; only the 'around' matters. A flea is strictly a different insect from the one needed.",
+     "definitionFit": "A beer parlour is a place where people go to drink, like a pub or tavern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -236,6 +892,48 @@
    "clue": {
     "text": "Have fun on account — that's the programme",
     "enumeration": "8"
+   },
+   "solution": "PLAYBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the programme",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on can mean next to, so one piece is set against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have fun",
+       "at": 0,
+       "gives": "PLAY",
+       "note": "to have fun is to amuse yourself, as children do with toys"
+      },
+      {
+       "words": "account",
+       "at": 12,
+       "gives": "BILL",
+       "note": "an account is a statement of money owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to enjoy themselves on credit, as the plan for the day.",
+     "walkthrough": "'On account' is a phrase for buying on credit; split it, since only 'account' means the statement of what is due.",
+     "definitionFit": "It is the printed sheet or booklet that tells a theatre audience about the show and its cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "programme"
+    }
    }
   },
   {
@@ -249,6 +947,44 @@
    "clue": {
     "text": "Male model gets four different prescriptions",
     "enumeration": "8"
+   },
+   "solution": "FORMULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different prescriptions",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "model",
+       "at": 5,
+       "note": "to model is to shape or mould, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0
+      },
+      {
+       "words": "four",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who poses for a living is given several medicines.",
+     "walkthrough": "'Male model' reads as a person; split the phrase, because 'model' is an instruction to reshape.",
+     "definitionFit": "A prescription sets out a fixed recipe or method, such as the ingredients of a medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -262,6 +998,51 @@
    "clue": {
     "text": "Nothing would make poor Roland be himself in Italy",
     "enumeration": "7"
+   },
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "himself in Italy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 19,
+         "note": "poor means of bad quality, so the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roland",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy man called Roland can never feel like his true self on an Italian trip.",
+     "walkthrough": "'Himself' is Roland: the definition asks for the Italian form of his name, as used for the hero of Ariosto's epic.",
+     "definitionFit": "Italians use this version of the name Roland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "himself"
+    }
    }
   },
   {
@@ -275,6 +1056,40 @@
    "clue": {
     "text": "Parson proceeds in the correct, orthodox way",
     "enumeration": "6"
+   },
+   "solution": "RECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parson",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "proceeds in",
+       "at": 7,
+       "note": "proceeds in says something runs along within the words, so look for a run of letters there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the correct, orthodox way",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman goes about his work just as the church would wish.",
+     "walkthrough": "'Correct' and 'orthodox' describe a model clergyman, but the words matter only for their letters.",
+     "definitionFit": "Each is a title for a clergyman in charge of a parish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proceeds"
+    }
    }
   },
   {
@@ -288,6 +1103,49 @@
    "clue": {
     "text": "Intended to gesture, got caught in the act",
     "enumeration": "8"
+   },
+   "solution": "DESIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got caught in",
+       "at": 21,
+       "note": "being caught in something means being trapped inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the act",
+       "at": 35,
+       "gives": "DEED",
+       "note": "an act is a thing that somebody does"
+      },
+      {
+       "words": "to gesture",
+       "at": 9,
+       "gives": "SIGN",
+       "note": "to gesture is to communicate by moving the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone about to make a rude gesture was spotted doing it.",
+     "walkthrough": "'Caught in the act' is a familiar phrase; cut it after 'in' and 'the act' becomes a piece of its own.",
+     "definitionFit": "Something meant for a purpose was planned with that purpose in mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -301,6 +1159,63 @@
    "clue": {
     "text": "Corrupt eastern dictator is under preliminary surveillance",
     "enumeration": "6"
+   },
+   "solution": "SEDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corrupt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is under",
+       "at": 25,
+       "note": "in a down entry, being under something means being written below it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "preliminary",
+         "at": 34,
+         "note": "preliminary means coming at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "surveillance",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "eastern",
+       "at": 8,
+       "gives": "E"
+      },
+      {
+       "words": "dictator",
+       "at": 16,
+       "gives": "DUCE",
+       "note": "Il Duce, 'the leader', was the title of the Italian dictator Mussolini"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spies are starting to watch a crooked tyrant in the East.",
+     "walkthrough": "'Corrupt' looks like an adjective for the dictator; it is a verb.",
+     "definitionFit": "To lead someone astray, especially from good morals, is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Corrupt"
+    }
    }
   },
   {
@@ -314,6 +1229,64 @@
    "clue": {
     "text": "Bright guy, but not top-drawer, admits the deficiency",
     "enumeration": "6"
+   },
+   "solution": "GLOSSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 32,
+       "note": "to admit is to let in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 12,
+         "note": "but not rules something out, so it is left out of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guy",
+         "at": 7
+        },
+        {
+         "words": "top-drawer",
+         "at": 20,
+         "gives": "U",
+         "note": "U is a British label for upper-class speech and manners, popularised by Nancy Mitford"
+        }
+       ]
+      },
+      {
+       "words": "the deficiency",
+       "at": 39,
+       "gives": "LOSS",
+       "note": "a deficiency is a shortfall, as when a business spends more than it earns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever man of modest background owns up to his failing.",
+     "walkthrough": "'Bright' seems to mean clever, but it describes a shine. 'Top-drawer' is British for upper-class, hence U.",
+     "definitionFit": "A surface with a shine, such as polished hair or magazine paper, reflects the light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bright"
+    }
    }
   },
   {
@@ -327,6 +1300,58 @@
    "clue": {
     "text": "Leading churchman brought in to intercede for doctor",
     "enumeration": "8"
+   },
+   "solution": "MEDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doctor",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought in to",
+       "at": 18,
+       "note": "brought in to means taken inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intercede",
+       "at": 32,
+       "gives": "MEDIATE",
+       "note": "to intercede is to step in between two sides to settle a dispute"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Leading",
+         "at": 0,
+         "note": "leading means at the front, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "churchman",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop is asked to plead on a physician's behalf.",
+     "walkthrough": "'Leading churchman' suggests a bishop or primate, and 'doctor' a person; the last is a verb.",
+     "definitionFit": "As a verb, to doctor someone is to treat them with drugs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -340,6 +1365,48 @@
    "clue": {
     "text": "Nasty people around one",
     "enumeration": "4"
+   },
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nasty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around signals surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people",
+       "at": 6,
+       "gives": "MEN",
+       "note": "used in the old sense that takes the male word for everybody"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "A",
+       "note": "the indefinite article stands for a single thing, as in 'one day'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is surrounded by unpleasant company.",
+     "walkthrough": "'One' so often gives I that it is tempting here; it is the article this time.",
+     "definitionFit": "Both describe someone unkind or spiteful: 'that was a nasty trick'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -353,6 +1420,32 @@
    "clue": {
     "text": "\"… nor custom stale her —— variety.\" (Anthony and Cleopatra)",
     "enumeration": "8"
+   },
+   "solution": "INFINITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nor custom stale her —— variety",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "nor custom stale her —— variety",
+       "at": 3,
+       "note": "Enobarbus on Cleopatra in Shakespeare's play: 'Age cannot wither her', and habit never dulls her endless changes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain quotation with a word left out, from Act 2, Scene 2 of Antony and Cleopatra; there is no wordplay to find.",
+     "definitionFit": "Shakespeare's missing word says that Cleopatra's variety is without limit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1459,34 @@
    "clue": {
     "text": "Sticky kind of vegetable?",
     "enumeration": "6"
+   },
+   "solution": "CELERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky kind of vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticky kind of vegetable",
+       "at": 0,
+       "note": "'sticky' here means 'coming in sticks', not 'gluey'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing about the vegetable is gluey: cooks count its long stalks as sticks.",
+     "definitionFit": "This crunchy salad vegetable is sold and eaten in sticks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
    }
   },
   {
@@ -379,6 +1500,69 @@
    "clue": {
     "text": "Moon scene, shot outside Leatherhead, makes one want to drop off",
     "enumeration": "10"
+   },
+   "solution": "SOMNOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes one want to drop off",
+      "at": 38,
+      "note": "a loose definition: the clue has a verb phrase where the answer is a noun for the state itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 17,
+       "note": "outside means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shot",
+         "at": 12,
+         "note": "shot can mean ruined or wrecked, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Moon scene",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 32,
+         "note": "read as 'leather head': the head, or first letter, of 'leather'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leather",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A night view filmed near an English town is dull enough to send you to sleep.",
+     "walkthrough": "Leatherhead is a town in Surrey, south of London; setters split its name to ask for the head of 'leather'.",
+     "definitionFit": "It is drowsiness, the feeling that makes you ready to fall asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leatherhead"
+    }
    }
   }
  ]

@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-02",
+  "check": "24 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "FAMILIAR",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "QUID",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "RECORDER",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "LANDED",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "BOIL",
+    "sure": 88,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "NEGATIVE",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RIDERS",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,12 @@
    "clue": {
     "text": "Our air force gets 100 at this point and what an uproar!",
     "enumeration": "6"
+   },
+   "solution": "FRACAS",
+   "annotationWithheld": {
+    "why": "Our air force gets 100 at this point and what an uproar! The letters are RAAF + C (100) + S (a compass point) rearranged, but the only word that could signal the rearranging is 'uproar', which is also the definition.",
+    "clue": "Our air force gets 100 at this point and what an uproar!",
+    "answer": "FRACAS"
    }
   },
   {
@@ -42,6 +91,29 @@
    "clue": {
     "text": "You're well acquainted with my friendly spirit",
     "enumeration": "8"
+   },
+   "solution": "FAMILIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You're well acquainted with",
+      "at": 0,
+      "meaning": "describes something you know well"
+     },
+     {
+      "text": "my friendly spirit",
+      "at": 28,
+      "meaning": "a supernatural companion, often a cat, that attends a witch"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Friendly spirit' sounds like a warm manner; take the spirit as a supernatural being.",
+     "definitionFit": "As an adjective it describes what you know well; as a noun it is the attendant demon, often a cat, that serves a witch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -55,6 +127,47 @@
    "clue": {
     "text": "He can sing in church — or can't, perhaps?",
     "enumeration": "6"
+   },
+   "solution": "CANTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can sing in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 34,
+       "note": "perhaps suggests another possibility, so the letters may be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 24
+      },
+      {
+       "words": "can't",
+       "at": 27,
+       "gives": "CANT",
+       "note": "the letters are as printed, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts whether a churchgoer really has a singing voice.",
+     "walkthrough": "'Or can't, perhaps' seems only to take back the claim before it, but it holds every letter needed.",
+     "definitionFit": "This is the person who leads the singing in a church choir or a synagogue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -68,6 +181,12 @@
    "clue": {
     "text": "Emphasised that a dress was to be included in the set",
     "enumeration": "8"
+   },
+   "solution": "STRESSED",
+   "annotationWithheld": {
+    "why": "Emphasised that a dress was to be included in the set. The answer is an anagram of DRESS + SET, defined by 'Emphasised', but no word of the clue signals the anagram, and DRESS put inside SET unshuffled does not give it.",
+    "clue": "Emphasised that a dress was to be included in the set",
+    "answer": "STRESSED"
    }
   },
   {
@@ -81,6 +200,30 @@
    "clue": {
     "text": "A pound of tobacco?",
     "enumeration": "4"
+   },
+   "solution": "QUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pound",
+      "at": 0,
+      "meaning": "British slang for one pound sterling in money"
+     },
+     {
+      "text": "tobacco",
+      "at": 11,
+      "meaning": "a piece of it cut for chewing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A pound of tobacco' looks like a weight on a shop's scales; the pound is money.",
+     "definitionFit": "It is British slang for one pound sterling, and also the name for a lump of chewing tobacco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -94,6 +237,12 @@
    "clue": {
     "text": "In this era, bookies are thinly scattered",
     "enumeration": "6"
+   },
+   "solution": "SPARSE",
+   "annotationWithheld": {
+    "why": "In this era, bookies are thinly scattered. The letters are ERA + SPS (bookmakers' starting prices) rearranged, but 'scattered' would have to be both the anagram signal and part of the definition 'thinly scattered'.",
+    "clue": "In this era, bookies are thinly scattered",
+    "answer": "SPARSE"
    }
   },
   {
@@ -107,6 +256,41 @@
    "clue": {
     "text": "Bear witness that I was to be found at the examination",
     "enumeration": "6"
+   },
+   "solution": "ATTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bear witness that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I was to be found at",
+       "at": 18,
+       "gives": "AT",
+       "note": "at is the word that says where someone was to be found"
+      },
+      {
+       "words": "the examination",
+       "at": 39,
+       "gives": "TEST",
+       "note": "an examination is a trial of knowledge or skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness is asked to confirm that someone really did sit an exam.",
+     "walkthrough": "The long phrase in the middle adds only the little word at its end.",
+     "definitionFit": "To swear or confirm that something is true is to give evidence for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bear"
+    }
    }
   },
   {
@@ -120,6 +304,46 @@
    "clue": {
     "text": "Right! Put me in the street and I'll play with them",
     "enumeration": "8"
+   },
+   "solution": "TRUMPETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll play with them",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Right",
+       "at": 0,
+       "note": "right as a command means to put in order, so the letters it governs need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put me",
+       "at": 7
+      },
+      {
+       "words": "the street",
+       "at": 17,
+       "gives": "STR",
+       "note": "STR is an abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be set down in the road, ready to play with the children there.",
+     "walkthrough": "'Right!' sounds like an agreement, and tempts you to take R from it; it is an order to correct something.",
+     "definitionFit": "These are brass instruments, so a musician in a band would make music with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -133,6 +357,12 @@
    "clue": {
     "text": "Fashion it for Anne, mister!",
     "enumeration": "6"
+   },
+   "solution": "MANNER",
+   "annotationWithheld": {
+    "why": "Fashion it for Anne, mister! ANNE stands inside MR, with 'Fashion' as the definition, but no word of the clue signals that one piece goes inside the other.",
+    "clue": "Fashion it for Anne, mister!",
+    "answer": "MANNER"
    }
   },
   {
@@ -146,6 +376,12 @@
    "clue": {
     "text": "Ron's deed has been fully sanctioned",
     "enumeration": "8"
+   },
+   "solution": "ENDORSED",
+   "annotationWithheld": {
+    "why": "Ron's deed has been fully sanctioned. The answer is an anagram of RONS DEED, defined by 'fully sanctioned', but no word of the clue signals the anagram.",
+    "clue": "Ron's deed has been fully sanctioned",
+    "answer": "ENDORSED"
    }
   },
   {
@@ -159,6 +395,63 @@
    "clue": {
     "text": "No! He's turned sour!",
     "enumeration": "6"
+   },
+   "solution": "LEMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sour",
+      "at": 16,
+      "note": "an adjective in the clue, standing loosely for things that have this taste"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 9,
+         "note": "turned means made to face the other way, so the run of letters is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "No",
+           "at": 0
+          },
+          {
+           "words": "He",
+           "at": 4,
+           "gives": "MEL",
+           "note": "Mel is a man's name, short for Melvin"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "'s",
+       "at": 6,
+       "gives": "S",
+       "note": "the S is the one printed after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests that a once pleasant man has become bitter.",
+     "walkthrough": "'Turned sour' reads as one phrase about a bad mood; cut it between the two words.",
+     "definitionFit": "These yellow citrus fruits are the standard example of a sharp, acid taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -172,6 +465,12 @@
    "clue": {
     "text": "Puts forward the idea that Gus gets it in the South",
     "enumeration": "8"
+   },
+   "solution": "SUGGESTS",
+   "annotationWithheld": {
+    "why": "Puts forward the idea that Gus gets it in the South. The answer is an anagram of GUS + GETS + S (South), defined by 'Puts forward the idea', but no word of the clue signals the anagram.",
+    "clue": "Puts forward the idea that Gus gets it in the South",
+    "answer": "SUGGESTS"
    }
   },
   {
@@ -185,6 +484,51 @@
    "clue": {
     "text": "A Doctor Green turns out to have green fingers, too!",
     "enumeration": "8"
+   },
+   "solution": "GARDENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to have green fingers, too",
+      "at": 25,
+      "note": "the clue gives what such a person has, where the answer names the person"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out",
+       "at": 15,
+       "note": "turns out suggests turning things into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Doctor",
+       "at": 2,
+       "gives": "DR"
+      },
+      {
+       "words": "Green",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man called Green proves to be good with plants as well.",
+     "walkthrough": "To 'have green fingers' is the British way of saying someone is good at growing plants (a green thumb in America).",
+     "definitionFit": "Someone with green fingers is skilled at growing plants, as this person is by trade or hobby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -198,6 +542,45 @@
    "clue": {
     "text": "Les has pains? Gone to the dogs, you might say",
     "enumeration": "8"
+   },
+   "solution": "SPANIELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dogs",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Gone",
+       "at": 15,
+       "note": "gone suggests something has broken down, so its letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Les",
+       "at": 0
+      },
+      {
+       "words": "pains",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Les is aching all over and has let himself go to ruin.",
+     "walkthrough": "To have 'gone to the dogs' is to have gone to ruin; here the last two words of the phrase are real animals.",
+     "definitionFit": "These are long-eared gun breeds such as the cocker and the springer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dogs"
+    }
    }
   },
   {
@@ -211,6 +594,30 @@
    "clue": {
     "text": "He'll put it down if you play on it!",
     "enumeration": "8"
+   },
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll put it down",
+      "at": 0,
+      "meaning": "to put something down can mean to write it, so this is a person who keeps notes"
+     },
+     {
+      "text": "you play on it",
+      "at": 21,
+      "meaning": "a simple woodwind instrument, often the first one a child learns"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Put it down' suggests criticising or dropping the instrument; here it is putting something down on paper.",
+     "definitionFit": "One sense is a person who writes things down for the files, the other a wooden or plastic flute blown at the end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -224,6 +631,48 @@
    "clue": {
     "text": "Ed met a girl from Warsaw and they ran off to wed",
     "enumeration": "6"
+   },
+   "solution": "ELOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ed met a girl from Warsaw and they ran off to wed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and they ran off to wed",
+       "at": 26,
+       "note": "they ran off to wed says the letters leave their places and join up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ed",
+       "at": 0
+      },
+      {
+       "words": "a girl from Warsaw",
+       "at": 7,
+       "gives": "POLE",
+       "note": "Warsaw is the capital of Poland, so she is a Polish national"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Ed falls for a Polish girl and the couple slip away to marry.",
+     "walkthrough": "The whole clue tells the story that the answer sums up, and its words also supply the letters.",
+     "definitionFit": "Ed and his girlfriend did just this: they left in secret to get married."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
    }
   },
   {
@@ -237,6 +686,12 @@
    "clue": {
     "text": "You and Walt get nothing for being bad!",
     "enumeration": "6"
+   },
+   "solution": "OUTLAW",
+   "annotationWithheld": {
+    "why": "You and Walt get nothing for being bad! The letters are U (You) + WALT + O (nothing) rearranged, but 'bad' would have to be both the anagram signal and the definition.",
+    "clue": "You and Walt get nothing for being bad!",
+    "answer": "OUTLAW"
    }
   },
   {
@@ -250,6 +705,29 @@
    "clue": {
     "text": "Having property, I went ashore",
     "enumeration": "6"
+   },
+   "solution": "LANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having property",
+      "at": 0,
+      "meaning": "describes someone who owns an estate, as in the gentry"
+     },
+     {
+      "text": "I went ashore",
+      "at": 17,
+      "meaning": "came off a ship on to dry ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one story about a wealthy traveller; cut it at the comma and each half means the same word.",
+     "definitionFit": "The gentry so described own estates, and a sailor who has done this has stepped off the ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
    }
   },
   {
@@ -263,6 +741,12 @@
    "clue": {
     "text": "How monstrous! It's a god to the navy!",
     "enumeration": "6"
+   },
+   "solution": "DRAGON",
+   "annotationWithheld": {
+    "why": "How monstrous! It's a god to the navy! The letters are A GOD + RN (navy) rearranged, but 'monstrous' would have to be both the anagram signal and the definition.",
+    "clue": "How monstrous! It's a god to the navy!",
+    "answer": "DRAGON"
    }
   },
   {
@@ -276,6 +760,12 @@
    "clue": {
     "text": "Part of the lobe which can be moved",
     "enumeration": "8"
+   },
+   "solution": "PORTABLE",
+   "annotationWithheld": {
+    "why": "Part of the lobe which can be moved. The answer is an anagram of PART + LOBE, but 'which can be moved' would have to be both the anagram signal and the definition.",
+    "clue": "Part of the lobe which can be moved",
+    "answer": "PORTABLE"
    }
   },
   {
@@ -289,6 +779,30 @@
    "clue": {
     "text": "How painful — cooking like that!",
     "enumeration": "4"
+   },
+   "solution": "BOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How painful",
+      "at": 0,
+      "meaning": "points to a sore, inflamed swelling on the skin"
+     },
+     {
+      "text": "cooking like that",
+      "at": 14,
+      "meaning": "points to a way of preparing food in very hot water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue sounds like a complaint about someone's bad cooking, but the pain belongs to a skin complaint.",
+     "definitionFit": "One sense is a painful infected swelling on the skin, the other is to cook in bubbling water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "painful"
+    }
    }
   },
   {
@@ -305,6 +819,12 @@
     "asPrinted": [
      "Lon"
     ]
+   },
+   "solution": "NODULE",
+   "annotationWithheld": {
+    "why": "It's so swell and it's all due to Lon. The answer is an anagram of DUE + LON, with 'swell' as the definition, but no word of the clue signals the anagram.",
+    "clue": "It's so swell and it's all due to Lon",
+    "answer": "NODULE"
    }
   },
   {
@@ -318,6 +838,35 @@
    "clue": {
     "text": "What comes of failing to affirm in the photographic business",
     "enumeration": "8"
+   },
+   "solution": "NEGATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What comes of failing to affirm in the photographic business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What comes of failing to affirm in the photographic business",
+       "at": 0,
+       "note": "one word covers both a reply that does not say yes and an item that comes out of a darkroom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer's firm suffers because someone would not say yes.",
+     "walkthrough": "Before digital cameras, developed film showed light and dark the wrong way round, and prints were made from it.",
+     "definitionFit": "It is a reply that says no, and also the developed film from which photographs are printed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affirm"
+    }
    }
   },
   {
@@ -331,6 +880,29 @@
    "clue": {
     "text": "Added clauses are needed for jockeys",
     "enumeration": "6"
+   },
+   "solution": "RIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Added clauses",
+      "at": 0,
+      "meaning": "extra provisions attached to a document such as a contract or a parliamentary bill"
+     },
+     {
+      "text": "jockeys",
+      "at": 29,
+      "meaning": "people on horseback in a race"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to concern the small print of a racing contract, but its two ends separately mean the same word.",
+     "definitionFit": "One sense is additions to a legal document or bill, the other the people in the saddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clauses"
+    }
    }
   }
  ]
