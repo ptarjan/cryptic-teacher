@@ -47,7 +47,7 @@ from puzzle_io import (
 from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
-    clue_rivals, corrected_clue, high_figures_stated, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
+    clue_rivals, corrected_clue, high_figures_stated, mend_found_words, drop_stale_breaks, mend_left_counts, mend_printed_counts, number_clues,
     alphabet_clued, alphabet_titled, blocks_stated, numbers_stated, put_back, refresh_rows, set_back_lights, source_clue, source_row)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -360,6 +360,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # A leader whose clue opens "With 66 across" over a bare "See 22" light is one answer: every writer links it.
     import link_see_pointers  # lazy: most of this module's importers never write
     link_see_pointers.link_heads(puzzle)
+    # Word breaks we laid on a grid-given count go when the answer they were laid for does.
+    puzzle = drop_stale_breaks(puzzle)
     # An absent key means empty, so no writer can put a null or an empty value
     # on disk: tools/puzzle_schema.py.
     puzzle = puzzle_schema.prune(puzzle)
@@ -688,9 +690,9 @@ def carry_recovered_clues(new_puzzle, old_puzzle):
         if not was or has_words(e["clue"].get("text", "")):
             continue
         clue = {**{k: v for k, v in e["clue"].items()
-                   if k not in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged", "missing",
+                   if k not in ("text", "enumeration", "countFrom", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged", "missing",
                                 "unsourced", "unprinted")},
-                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged")}}
+                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "countFrom", "damagedCount", "countNote", "italics", "bold", "breaks", "damaged")}}
         e["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
         e.pop("group", None)
         if was.get("group"):

@@ -626,6 +626,27 @@ lights = {"entries": [
 same("lost_word_breaks names only the grid-counted light", rf.source_rows.lost_word_breaks(lights, breaks), {"2-across": "5,8"})
 rf.source_rows.answer_breaks.cache_clear()
 
+print("a break we laid keeps its grid mark and goes when the answer is corrected; a printed one stays")
+held_breaks = rf.source_rows.answer_breaks
+rf.source_rows.answer_breaks = lambda: ({"TELLALL": "4-3"}, frozenset())
+laid = {"entries": [
+    {"number": 1, "direction": "across", "length": 7, "solution": "TELLALL",
+     "clue": {"text": "Grid gave it", "enumeration": "7", "countFrom": "grid"}},
+    {"number": 2, "direction": "across", "length": 7, "solution": "TRYSAIL",
+     "clue": {"text": "Printed", "enumeration": "4-3", "separators": {"-": [4]}}}]}
+try:
+    rf.restore_word_breaks(laid)
+    first = laid["entries"][0]
+    same("the laid break is marked as not the print's",
+         (first["clue"]["enumeration"], first["clue"].get("countFrom")), ("4-3", "grid"))
+    first["solution"] = "TRYSAIL"
+    rf.source_rows.drop_stale_breaks(laid)
+    same("the corrected answer takes the bare count back, and the printed break stays", [e["clue"] for e in laid["entries"]],
+         [{"text": "Grid gave it", "enumeration": "7", "countFrom": "grid"},
+          {"text": "Printed", "enumeration": "4-3", "separators": {"-": [4]}}])
+finally:
+    rf.source_rows.answer_breaks = held_breaks
+
 print("misdated_ft: an FT date on a Sunday, another number's day or out of number order is redated "
       "to the day its numbered neighbours count to, or left")
 import datetime as _d

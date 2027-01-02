@@ -135,30 +135,51 @@ def settled_breaks(printed):
 
 
 def lost_word_breaks(puzzle, known=None):
-    """{light id: enumeration or None} for each light whose clue prints one
-    bare count over an answer other puzzles print with word breaks: the
-    enumeration they settle on (a repair to make), None where they print it
-    both ways and settle on neither (a read of the print). `known` is
-    answer_breaks()'s pair. A light of a linked answer, or with no answer or a
-    count that is not its answer's length, is left out. So is a light whose
-    bare count was read off the print (no "countFrom": "grid"): the paper
-    does print a bare count over an answer others print broken (The Times
-    21,933's "(13)" for SHEEPSHEARING), and what it printed stands."""
+    """{light id: enumeration or None} for each light whose grid-given count
+    ("countFrom": "grid", not the print's) is not the one its answer calls for:
+    a bare count over an answer other puzzles print with word breaks (the
+    enumeration they settle on, a repair to make; None where they print it
+    both ways and settle on neither, a read of the print), or word breaks laid
+    for an answer since corrected (the present answer's settled breaks, else
+    its bare length). `known` is answer_breaks()'s pair. A light of a linked
+    answer, or with no answer or a count that is not its answer's length, is
+    left out. So is a light whose count was read off the print (no
+    "countFrom": "grid"): the paper does print a bare count over an answer
+    others print broken (The Times 21,933's "(13)" for SHEEPSHEARING), and
+    what it printed stands."""
     breaks, mixed = known or answer_breaks()
     out = {}
     for e in puzzle.get("entries") or ():
         clue, solution = e.get("clue") or {}, e.get("solution")
         if len(e.get("group") or ()) > 1 or not solution or clue.get("missing"):
             continue
-        if clue.get("countFrom") != "grid":
+        held = clue.get("enumeration") or ""
+        if (clue.get("countFrom") != "grid" or not re.fullmatch(r"\d+(?:[,-]\d+)*", held)
+                or sum(enumeration.counts(held)) != len(solution)):
             continue
-        if not re.fullmatch(r"\d+", clue.get("enumeration") or "") or int(clue["enumeration"]) != len(solution):
-            continue
-        if solution in breaks:
-            out[entry_id(e)] = breaks[solution]
+        bare, settled = str(len(solution)), breaks.get(solution)
+        if held != bare:
+            if held != settled:
+                out[entry_id(e)] = settled or bare
+        elif solution in breaks:
+            out[entry_id(e)] = settled
         elif solution in mixed:
             out[entry_id(e)] = None
     return out
+
+
+def drop_stale_breaks(puzzle):
+    """Take back to the bare count each grid-given count whose word breaks its
+    present answer does not call for (lost_word_breaks): a break laid for an
+    answer must not outlive it. Every write runs this; the repair sweep lays
+    the present answer's own (repair_fetched.restore_word_breaks)."""
+    stale = lost_word_breaks(puzzle)
+    for e in puzzle.get("entries") or ():
+        clue = e.get("clue") or {}
+        if entry_id(e) in stale and not (clue.get("enumeration") or "").isdigit():
+            e["clue"] = {k: v for k, v in clue.items() if k != "separators"}
+            e["clue"]["enumeration"] = str(len(e["solution"]))
+    return puzzle
 
 
 # How far two statements of one puzzle's date may disagree before the page is
@@ -1592,6 +1613,7 @@ def correct_source_lights(pid, entries):
         for field, value in corrected.items():
             if field == "enumeration":
                 entry["clue"]["enumeration"] = value
+                entry["clue"].pop("countFrom", None)  # the print's count now, not the grid's
             else:
                 entry[field] = value
     entries.sort(key=lambda e: (e["position"]["y"], e["position"]["x"], e["direction"]))

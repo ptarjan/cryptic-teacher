@@ -215,8 +215,10 @@ def read_by_archive_filer(puzzle):
 
 
 def restore_word_breaks(puzzle):
-    """Give the bare count of each phrase answer its word breaks. Returns the
-    (light, was, now) of the ones restored.
+    """Give the grid-given count of each phrase answer its word breaks, and take
+    back breaks laid for an answer since corrected. Returns the (light, was,
+    now) of the ones changed. The clue keeps "countFrom": "grid": the breaks
+    are ours, not the print's.
 
     An OCR'd count often loses its commas: a light printed "(8,5)" filed as
     "(13)". Only a count the grid gave (clue "countFrom": "grid": no reader's
@@ -232,12 +234,12 @@ def restore_word_breaks(puzzle):
             continue
         e = by_id[eid]
         was = e["clue"]["enumeration"]
-        e["clue"] = {k: v for k, v in {**e["clue"], "enumeration": now}.items() if k != "countFrom"}
+        e["clue"] = {k: v for k, v in {**e["clue"], "enumeration": now}.items() if k != "separators"}
         # The restored break can make a known apostrophe answer ("WHAT'S THE BIG
         # IDEA", 5,3,3,4) count as said-but-unspelt on an annotated clue, which the
         # validator refuses (spelling.unsaid): write the spelling with the break.
         ann = e.get("annotation")
-        if isinstance(ann, dict) and e.get("solution"):
+        if isinstance(ann, dict) and e.get("solution") and not now.isdigit():
             said = lesson_checks.spelling_unsaid(ann, e["solution"], now)
             if said:
                 ann["spelling"] = said
@@ -265,7 +267,10 @@ def write_breaks(path=None):
         if read_by_archive_filer(puzzle):
             continue
         for e in puzzle.get("entries") or ():
-            enum, solution = (e.get("clue") or {}).get("enumeration") or "", e.get("solution")
+            clue = e.get("clue") or {}
+            if clue.get("countFrom") == "grid":
+                continue  # a count of ours is no paper's
+            enum, solution = clue.get("enumeration") or "", e.get("solution")
             if (solution and len(e.get("group") or ()) <= 1 and re.fullmatch(r"\d+(?:[,-]\d+)*", enum)
                     and sum(enumeration.counts(enum)) == len(solution)):
                 seen.setdefault(solution, Counter())[enum] += 1

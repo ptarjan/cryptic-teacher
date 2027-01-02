@@ -271,7 +271,7 @@ def separator_list(locations):
 
 
 #: The keys of an entry's `clue`, in the order every writer spells them.
-CLUE_KEYS = ("text", "reads", "enumeration", "damagedCount", "countNote", "separators", "italics", "bold", "breaks", "damaged", "missing", "redacted", "unsourced", "unprinted", "missingNote", "pairedCount",
+CLUE_KEYS = ("text", "reads", "enumeration", "damagedCount", "countNote", "countFrom", "separators", "italics", "bold", "breaks", "damaged", "missing", "redacted", "unsourced", "unprinted", "missingNote", "pairedCount",
              "printedTwice", "printedRepeat",
              "printedReference", "typeMark", "coded")
 

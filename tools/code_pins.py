@@ -1668,6 +1668,11 @@ STANDS = {
     # reading of a page asks it; a join's write can only refuse less. Reasoned, not measured on kept results.
     "c5ab2f4ffef1b2c0": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "86695d9673e3616f": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # source_rows.drop_stale_breaks and lost_word_breaks, with countFrom in puzzle_io.CLUE_KEYS: a word break we laid on a
+    # grid-given count goes when its answer is corrected (telegraph-2532 34a). It runs as a puzzle is written, on counts marked
+    # as the grid's; what is read of a page and how its lines join are the same. Reasoned, not measured on kept results.
+    "04454895200731fa": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "2aaa3107a291804b": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

@@ -228,6 +228,7 @@ def _set_text(puzzle, entry, text, enum, reworded):
     definitions.set_clue_text(entry, text, f"{puzzle.get('id')} {entry_id(entry)}")
     if enum and enum != clue.get("enumeration"):
         clue["enumeration"] = enum
+        clue.pop("countFrom", None)  # the paper's correction prints it
         if not entry.get("group") and entry.get("length"):
             import puzzle_io  # lazy: it imports this module
             seps = puzzle_io.separators(enum, [entry["length"]])[0]
