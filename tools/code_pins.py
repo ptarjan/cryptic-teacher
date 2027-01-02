@@ -1649,6 +1649,10 @@ STANDS = {
     # ocr_clues.suspect, which every other writer of asPrinted goes by, never flags one. So no kept read or join changes. Reasoned, not measured on kept results.
     "f6abf06a0c297b57": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "a563554c428f1919": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # ADDS_BARS reads "Entries submitted should include bars" (Azed Carte Blanche 2245): asked only of a puzzle with
+    # `barsToAdd`, and of a typed page that leaves its bars to the solver. Reasoned, not measured on kept results.
+    "5f3d494224ff8e57": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "5285951ee1276fbf": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 
