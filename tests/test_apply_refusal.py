@@ -85,6 +85,21 @@ check("the refusal doubts the answer that crosses a letter out of order",
       "moves a letter another answer crosses" in said[0] and "it is the wrong word: reparse its clue" in said[0])
 check("rowsRead lets the fill stand", not reads(turned, read=["1-across"]))
 check("a page of few jumbles is not asked", not reads({"1-across": turned["1-across"]}))
+# listener-664 ΚΡΗΜΝΑ, answered ΚΡΑΜΝΑ: its neighbour in the ladder holds the unchecked letter that no square does.
+ladder = {"looseClues": True, "alphabet": "greek", "preamble": "As in Nos. 529 and 551, each rung has five of its letters in common with the next.",
+          "offGrid": [{"clue": {"text": ""}}, {"clue": {"text": ""}}, {"clue": {"text": ""}}],
+          "entries": [{"number": 17, "direction": "down", "length": 6, "clue": {"lines": [1]}},
+                      {"number": 12, "direction": "across", "length": 6, "clue": {"lines": [2]}}]}
+rungs = lambda word, page=ladder, **kw: apply_solution.check_ladder(
+    page, {"17-down": word, "12-across": "ΚΡΗΝΑΙ", "3-offgrid": "ΚΡΗΝΑΣ"}, **kw)
+said = rungs("ΚΡΑΜΝΑ")
+check("a rung that shares too few letters with the next is refused",
+      len(said) == 1 and "17-down ΚΡΑΜΝΑ and 12-across ΚΡΗΝΑΙ" in said[0] and "share 4 letters" in said[0])
+check("rungs that keep the ladder's rule pass", not rungs("ΚΡΗΜΝΑ"))
+check("a neighbour that is an anagram is refused", len(rungs("ΙΑΝΗΡΚ")) == 1)
+check("rungs of two lengths are not compared", not rungs("ΚΡΑΜΝ"))
+check("a page that states no such rule is not asked", not rungs("ΚΡΑΜΝΑ", {**ladder, "preamble": "A ladder."}))
+check("notListed lets a rung stand", not rungs("ΚΡΑΜΝΑ", rejects={"17-down": "ΚΡΑΜΝΑ"}))
 # book-30031 ALSO: the definition stands between the hidden letters and their indicator.
 hid = sp("Cathedral songsters too taken in")
 check("a mid-clue definition beside its hidden answer passes", not apply_solution.check_definitions(

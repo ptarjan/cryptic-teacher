@@ -1795,6 +1795,42 @@ def check_gap_ending(puzzle, fill, rejects=None, skip=()):
     return problems
 
 
+#: A preamble's rule of a word ladder: "each rung has five of its letters in common with the next" (Listener 664).
+LADDER_COUNTS = {"all but one": None, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
+LADDER_STATED = re.compile(rf"(?i)\b({'|'.join(LADDER_COUNTS)}) (?:of its (?:\w+ )?)?letters in common with "
+                           r"(?:the next|its predecessor|(?:each of )?its neighbours)\b")
+
+
+def check_ladder(puzzle, fill, rejects=None):
+    """Neighbouring rungs of a word ladder that do not share as many letters as the preamble says (LADDER_STATED), as
+    problems: the clue list is the ladder, so each rung checks the two beside it where no square does (ΚΡΑΜΝΑ beside ΚΡΗΝΑΙ
+    in Listener 664, which is ΚΡΗΜΝΑ). Rungs of two lengths are two series, and are not compared.
+    In the 12 such Listeners held (252 to 3083) it fires on none of the 1,024 pairs of neighbours, 529 of them from published keys.
+    `puzzle`: the puzzle itself, whose lights name their lines. `rejects`, entry id -> the answer itself (the fill's
+    "notListed"), lets that rung stand."""
+    said = LADDER_STATED.search(puzzle.get("preamble") or "")
+    if not said or not puzzle.get("looseClues"):
+        return []
+    lights, rungs, problems = groups.line_lights(puzzle), {}, []
+    for k in range(1, len(puzzle.get("offGrid") or []) + 1):
+        eid = entry_id(lights[k][0]) if len(lights.get(k) or []) == 1 else f"{k}-{groups.OFF_GRID}"
+        if word := as_held(puzzle, fill.get(eid) or ""):
+            rungs[k] = (eid, word)
+    for k, (eid, word) in rungs.items():
+        after, other = rungs.get(k + 1, ("", ""))
+        want = LADDER_COUNTS[said[1].lower()] or len(word) - 1
+        shared = sum((Counter(word) & Counter(other)).values())
+        if (len(other) != len(word) or shared == want
+                or any(w in re.split(r"[,/]", str((rejects or {}).get(at) or "")) for at, w in ((eid, word), (after, other)))):
+            continue
+        problems.append(
+            f"{eid} {word} and {after} {other}: rungs {k} and {k + 1} of the ladder share {shared} letters, and the preamble says "
+            f"{said[0]!r}, so one is wrong. A rung that fails with both its neighbours is the likely one: find the word, or the "
+            f"other spelling of it, that its clue, its crossings and both neighbours allow. If both are right, add "
+            f'"notListed" with its own answer to one of them')
+    return problems
+
+
 def check_traded(puzzle, fill, froms=(), rejects=None):
     """Pairs of answers of a `looseClues` puzzle that could trade lights, as problems: the page does not say which light a clue
     is for, each answer fits the other's light at every letter a clued light crosses, and the two differ only where unclued
@@ -3785,6 +3821,7 @@ def main():
     rest += check_rows_read(judged, fill, froms, cells, [eid for eid, v in raw.items() if isinstance(v, dict) and v.get("rowsRead")])
     # asked of the puzzle itself: the copy judged has each line's words on its light, as if the page tied them
     rest += check_traded(puzzle, fill, froms, {eid: v["notTraded"] for eid, v in raw.items() if isinstance(v, dict) and v.get("notTraded")})
+    rest += check_ladder(puzzle, fill, unlisted)     # of the puzzle itself too: its lights name their rungs
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")
