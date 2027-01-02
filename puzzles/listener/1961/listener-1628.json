@@ -247,8 +247,33 @@
   "origin": "model",
   "model": "claude-opus-5-6",
   "date": "2026-12-31",
-  "check": "36 entries, 60 crossings, 0 conflicts"
+  "check": "36 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "4-across": {
+    "answer": "DELTA",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "ROMAN",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BRAVE",
+    "sure": 99,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "MARIE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -439,7 +464,49 @@
    "clue": {
     "text": "This bird sounds like an easy target for Colonel Chinstrap"
    },
-   "solution": "SITTA"
+   "solution": "SITTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITTA",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 10,
+       "note": "sounds like tells you to go by the ear, not by the spelling on the page"
+      },
+      {
+       "text": "for Colonel Chinstrap",
+       "at": 37,
+       "note": "the Colonel was the tipsy old soldier of the BBC radio comedy ITMA, so imagine the word slurred, its ending left loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an easy target",
+       "at": 22,
+       "gives": "SITTER",
+       "note": "a sitter is a shot or catch that is very hard to miss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird heard by a boozy colonel seems to be an easy thing to shoot.",
+     "walkthrough": "Colonel Chinstrap was the drunken officer in ITMA, a wartime BBC radio comedy, which is why he blurs the end of his words.",
+     "definitionFit": "It is the Latin genus name of the nuthatches, small climbing birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "target"
+    }
+   }
   },
   {
    "number": 2,
@@ -474,7 +541,36 @@
    "clue": {
     "text": "Long-winged birds back well away from the bows"
    },
-   "solution": "TERNS"
+   "solution": "TERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-winged birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "back well away from the bows",
+       "at": 18,
+       "gives": "STERN",
+       "note": "the stern is the rear of a ship, the far end from the bows; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Seabirds keep their distance from the front of a ship.",
+     "walkthrough": "'Back' looks like a verb for the birds; it is a noun, the back of a ship, and starts the second half of a two-part clue.",
+     "definitionFit": "These are slender seabirds related to gulls, known for their long narrow wings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 3,
@@ -509,7 +605,36 @@
    "clue": {
     "text": "Forward. That's what Salome got!"
    },
-   "solution": "AHEAD"
+   "solution": "AHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A HEAD",
+     "parts": [
+      {
+       "words": "That's what Salome got",
+       "at": 9,
+       "note": "Salome danced for Herod and was given John the Baptist's severed skull on a dish; say what she received, article and all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Salome's reward is reported with a bold exclamation.",
+     "walkthrough": "In the Gospel story Salome's reward for dancing was brought to her on a platter.",
+     "definitionFit": "Both words describe being in front or moving onward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Forward"
+    }
+   }
   },
   {
    "number": 4,
@@ -544,7 +669,30 @@
    "clue": {
     "text": "Symbol for an increment, found in Egypt or used by the Greeks"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Symbol for an increment",
+      "at": 0,
+      "meaning": "in mathematics this letter stands for a small change in a quantity"
+     },
+     {
+      "text": "found in Egypt or used by the Greeks",
+      "at": 25,
+      "meaning": "the Nile has a fan-shaped river mouth in Egypt, and the Greek alphabet has a fourth letter, both of one name"
+     }
+    ],
+    "explanation": {
+     "surface": "A mathematical sign turns up among ancient Egyptian and Greek remains.",
+     "walkthrough": "The second half holds two senses of its own, one geographical and one alphabetical.",
+     "definitionFit": "The Greek letter D marks a small change in mathematics, and its triangular shape gave a name to the mouth of the Nile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 5,
@@ -579,7 +727,59 @@
    "clue": {
     "text": "Cunning Italian conductor opens with Leonora I & II"
    },
-   "solution": "GUILE"
+   "solution": "GUILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cunning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "opens with",
+       "at": 26,
+       "note": "opens with means this part comes at the start, with the next part following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian conductor",
+       "at": 8,
+       "gives": "GUI",
+       "note": "Vittorio Gui was an Italian orchestral conductor, founder of the Florence May festival"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "I & II",
+         "at": 45,
+         "note": "the Roman numerals one and two pick out the letters in those positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leonora",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty maestro begins his concert with two Beethoven overtures.",
+     "walkthrough": "Beethoven wrote several overtures called Leonora, so the numerals look like two of them; here they count letters.",
+     "definitionFit": "Both nouns mean sly cleverness used to deceive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cunning"
+    }
+   }
   },
   {
    "number": 6,
@@ -614,7 +814,50 @@
    "clue": {
     "text": "This tuber, although edible, could still give you a nasty turn"
    },
-   "solution": "ARNUT"
+   "solution": "ARNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This tuber, although edible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 50
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nasty",
+         "at": 52,
+         "note": "nasty means unpleasant or bad, suggesting letters that have been put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "turn",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A root vegetable that is safe to eat may still make you ill.",
+     "walkthrough": "'A nasty turn' is a sudden bout of illness on the surface; in the wordplay 'a' and 'turn' are simply letters.",
+     "definitionFit": "It is another name for the earthnut, a wild plant whose underground tubers can be eaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 7,
@@ -649,7 +892,37 @@
    "clue": {
     "text": "Name for a fanciful bird, coined in France before 1795"
    },
-   "solution": "LIVRE"
+   "solution": "LIVRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coined in France before 1795",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Name for a fanciful bird",
+       "at": 0,
+       "gives": "LIVER",
+       "note": "the liver bird is the imaginary creature that is the emblem of Liverpool, in north-west England; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The French invented a term for an imaginary bird in the eighteenth century.",
+     "walkthrough": "'Coined' suggests a word being invented; read it literally, of money. The franc replaced this unit in 1795.",
+     "definitionFit": "It was the old French unit of money, used until the franc took over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coined"
+    }
+   }
   },
   {
    "number": 8,
@@ -684,7 +957,76 @@
    "clue": {
     "text": "Sign of comradeship almost obsolete by the end of the Forty-five"
    },
-   "solution": "NIEVE"
+   "solution": "NIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign of comradeship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 36,
+       "note": "by means beside, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "obsolete",
+         "at": 27,
+         "note": "obsolete means no longer in use, so the modern spelling gives way to an old one that dictionaries mark as obsolete"
+        }
+       ],
+       "parts": [
+        {
+         "words": "almost",
+         "at": 20,
+         "gives": "NIGH",
+         "note": "nigh means almost or nearly"
+        },
+        {
+         "gives": "GH"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 39,
+         "note": "the end of something is its closing part, so only the final letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Forty-five",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly gesture had nearly died out when the Jacobite rising finished.",
+     "walkthrough": "'Almost obsolete' is not 'nearly extinct': it asks for the obsolete spelling, nie, of a word for 'almost'. The Forty-five was the Jacobite rising of 1745 in Britain.",
+     "definitionFit": "This is a Scots and dialect word for the fist, which is raised as a salute between comrades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obsolete"
+    }
+   }
   },
   {
    "number": 9,
@@ -719,7 +1061,12 @@
    "clue": {
     "text": "Dark amalgam of tin"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotationWithheld": {
+    "why": "Dark amalgam of tin: the parse is HG (mercury) with TIN, rearranged, but 'amalgam' is the only word for HG and also the only signal for the mixing, so one word does two jobs",
+    "clue": "Dark amalgam of tin",
+    "answer": "NIGHT"
+   }
   },
   {
    "number": 10,
@@ -754,7 +1101,57 @@
    "clue": {
     "text": "Essential oil is obtained from cane, cut down and inverted"
    },
-   "solution": "ATTAR"
+   "solution": "ATTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "inverted",
+       "at": 50,
+       "note": "inverted means turned upside down, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut down",
+         "at": 37,
+         "note": "cut down means shortened, so the word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cane",
+         "at": 31,
+         "gives": "RATTAN",
+         "note": "rattan is a climbing palm whose stems are used as cane"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fragrant oil is extracted from harvested cane turned upside down.",
+     "walkthrough": "'Cut down' sounds like harvesting the plant, but here it shortens the word.",
+     "definitionFit": "It is the fragrant oil distilled from rose petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 11,
@@ -789,7 +1186,36 @@
    "clue": {
     "text": "Three cards of the same denomination, or the fourth in a sequence of twelve"
    },
-   "solution": "PRIAL"
+   "solution": "PRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three cards of the same denomination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "the fourth in a sequence of twelve",
+       "at": 41,
+       "gives": "APRIL",
+       "note": "the twelve are the months of the year, and April is the fourth; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A card player counts a set of three, or a place in a long run.",
+     "walkthrough": "'Sequence' keeps you at the card table, where it means a run; the twelve are months.",
+     "definitionFit": "It is the card player's term for three of a kind, altered from 'pair royal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sequence"
+    }
+   }
   },
   {
    "number": 12,
@@ -824,7 +1250,37 @@
    "clue": {
     "text": "Heraldic furs with sable background and spots or rectangular compartments"
    },
-   "solution": "PEANS"
+   "solution": "PEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic furs with sable background and spots or",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "rectangular compartments",
+       "at": 49,
+       "gives": "PANES",
+       "note": "panes are rectangular sections, as of a window; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Heraldic furs are decorated with a choice of spots or boxes.",
+     "walkthrough": "'Or' is not the conjunction: in heraldry it is gold, so the spots are gold on black, and the definition ends there.",
+     "definitionFit": "In heraldry this fur is black (sable) scattered with gold (or) ermine marks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 13,
@@ -859,7 +1315,37 @@
    "clue": {
     "text": "Love — a nymph with 'nothing to declare'"
    },
-   "solution": "ADORE"
+   "solution": "ADORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a nymph with 'nothing to declare'",
+       "at": 7,
+       "gives": "OREAD",
+       "note": "an oread is a mountain nymph, and her name splits into O (nothing) and READ (to declare); no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A nymph in love passes through customs with no dutiable goods.",
+     "walkthrough": "The customs phrase confirms the nymph: 'nothing' is O and 'to declare' is to read aloud.",
+     "definitionFit": "Both are verbs for feeling deep devotion to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "declare"
+    }
+   }
   },
   {
    "number": 14,
@@ -894,7 +1380,40 @@
    "clue": {
     "text": "Mad 'Mother' of the Greeks will give you the bird"
    },
-   "solution": "MADGE"
+   "solution": "MADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mad",
+       "at": 0
+      },
+      {
+       "words": "'Mother' of the Greeks",
+       "at": 4,
+       "gives": "GE",
+       "note": "Ge, also called Gaia, was the Greek goddess of the Earth, mother of the Titans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crazy Greek mother will jeer at you.",
+     "walkthrough": "To give someone the bird is British slang for booing them; here the bird is a real one.",
+     "definitionFit": "It is an old country name for the barn owl, and also for the magpie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 15,
@@ -929,7 +1448,31 @@
    "clue": {
     "text": "The ordinary upright type, who once lived at the end of all roads"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ordinary upright type",
+      "at": 0,
+      "meaning": "type here is printing type: the normal upright letters, as opposed to italic"
+     },
+     {
+      "text": "who once lived at the end of all roads",
+      "at": 27,
+      "meaning": "the proverb says where all roads lead, so this is an inhabitant of that ancient city"
+     }
+    ],
+    "explanation": {
+     "surface": "A plain, honest fellow used to live at the far end of the street.",
+     "walkthrough": "'Upright type' sounds like a decent man, but it is printer's type; the roads come from the proverb about where they all lead.",
+     "definitionFit": "Upright print that is not italic has this name, and so has a citizen of the city to which all roads lead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 16,
@@ -964,7 +1507,48 @@
    "clue": {
     "text": "Here the crowd round the Queen make a jarring noise"
    },
-   "solution": "GRATE"
+   "solution": "GRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a jarring noise",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "round means surrounding, so one part goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Here the crowd",
+       "at": 0,
+       "gives": "GATE",
+       "note": "the gate is the number of people attending a sports match"
+      },
+      {
+       "words": "the Queen",
+       "at": 21,
+       "gives": "R",
+       "note": "R is the abbreviation for Regina, Latin for queen, as in the royal signature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People thronging about the monarch are causing a din.",
+     "walkthrough": "'Gate' for a crowd is British sporting usage: the number who paid to come in.",
+     "definitionFit": "To rub harshly with a rasping sound is to jar on the ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowd"
+    }
+   }
   },
   {
    "number": 17,
@@ -999,7 +1583,46 @@
    "clue": {
     "text": "'Cupid and Psyche', for example, is lacking in the lyrical invention of Archilochus"
    },
-   "solution": "EPODE"
+   "solution": "EPODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lyrical invention of Archilochus",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking in",
+       "at": 36,
+       "note": "lacking in means being without something, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'Cupid and Psyche', for example",
+       "at": 0,
+       "gives": "EPISODE",
+       "note": "the story of Cupid and Psyche is an episode within The Golden Ass by Apuleius"
+      },
+      {
+       "words": "is",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A love story falls short of an ancient Greek poet's lyrical gifts.",
+     "walkthrough": "The little word 'is' looks like a verb; it is the very thing that goes missing.",
+     "definitionFit": "Archilochus, the early Greek poet, is credited with inventing this lyric form, in which a long line is followed by a shorter one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 18,
@@ -1034,7 +1657,37 @@
    "clue": {
     "text": "Rev. showing an inclination to decamp, runs with long strides"
    },
-   "solution": "LOPES"
+   "solution": "LOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "runs with long strides",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rev. showing an inclination to decamp",
+       "at": 0,
+       "gives": "SLOPE",
+       "note": "the Reverend Obadiah Slope is the chaplain in Trollope's Barchester Towers; a slope is an inclination, and to slope off is to decamp; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A clergyman who looks ready to flee dashes off at speed.",
+     "walkthrough": "'Rev.' is a clergyman, not a reversal: one word gives Trollope's oily chaplain, a slant and the act of slinking off.",
+     "definitionFit": "Both describe moving with an easy, bounding stride, as a wolf does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclination"
+    }
+   }
   },
   {
    "number": 19,
@@ -1069,7 +1722,54 @@
    "clue": {
     "text": "Hang it all! The bad penny is back!"
    },
-   "solution": "DROOP"
+   "solution": "DROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hang",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is back",
+       "at": 27,
+       "note": "is back means it has returned, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bad",
+         "at": 17,
+         "gives": "POOR",
+         "note": "poor means bad in quality"
+        },
+        {
+         "words": "penny",
+         "at": 21,
+         "gives": "D",
+         "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses as an unwelcome person turns up again.",
+     "walkthrough": "A bad penny is proverbially someone unwelcome who always returns. 'Hang it all' is a mild oath, but only its first word defines.",
+     "definitionFit": "Both verbs mean to bend or dangle downwards limply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hang"
+    }
+   }
   },
   {
    "number": 20,
@@ -1104,7 +1804,62 @@
    "clue": {
     "text": "Separate first and last helpings of a pie or tart"
    },
-   "solution": "APART"
+   "solution": "APART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 9,
+         "note": "first asks for what comes at the start, here the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a pie",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last helpings of",
+         "at": 19,
+         "note": "last helpings are the portions served at the end, so closing letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tart",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody divides up the opening and closing portions of a pudding.",
+     "walkthrough": "The helpings differ in size: two letters from the start of one dish and three from the end of the other.",
+     "definitionFit": "As adjectives both describe things that are not together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "helpings"
+    }
+   }
   },
   {
    "number": 21,
@@ -1139,7 +1894,42 @@
    "clue": {
     "text": "Off-beat player might take part in Slavonic Dances"
    },
-   "solution": "CROAT"
+   "solution": "CROAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might take part in Slavonic Dances",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Off-beat",
+       "at": 0,
+       "note": "off-beat means unconventional or out of the regular rhythm, so the letters leave their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "player",
+       "at": 9,
+       "gives": "ACTOR",
+       "note": "an actor is a player on the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician with poor timing may be performing Dvorak.",
+     "walkthrough": "Slavonic Dances are orchestral pieces by Dvorak, so the player seems to be a musician; the player is on the stage instead.",
+     "definitionFit": "This person belongs to a Slavic people of the Balkans, so might well join in a Slavonic dance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 22,
@@ -1174,7 +1964,49 @@
    "clue": {
     "text": "Time? About one-fifty! I'm fast!"
    },
-   "solution": "AGILE"
+   "solution": "AGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fast",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "words": "one-fifty",
+       "at": 12,
+       "gives": "IL",
+       "note": "I is the Roman numeral for one and L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked the time and admits that their watch is ahead.",
+     "walkthrough": "The surface is about a watch: 'fast' means ahead of the right time there, but quick-moving in the definition.",
+     "definitionFit": "Both describe someone quick and nimble in movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 23,
@@ -1209,7 +2041,41 @@
    "clue": {
     "text": "This literary hack has escaped oblivion in retrospect"
    },
-   "solution": "DEVIL"
+   "solution": "DEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This literary hack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retrospect",
+       "at": 40,
+       "note": "in retrospect means looking backwards, so the letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "has escaped oblivion",
+       "at": 19,
+       "gives": "LIVED",
+       "note": "something that lived on has survived and not been forgotten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor writer turns out, years later, to be remembered.",
+     "definitionFit": "The word is used for someone who does literary drudgery for another author, often without credit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retrospect"
+    }
+   }
   },
   {
    "number": 24,
@@ -1244,7 +2110,37 @@
    "clue": {
     "text": "Contract used for supporting pictures even in 20th Century studios"
    },
-   "solution": "LEASE"
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "used for supporting pictures even in 20th Century studios",
+       "at": 9,
+       "gives": "EASEL",
+       "note": "an easel is the stand that holds a painter's picture in an artist's studio; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Hollywood deal covers the financing of minor films.",
+     "walkthrough": "20th Century suggests the Fox film company, but these are painters' studios and the pictures are canvases.",
+     "definitionFit": "It is the legal agreement by which property is let to a tenant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pictures"
+    }
+   }
   },
   {
    "number": 25,
@@ -1279,7 +2175,36 @@
    "clue": {
     "text": "A beef compound with a Biblical sound"
    },
-   "solution": "STEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A beef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "compound with a Biblical sound",
+       "at": 7,
+       "gives": "ESTER",
+       "note": "an ester is a chemical compound, and it sounds like Esther, a book of the Old Testament; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A meaty mixture has a name that could come from Scripture.",
+     "walkthrough": "'Beef compound' reads as one thing, a meat product; cut it after 'beef', and the compound is a chemical one.",
+     "definitionFit": "A beef, whose plural is beeves, is an ox raised for its meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
+   }
   },
   {
    "number": 26,
@@ -1314,7 +2239,36 @@
    "clue": {
     "text": "Works designs on leather seat without a back"
    },
-   "solution": "TOOLS"
+   "solution": "TOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Works designs on leather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "seat without a back",
+       "at": 25,
+       "gives": "STOOL",
+       "note": "a stool is a seat with no back; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A craftsman decorates a backless leather chair.",
+     "walkthrough": "'Leather seat' runs together on the surface; the clue divides between those two words.",
+     "definitionFit": "To decorate a book cover or saddle by pressing patterns into the hide is to work it in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Works"
+    }
+   }
   },
   {
    "number": 27,
@@ -1349,7 +2303,46 @@
    "clue": {
     "text": "Valuable relief work came to nothing in London Polytechnic"
    },
-   "solution": "CAMEO"
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valuable relief work",
+      "at": 0,
+      "meaning": "relief is raised carving, here on a gem or shell of two coloured layers"
+     },
+     {
+      "text": "in London Polytechnic",
+      "at": 37,
+      "meaning": "the Cameo-Poly was a cinema in Regent Street, London, in the Polytechnic's building"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "came",
+       "at": 21
+      },
+      {
+       "words": "to nothing",
+       "at": 26,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A useful charity project at a London college ended in failure.",
+     "walkthrough": "'Relief work' suggests charity, but it is raised carving. The London cinema in the Polytechnic gives a second, local definition.",
+     "definitionFit": "It is a piece of jewellery carved in relief, and was the name of a cinema in the Regent Street Polytechnic in London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 28,
@@ -1384,7 +2377,30 @@
    "clue": {
     "text": "Warrior whose home is under the 'star-spangled banner'"
    },
-   "solution": "BRAVE"
+   "solution": "BRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warrior",
+      "at": 0,
+      "meaning": "a fighting man of a Native American people"
+     },
+     {
+      "text": "whose home is under the 'star-spangled banner'",
+      "at": 8,
+      "meaning": "the American anthem ends by calling the country the land of the free and the home of these people"
+     }
+    ],
+    "explanation": {
+     "surface": "A fighting man lives beneath the American flag.",
+     "walkthrough": "The quoted words name the American national anthem; its closing line says whose home the country is.",
+     "definitionFit": "It is a name for a Native American fighter, and the anthem's last line gives such people their home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 29,
@@ -1419,7 +2435,37 @@
    "clue": {
     "text": "Examples of defunct transport bristle in Glasgow"
    },
-   "solution": "BIERS"
+   "solution": "BIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examples of defunct transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "bristle in Glasgow",
+       "at": 30,
+       "gives": "BIRSE",
+       "note": "birse is the Scots word for a bristle, and Glasgow is a Scottish city; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Old trams and the like stand thick in a Scottish city.",
+     "walkthrough": "'Defunct' seems to describe the transport; it describes the passengers, who are dead.",
+     "definitionFit": "These are the stands on which coffins are carried to the grave, so they transport the defunct."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defunct"
+    }
+   }
   },
   {
    "number": 30,
@@ -1454,7 +2500,37 @@
    "clue": {
     "text": "Salts despise a senior officer seen in the arms of a nurse"
    },
-   "solution": "CORNS"
+   "solution": "CORNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "despise a senior officer seen in the arms of a nurse",
+       "at": 6,
+       "gives": "SCORN",
+       "note": "to scorn is to despise, and the same word is a CO (commanding officer) held by an SRN, a State Registered Nurse; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Sailors look down on a captain caught embracing a nurse.",
+     "walkthrough": "'Salts' are sailors on the surface, but the word is a verb here. SRN stood for State Registered Nurse, a British nursing qualification.",
+     "definitionFit": "Both are verbs for preserving meat with grains of salt, as in corned beef."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Salts"
+    }
+   }
   },
   {
    "number": 31,
@@ -1489,7 +2565,48 @@
    "clue": {
     "text": "Spenser's ready payment in advance is very quick with nothing left out"
    },
-   "solution": "PREST"
+   "solution": "PREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's ready payment in advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left out",
+       "at": 62,
+       "note": "left out means omitted, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very quick",
+       "at": 38,
+       "gives": "PRESTO",
+       "note": "presto is the musical direction for very quick"
+      },
+      {
+       "words": "nothing",
+       "at": 54,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Spenser pays early, promptly and in full.",
+     "walkthrough": "The definition packs in two senses: 'ready' as the poet Edmund Spenser spelt it, and a loan or advance of money.",
+     "definitionFit": "It is an old word for 'ready', found in Spenser, and also for money paid in advance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ready"
+    }
+   }
   },
   {
    "number": 32,
@@ -1524,7 +2641,49 @@
    "clue": {
     "text": "Usually verbose men who write concise English in their cups"
    },
-   "solution": "POETS"
+   "solution": "POETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Usually verbose men who write",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 46,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their cups",
+       "at": 49,
+       "gives": "POTS",
+       "note": "pots are drinking vessels such as mugs or tankards"
+      },
+      {
+       "words": "concise English",
+       "at": 30,
+       "gives": "E",
+       "note": "E is the abbreviation for English, which is English made concise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long-winded authors turn terse once they are drunk.",
+     "walkthrough": "'In their cups' means drunk on the surface. 'Verbose' hides a pun on verse, which is what these men usually write.",
+     "definitionFit": "Writers of verse might punningly be called verse-ose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "verbose"
+    }
+   }
   },
   {
    "number": 33,
@@ -1559,7 +2718,35 @@
    "clue": {
     "text": "Business-like places of trade"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Business-like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "places of trade",
+       "at": 14,
+       "gives": "MARTS",
+       "note": "marts are markets, places where goods are bought and sold; no word signals the shuffle, as the preamble says a clue's two words fill the same cells"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Shops and offices are run with efficiency.",
+     "walkthrough": "The clue reads as a single phrase; it divides after 'Business-like'.",
+     "definitionFit": "Both can describe someone brisk, neat and efficient."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -1594,7 +2781,31 @@
    "clue": {
     "text": "This French girl might appear with your morning coffee"
    },
-   "solution": "MARIE"
+   "solution": "MARIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This French girl",
+      "at": 0,
+      "meaning": "a common first name for a girl in France"
+     },
+     {
+      "text": "might appear with your morning coffee",
+      "at": 17,
+      "meaning": "a plain round sweet biscuit often served with a hot drink"
+     }
+    ],
+    "explanation": {
+     "surface": "A French maid may bring in your drink at breakfast time.",
+     "walkthrough": "The same name belongs to a plain round biscuit, familiar in Britain and much of Europe.",
+     "definitionFit": "It is the French form of Mary, and also the name of a plain biscuit eaten with coffee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appear"
+    }
+   }
   },
   {
    "number": 35,
@@ -1629,7 +2840,41 @@
    "clue": {
     "text": "Murdered, using a concoction of sprigs of indigo plants"
    },
-   "solution": "SLAIN"
+   "solution": "SLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murdered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a concoction of",
+       "at": 16,
+       "note": "a concoction is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sprigs of indigo plants",
+       "at": 32,
+       "gives": "ANILS",
+       "note": "anil is a plant that yields indigo dye, so these are several pieces of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poisoner brews a deadly potion from plant cuttings.",
+     "definitionFit": "Both are participles meaning killed by violence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concoction"
+    }
+   }
   },
   {
    "number": 36,
@@ -1664,7 +2909,47 @@
    "clue": {
     "text": "Divide a pound among a crowd"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 15,
+       "note": "among means in the midst of, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a crowd",
+       "at": 21,
+       "gives": "ALOT",
+       "note": "a lot is a large number, as a crowd is; the article is kept"
+      },
+      {
+       "words": "a pound",
+       "at": 7,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound in money, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people are each to get a tiny share of some money.",
+     "definitionFit": "To share something out in portions is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divide"
+    }
+   }
   }
  ]
 }
