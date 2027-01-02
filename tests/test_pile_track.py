@@ -234,6 +234,11 @@ pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 1
 # The count had filed 20 and the row, older, 10: those ten are no unexplained puzzles, and the other ten of 30 still are.
 assert state["piles"]["tls/unsorted"]["n"] == 10, state
+# Mended counting code sets them again too, on the same data.
+state["counted"] = state["counted"].rsplit("[", 1)[0] + "[0, 0]"
+state["piles"]["tls/unsorted"]["n"] = 99
+pt.counted(state, T)
+assert state["piles"]["tls/unsorted"]["n"] == 10, state
 state["piles"]["tls/hints"]["n"] = 7
 pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 7, "the same count is taken once"
