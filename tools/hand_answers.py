@@ -1517,7 +1517,7 @@ def lines_entered(puzzle, answers, told, thick):
 
 
 #: The heading over a solution grid that names its puzzle by date alone: the one set the day before.
-DAY_BEFORE = re.compile(r"yesterday\W?s solution|solution (?:of|to) yesterday\W?s (?:puzzle|crossword)\.?", re.IGNORECASE)
+DAY_BEFORE = re.compile(r"yesterday\W?s (?:solution|cryptic)|solution (?:of|to) yesterday\W?s (?:puzzle|crossword)\.?", re.IGNORECASE)
 
 
 def sorted_lines(puzzle, letters):
