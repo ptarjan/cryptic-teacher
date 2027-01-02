@@ -11,6 +11,10 @@ Only the clue code can read one way is mended (refusal() says what is left to th
   * no note explains the freed words as the signal (prose_refusal()). A walkthrough or surface sentence
     that does is reworded where it says nothing else (reword()), else the clue is left.
 
+On a fresh annotation in a BANDED puzzle (a setter measured to leave the signal out often) the link may be any
+words the checker says cannot signal (BARE_SIGNAL_WORDS), standing anywhere, beside other such words; and a
+walkthrough that cannot be reworded is replaced by plain_walkthrough(). The definition's guard is unchanged.
+
 Registered in tools/repairs.py MENDERS as bare_signal: annotate_check runs fresh() (mend_model, on a model-shape
 annotation); `python3 tools/repairs.py bare_signal` runs stored() over the puzzles with a queued bareAnagramSignal row.
 """
@@ -33,6 +37,9 @@ PLAIN_LINKS = frozenset(
     + [f"{p} {d}" for p in ("in", "for", "from", "of") for d in ("a", "an", "the", "this", "these", "it", "them")])
 
 ARTICLES = frozenset({"a", "an", "the"})
+
+#: The style bands whose fresh annotations get the wider mend (tools/data/style_profiles.json).
+BANDED = frozenset({"canberra-sunday-1987-1990"})
 
 #: Words a setter builds a signal from that the indicator counts do not all hold ("might make", "what one
 #: may get from"): one anywhere in the definition leaves the clue to a reader.
@@ -341,10 +348,16 @@ def refusal(ann, clue, answer):
     return _judge(ann, clue, answer)[0]
 
 
-def mend(ann, clue, answer):
+def plain_walkthrough(fodder):
+    """The walkthrough of a banded fresh clue whose own cannot be reworded: the letters used, and no signal."""
+    used = " + ".join(wordplay.letters(p["words"]).upper() for p in fodder)
+    return f"The letters of {used} give the answer. {STANDARD_SENTENCE}"
+
+
+def mend(ann, clue, answer, banded=False):
     """A copy of the stored annotation `ann` with its link-word indicator freed and the anagram noted as
     unsignalled; None where refusal() says why not."""
-    why, fodder, freed = _judge(ann, clue, answer)
+    why, fodder, freed = _judge(ann, clue, answer, banded)
     if why:
         return None
     new = copy.deepcopy(ann)
@@ -354,7 +367,7 @@ def mend(ann, clue, answer):
     note = str(fodder[at].get("note") or "").rstrip(" .;")
     fodder[at]["note"] = f"{note}; {NO_SIGNAL_NOTE}" if note else NO_SIGNAL_NOTE
     tree["parts"] = fodder
-    if prose := _reworded(ann, freed, fodder, answer)[1]:
+    if prose := _prose(ann, freed, fodder, answer, banded)[1]:
         new["explanation"] = prose
     feats = new.get("features")
     if isinstance(feats, dict) and set(_words(feats.get("misdirectedWord"))) & set(_words(freed)):
@@ -362,7 +375,20 @@ def mend(ann, clue, answer):
     return new
 
 
-def _judge(ann, clue, answer):
+def _prose(ann, freed, fodder, answer, banded):
+    """_reworded(), or for a banded clue whose walkthrough cannot be reworded, plain_walkthrough() in its place."""
+    why, prose = _reworded(ann, freed, fodder, answer)
+    if not banded:
+        return why, prose
+    new = {**ann, "explanation": prose} if prose else ann
+    if not why and not prose_refusal(new, freed).startswith("walkthrough"):
+        return why, prose
+    rest = {k: v for k, v in annotation.explanation(ann).items() if k != "walkthrough"}
+    why, prose = _reworded({**ann, "explanation": rest}, freed, fodder, answer)
+    return why, None if why else {**(prose or rest), "walkthrough": plain_walkthrough(fodder)}
+
+
+def _judge(ann, clue, answer, banded=False):
     """(refusal, fodder leaves, freed words)."""
     def no(why):
         return why, None, None
@@ -392,20 +418,23 @@ def _judge(ann, clue, answer):
     freed = clue[start:end]
     if _words(freed) != [w for i in inds for w in _words(i["text"])]:
         return no("the indicator is two separate runs")
-    if " ".join(_words(freed)) not in PLAIN_LINKS:
+    if banded:
+        if not set(_words(freed)) <= BARE_SIGNAL_WORDS:
+            return no("a freed word may be a signal")
+    elif " ".join(_words(freed)) not in PLAIN_LINKS:
         return no("the freed words are no plain link")
     d0, d1 = defs[0]["at"], defs[0]["at"] + len(defs[0]["text"])
     f0 = min(p["at"] for p in fodder)
     f1 = max(p["at"] + len(p["words"]) for p in fodder)
-    if not (d1 <= start and end <= f0 or f1 <= start and end <= d0):
+    if not banded and not (d1 <= start and end <= f0 or f1 <= start and end <= d0):
         return no("the freed words are not between the definition and the fodder")
     spans = [(d0, d1), (start, end)] + [(p["at"], p["at"] + len(p["words"])) for p in fodder]
     for a, b, word in _tokens(clue):
-        if not any(x <= a and b <= y for x, y in spans) and word not in ARTICLES:
+        if not any(x <= a and b <= y for x, y in spans) and word not in (BARE_SIGNAL_WORDS if banded else ARTICLES):
             return no("another word of the clue is uncovered")
     if found := signal_word(defs[0]["text"]):
         return no(f"the definition holds a possible signal ({found})")
-    why, prose = _reworded(ann, freed, fodder, answer)
+    why, prose = _prose(ann, freed, fodder, answer, banded)
     if why:
         return no(why)
     new = {**ann, "explanation": prose} if prose else ann
@@ -424,9 +453,10 @@ def mend_model(a, entry, entries, puzzle):
             or entry.get("definitionSource"):
         return False
     clue = (entry.get("clue") or {}).get("text") or ""
+    banded = bool(BANDED & set(style_profile.of(puzzle).ids))
     try:
         stored = normalize(a, entry, entries)
-        new = mend(stored, clue, entry.get("solution") or "")
+        new = mend(stored, clue, entry.get("solution") or "", banded)
         if new is None:
             return False
         out = copy.deepcopy(a)

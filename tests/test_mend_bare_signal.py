@@ -81,4 +81,24 @@ a = copy.deepcopy(MODEL)
 check("not where the profile wants a signal",
       not M.mend_model(a, ENTRY, [ENTRY], {**PUZZLE, "date": "1985-01-01"}) and a == MODEL)
 
+SUNDAY = {"id": "canberra-880417", "series": "canberra", "date": "1988-04-17"}
+
+
+def fresh(clue, definition, ind, solution, puzzle=SUNDAY, **more):
+    fodder = clue.split()[-1]
+    model = {"def": definition, "wp": f"ana<{ind}>([{fodder}])", "notes": {ind: "shuffled"},
+             "surface": "Somewhere far off.", "aptDefinition": False, **more}
+    entry = {**ENTRY, "solution": solution, "clue": {"text": clue, "enumeration": str(len(solution))}}
+    return model if M.mend_model(model, entry, [entry], puzzle) else None
+
+
+check("a banded Sunday frees any word that cannot signal", fresh("How a Cuban number for Burma", "Cuban number", "How", "RUMBA"))
+check("... not on a weekday", not fresh("How a Cuban number for Burma", "Cuban number", "How", "RUMBA",
+                                       puzzle={**SUNDAY, "date": "1988-04-18"}))
+check("... not where the definition may hold the signal", not fresh("How a number might be Burma", "number might be",
+                                                                  "How", "RUMBA"))
+got = fresh("A dance from Burma", "dance", "from", "RUMBA", walkthrough="'From' is the signal, and Burma lies east.")
+check("... a walkthrough that cannot be reworded is replaced",
+      got and got["walkthrough"] == M.plain_walkthrough([{"words": "Burma"}]))
+
 raise SystemExit(1 if fails else 0)
