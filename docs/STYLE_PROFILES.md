@@ -133,7 +133,7 @@ Measured 12-03 over the failure ledgers.
 | Daily Telegraph and Sunday Times 1930-1946, Nation 1943-1948 | the same | 1-4% of printed clues are a bare labelled anagram (4.3) |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
 | Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
-| Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1954 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
+| Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1954, Canberra Times Sundays 1987-07 to 1990-09 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
 | Listener 1930s, Telegraph 1940s | same label | 2.2%, 1.8% (small n; annotation sparse) |
 | Genius (all); Listener and Azed puzzles WITH a preamble | indicators removed or replaced by the device; definition may be the preamble's | noInd 3-13%, defPre 6-7%; every sampled noIndicator clue was a device clue |
 | Azed, Listener (all eras), Mephisto to 2017-04 | enumeration counts letters, not words | 4.5 |
@@ -161,13 +161,17 @@ to 1959). A band needs a share of about 5% or more and hand-read cases.
 | Nation | 1944-49 17-50%, 1952-59 0-38% (small samples), 1960-78 0-4% | 22 | 1944-1959 |
 | Listener | 1930-39 none, 1940-50 0-38%, 1951 18%, 1952 7%, 1953 9%, 1954 7%, 1955 4%, 1956-59 under 3%, 1960-84 none | 63 | 1940-1954 |
 | Telegraph | 4% 1945-49, under 2% most other years | 15 | no: rare |
-| Book, Canberra, Guardian, Sunday Telegraph | about 2% or less | 24 (book, Canberra, Guardian) | no: rare |
+| Canberra Sundays | 1981 to 1987-06 0-2%, 1987-07 to 12 23%, 1988 25% then 20%, 1989 17% then 12%, 1990 15% then 8%, 1991 3% then 2% (half years) | about 45 | 1987-07-05 to 1990-09-30, Sundays only |
+| Book, Canberra weekdays, Guardian, Sunday Telegraph | about 2% or less (Canberra 1987-1990 1-4%) | 24 (book, Canberra, Guardian) | no: rare |
 | Azed, Mephisto, TLS, Everyman | none, or almost none | 0 | no |
 
-Canberra was measured the same way over every hinted year (12-28): none before 1981; 1981-1995 0-4.1% (1988
-4.1%, 1989 3.7%, the rest under 3%), so no Canberra year is banded. A single puzzle can carry many
-(canberra-880131, canberra-891008): that is the puzzle's own, granted to the named clues by a
-`preambleReport` with `preambleGrants` (PUZZLE_FORMAT.md), and the band stays strict.
+Canberra was measured over whole years on 12-28 (1981-1995 0-4.1%) and no year was banded: averaging weekdays
+with Sundays hid one Sunday setter. Measured again on 01-01 by half year and day, the Sunday puzzles of 1987-07-05 to
+1990-09-30 are banded (`when.weekday`), with about 45 cases read from clue and answer, none with a signal word ('Crete is
+for the upright!' ERECT, 'Tuna for you, madam?' AUNT, "There's no rest for singers!" TENORS). The cases thin out
+after 1990-09-09. Weekdays of the same years are 1-4%, which argues against dropped text; their page pictures were not
+checked. A single puzzle can also carry many by its own preamble (canberra-880131, canberra-891008): that is granted to
+the named clues by a `preambleReport` with `preambleGrants` (PUZZLE_FORMAT.md).
 
 No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
 times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
@@ -205,7 +209,9 @@ whole wordplay and only with the note "no word signals the sound". A homophone t
 - **A per-clue flag is legal only where a band lists it** (`style_profile.CLUE_FLAGS`).
 - **The run is told before it writes**: the annotate view carries `flagsAllowed`, `flagsRefused` (with the ways
   out), `unsignalledAnagrams` and `unsignalledHomophones` (`annotate_check.write_view`). A refusal message names the profile.
-- A band may match on `from`/`to` and on whether the puzzle prints a preamble or names a theme clue (`when`).
+- A band may match on `from`/`to`, and under `when` on whether the puzzle prints a preamble or names a theme clue
+  (`preamble`) and on the day of the week of its date (`weekday`, an English name such as "Sunday"). An undated puzzle
+  matches neither a dated nor a weekday band.
 - `series.py` keeps what each series is, `perLightEnumeration` included; a convention is a fact about a source
   in an era and lives in the bands.
 

@@ -513,8 +513,9 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
                           note "tinned means in a can" ('in', then the letters the leaf
                           gives: [shipped]SS is "shipped means in an SS"); and, only in these sources and years
-                          (Financial Times 1966-1971; Listener 1940-1954; Nation 1944-1959; Sunday
-                          Times 1948-1959; Times 1930-1959; Times 1960-1969),
+                          (Canberra Times Sundays 1987-1990; Financial Times 1966-1971; Listener
+                          1940-1954; Nation 1944-1959; Sunday Times 1948-1959; Times 1930-1959;
+                          Times 1960-1969),
                           where every other clue word is the definition or a link, a bare
                           ana([the fodder]) for the whole answer, note "no word signals the
                           shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).

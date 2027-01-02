@@ -1653,6 +1653,11 @@ STANDS = {
     # `barsToAdd`, and of a typed page that leaves its bars to the solver. Reasoned, not measured on kept results.
     "5f3d494224ff8e57": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "5285951ee1276fbf": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # style_profile._matches takes `when.weekday`, which one band has (the Canberra Times Sundays of 1987-1990, a hint's
+    # anagram rule): no read or join of a scan is asked of it. Reasoned, not measured on kept results. The keys named are
+    # those master answers before the edit.
+    "339f90c6b836bd37": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "e323711d9afa4e1e": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

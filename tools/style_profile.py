@@ -19,6 +19,7 @@ Step 1 of the rollout (no behaviour change): the bands reproduce exactly the ad-
 exceptions the code had (annotation.LETTER_COUNT_ONLY, shape_queue.CONVENTION_SERIES, the
 flags every series may use). tests/test_style_profile.py proves it.
 """
+import datetime
 import functools
 import hashlib
 import json
@@ -155,7 +156,7 @@ def series_hash(pid):
     puzzle carries this in its deps, with style_profile.bands left out of the
     row's code key (row_cache.STYLE), so an edit to a Times band makes the
     Times rows again and no other series'. Every band is selected by series
-    alone here: the date and preamble tests inside _matches() only narrow a
+    alone here: the date, weekday and preamble tests inside _matches() only narrow a
     band that already matched."""
     return _series_hash(series_of_id(pid))
 
@@ -163,6 +164,18 @@ def series_hash(pid):
 def _day(date):
     """The ISO day of a puzzle's `date`, or None when it has none we can place."""
     return date if isinstance(date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None
+
+
+#: `when.weekday` names, indexed as datetime.date.weekday() counts (never strftime: that follows the locale).
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def _weekday(date):
+    """The weekday name of an ISO day, or None when there is none."""
+    try:
+        return WEEKDAYS[datetime.date.fromisoformat(date).weekday()]
+    except (TypeError, ValueError):
+        return None
 
 
 def _matches(band, series, date, preamble):
@@ -176,6 +189,8 @@ def _matches(band, series, date, preamble):
     when = band.get("when") or {}
     if "preamble" in when and bool(when["preamble"]) != bool(preamble):
         return False
+    if "weekday" in when and _weekday(date) != when["weekday"]:
+        return False          # nor does a weekday band
     return True
 
 

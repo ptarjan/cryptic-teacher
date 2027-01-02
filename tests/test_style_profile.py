@@ -96,6 +96,13 @@ check("an undated puzzle never matches a dated band",
 check("a band keyed on a preamble matches only a puzzle that prints one",
       S._matches({"series": ["genius"], "when": {"preamble": True}}, "genius", None, True)
       and not S._matches({"series": ["genius"], "when": {"preamble": True}}, "genius", None, False))
+def canberra_sunday(date):
+    return S.of({"id": "canberra-1", "date": date}).level("anagram.unsignalled")
+
+
+check("a Canberra Sunday of 1987-07-05 to 1990-09-30 may print an anagram with no signal", canberra_sunday("1988-04-17") == "allow")
+check("not a weekday of those years, a Sunday just outside them, or an undated puzzle",
+      all(canberra_sunday(d) == "error" for d in ("1988-04-18", "1987-06-28", "1990-10-07", None)))
 check("of_id agrees with of for an id alone", S.of_id("azed-1962").level("shape.delStraddle") == "off"
       and S.of_id("times-1").level("shape.delStraddle") == "error" and S.of_id("authored-1") is S.STRICT)
 
