@@ -3,11 +3,12 @@
 
     python3 tools/push_checks.py [BASE]     # tools/push_checked.sh; BASE default origin/master; exit 1 names what it refuses
 
-It refuses three things. A commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
+It refuses four things. A commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
 but for the few files tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public).
 And a fast-tier test this push leaves opening a puzzle the light checkout lacks (tools/light_named.py), which turns
 every deploy check red. And a module rule web/app/ newly breaks (tools/app_rules.js): app.js is not built, so the whole
-deploy stops. Every other rule is CI's, after the push.
+deploy stops. And a list of puzzles set aside (tools/set_aside.py) that no longer loads, as with an id on it twice: the
+progress page reads it, so the site build stops. Every other rule is CI's, after the push.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
     python3 tools/push_checks.py --quick BASE TIP    # --hold, but for puzzles the validator has not answered for in this push
@@ -44,6 +45,7 @@ import gitio
 import light_named
 import picture_guard
 import push_record
+import set_aside
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ("source_clue_wrong", "source_answer_wrong")
@@ -643,6 +645,24 @@ def new_app_problems(base):
     return new_only(app_problems(HEAD), app_problems(base))
 
 
+def aside_problems(base):
+    """Why a list of puzzles set aside does not load at HEAD, where it did at `base`, a line each."""
+    def problem(rev, path, load):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / path.name
+            copy.write_bytes(blobs(rev, [str(path)]).get(str(path), b""))
+            try:
+                load(copy)
+            except ValueError as e:
+                return str(e).replace(str(copy), str(path))
+
+    lists = {set_aside.LATER: set_aside.load_later, set_aside.LIST: set_aside.load}
+    paths = {path.relative_to(set_aside.ROOT): load for path, load in lists.items()}
+    edited = set(git("diff", "--name-only", f"{base}...{HEAD}", "--", *map(str, paths), text=True).splitlines())
+    return [found for path, load in paths.items() if str(path) in edited and (found := problem(HEAD, path, load))
+            and not problem(base, path, load)]
+
+
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
@@ -669,7 +689,7 @@ def main(argv):
     # Only what this push brings: a fault master already has holds no one else's push.
     if unlisted := light_named.problems(REPO, HEAD):
         bad += new_only(unlisted, light_named.problems(REPO, base))
-    bad += new_app_problems(base)
+    bad += new_app_problems(base) + aside_problems(base)
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0

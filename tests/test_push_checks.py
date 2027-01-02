@@ -357,5 +357,20 @@ def test_a_push_that_newly_breaks_an_app_module_rule(tmp_path, monkeypatch):
     assert push_checks.new_app_problems("HEAD^") == []
 
 
+def test_a_set_aside_list_that_no_longer_loads_is_refused(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    monkeypatch.setattr(push_checks.set_aside, "_held", set)
+    later = "tools/data/onsite_later.tsv"
+    row = "azed-1\tIts page is lost\t2027-01-01\n"
+    push(tmp_path, {later: row})
+    push(tmp_path, {later: row * 2})
+    assert ["want a new id" in line and later in line for line in push_checks.aside_problems("HEAD^")] == [True]
+    push(tmp_path, {later: row * 2 + "# x\n"})
+    assert push_checks.aside_problems("HEAD^") == []   # master's own fault holds no one else's push
+    push(tmp_path, {later: row})
+    assert push_checks.aside_problems("HEAD^") == []
+
+
 if __name__ == "__main__":
     _calls.run(globals())
