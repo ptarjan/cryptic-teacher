@@ -192,6 +192,25 @@ check("a turn in a checked cell does not fire", not turned("DELAMARE", {(i, 0): 
 check("notSwap lets the answer before the turn stand", not turned("DELAMARE", rejects={"15-across": "DELAWARE"}))
 check("a clue that turns nothing over does not fire", not turned("DELAMARE", puzzle={
     **dela, "offGrid": [{"clue": {"text": "Walter wanting fifth part, I go into sea near Dover"}}]}))
+# timesjumbo-819 GET AWAY WITH MURDER, answered GOT: "managed to do" wants the base form, and the O is unchecked.
+murder = {**hw, "entries": [{**{k: v for k, v in hw["entries"][0].items() if k != "solution"}, "length": 17,
+                             "position": {"x": 0, "y": 0}, "direction": "across", "clue": {
+                                 "text": "Jack the Ripper managed to do absolutely anything", "enumeration": "3,4,4,6"}}]}
+murder_cells = {(i, 0): {"a": 1} if i % 2 else {"a": 1, "b": 1} for i in range(17)}
+tensed = lambda ans, d="do absolutely anything", cells=murder_cells, **kw: apply_solution.check_tense(
+    murder, {"15-across": ans}, {"15-across": d}, cells, **kw)
+check("a past tense for a definition after 'to' is refused, the base form named",
+      "GETAWAYWITHMURDER fits" in "".join(tensed("GOTAWAYWITHMURDER")))
+check("so is it where the definition holds the 'to'", bool(tensed("GOTAWAYWITHMURDER", "managed to do absolutely anything")))
+check("the base form passes", not tensed("GETAWAYWITHMURDER"))
+check("a definition with no base form does not fire", not tensed("GOTAWAYWITHMURDER", "absolutely anything"))
+check("a tense a crossing settles does not fire", not tensed(
+    "GOTAWAYWITHMURDER", cells={(i, 0): {"a": 1, "b": 1} for i in range(17)}))
+check("notSwap lets the past tense stand", not tensed("GOTAWAYWITHMURDER", rejects={"15-across": "GETAWAYWITHMURDER"}))
+for kept, fires in ((None, True), ({"notSwap": {"15-across": "GETAWAYWITHMURDER"}}, False)):
+    check(f"a solve's checks ask its tense, notSwap given: {not fires}", fires == ("is in the past tense" in "".join(
+        apply_solution.fill_problems(murder, {"15-across": "GOTAWAYWITHMURDER"}, {"15-across": "do absolutely anything"},
+                                     kept=kept)[2])))
 # listener-313 BLUSH, answered PAUSE: the ending printed after the gap joins no word in E.
 gap = {**hw, "entries": [{**{k: v for k, v in hw["entries"][0].items() if k != "solution"}, "length": 5, "position": {"x": 0, "y": 0},
                           "direction": "across", "clue": {"text": "'And at every close she ——'d to hear the one lov'd name'."}}]}

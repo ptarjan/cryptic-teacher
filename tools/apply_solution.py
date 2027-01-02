@@ -2088,6 +2088,57 @@ def check_sound(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+#: Irregular pasts as long as the verb's base form: past -> base.
+PAST_OF = {past: base for base, past in (pair.split() for pair in (
+    "GET GOT,RUN RAN,COME CAME,BECOME BECAME,SING SANG,RING RANG,SIT SAT,WIN WON,HOLD HELD,FALL FELL,DRAW DREW,GROW GREW,"
+    "BLOW BLEW,KNOW KNEW,THROW THREW,WRITE WROTE,RIDE RODE,DRIVE DROVE,RISE ROSE,GIVE GAVE,MAKE MADE,BEGIN BEGAN,DRINK DRANK,"
+    "SWIM SWAM,SINK SANK,SPRING SPRANG,HANG HUNG,DIG DUG,STICK STUCK,SEND SENT,LEND LENT,SPEND SPENT,BEND BENT,BUILD BUILT,"
+    "LOSE LOST,SHINE SHONE,WAKE WOKE,SWING SWUNG,CLING CLUNG,SPIN SPUN,FORGET FORGOT,SPIT SPAT,STINK STANK,SHRINK SHRANK"
+).split(","))}
+
+
+@functools.lru_cache(maxsize=1)
+def _parts_of_speech():
+    """WordNet's word -> the letters of its parts of speech ("v" a verb only, "nv" a noun too)."""
+    with gzip.open(Path(__file__).resolve().parent / "data" / "wordnet_pos.json.gz", "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def check_tense(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Answers in the past tense to a clue that wants the verb's base form, as problems: the first word is an irregular
+    past, its base form differs only in unchecked cells, and the definition has "to" and a verb, follows "to", or opens
+    with a word that is only a verb (GOT AWAY WITH MURDER for "Jack the Ripper managed to do absolutely anything", which
+    is GET). Over a sample of 4,000 puzzles it fires on 6 of 129,351 correct answers (SENT for "Told to go").
+    `rejects`, entry id -> the base forms (the fill's "notSwap"), lets such an answer stand."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")
+        sizes = re.findall(r"\d+", str(entry["clue"].get("enumeration") or ""))
+        if eid in skip or not d or not sizes or len(answer) != entry["length"]:
+            continue
+        past = answer[:int(sizes[0])]
+        base = PAST_OF.get(past)
+        if not base or any(a != b and len(cells.get(at, ())) > 1
+                           for a, b, at in zip(past, base, groups.cells(entry), strict=False)):
+            continue
+        rival = base + answer[len(past):]
+        if rival in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}:
+            continue
+        pos, before = _parts_of_speech(), clue_said(puzzle, entry).partition(d)[0].split()
+        opens = (re.findall(r"^[a-z]+", d) or [""])[0]
+        wants = next((m[0] for m in re.finditer(r"\bto ([a-z]+)", d) if "v" in pos.get(m[1], "")), None)
+        if not wants and before[-1:] == ["to"] and "v" in pos.get(opens, ""):
+            wants = f"to {opens}"
+        if wants or pos.get(opens) == "v":
+            problems.append(
+                f"{eid}: {answer} is in the past tense, but {wants or opens!r} in the clue is a verb's base form, and {rival} "
+                f"fits every crossing too. Reparse the definition: words after \"to\" (\"managed to do\") define the base form, "
+                f"whatever the tense of the verb before. If {answer} is right, keep it and add "
+                f'"notSwap": "{rival}" to the entry')
+    return problems
+
+
 @functools.lru_cache(maxsize=1)
 def _known_words():
     """What the word lists lack but the repo's other data holds, mostly names: cmudict's words, WordNet's, and the clue
@@ -3004,6 +3055,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
+    rest += check_tense(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known, undefined_cells(puzzle, defs, agreed, settled))
     rest += check_one_word(puzzle, fill, kept.get("notListed"), known)
     rest += check_joined(puzzle, fill, agreed, kept.get("notListed"), known)
