@@ -8,6 +8,7 @@ import annex
 import apply_solution
 import file_gale_listener as fgl
 import file_typed_pages as typed
+import hand_answers
 import head_letters
 import puzzle_integrity
 import reconstruct_grid
@@ -86,6 +87,16 @@ def test_a_fill_answers_each_line_in_the_row_or_column_its_letter_heads():
     assert any("K heads two" in why for why in apply_solution.loose_fill(copy.deepcopy(p), filled(p, same))[1])
 
 
+def test_a_printed_solution_shows_which_line_each_light_answers():
+    p = page()[0]
+    printed = {(x, y): ch for y, row in enumerate(SOLVED) for x, ch in enumerate(row)}
+    wanted = {eid: given["line"] for eid, given in filled(p, SOLVED).items() if "line" in given}
+    assert head_letters.lines_shown(p, printed) == (wanted, None)
+    assert hand_answers.lines_fault(p, wanted) is None
+    assert "two rows or columns" in head_letters.lines_shown(p, {**printed, (0, 1): "K"})[1]
+    assert "no clue line has the letter" in head_letters.lines_shown(p, {**printed, (0, 1): "Z"})[1]
+
+
 def head_lines(**counts):
     """The .loose lines of the head lights, each under its printed number, as a reader types them (Listener 2162)."""
     size = {"1": "3", "2": "3", "3": "3", "4": "3", **counts}
@@ -101,6 +112,22 @@ def test_head_lights_typed_among_the_loose_lines_are_their_own_lights():
     for wrong, needle in ((head_lines()[1:], "wants one clue"), (head_lines() + head_lines()[:1], "wants one clue"), (head_lines(**{"2": "5"}), "does not count")):
         assert needle in head_letters.placed(lights, NUMBERS, wrong, SAID)[2], needle
     assert "wants one clue" in head_letters.placed(lights, {**NUMBERS, (1, 1): 5}, head_lines(), SAID)[2]
+
+
+def test_a_page_that_prints_no_count_has_its_head_lights_lengths_from_its_diagram():
+    lights, rest = reconstruct_grid.light_cells(ROWS), [{"label": "A", "clue": {"text": "Clue A"}}]
+    bare = [{"label": line["label"], "clue": {"text": line["clue"]["text"]}} for line in head_lines()]
+    clues, lines, why = head_letters.placed(lights, NUMBERS, bare + rest, SAID)
+    assert why is None and lines == rest and clues == {k: {"text": text} for k, text in CLUES.items()}
+    # one count printed, by a head light or by a lettered clue: the others were left out by the reader, not by the page
+    assert "does not count" in head_letters.placed(lights, NUMBERS, head_lines()[:1] + bare[1:] + rest, SAID)[2]
+    counted = [{"label": "A", "clue": {"text": "Clue A", "enumeration": "3,3"}}]
+    assert "does not count" in head_letters.placed(lights, NUMBERS, bare + counted, SAID)[2]
+    # a head light without a number, or a square of the head row in no light: the diagram does not say where each ends
+    short = {at: n for at, n in NUMBERS.items() if n != 2}
+    assert "do not fill" in head_letters.placed(lights, short, bare[:1] + bare[2:], SAID)[2]
+    cut = {k: cells for k, cells in lights.items() if (0, 4) not in cells}
+    assert not head_letters.filled(cut, short) and head_letters.filled(lights, NUMBERS)
 
 
 def test_a_line_typed_and_not_filed_is_still_told(tmp_path):

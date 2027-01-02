@@ -1615,8 +1615,20 @@ STANDS = {
     # letter_sums reads the total of a light's letters in one more wording and after the squares a word runs between (Listener
     # 916): asked only of a puzzle with `sums`, which a person files. So no read or join changes. Reasoned, not measured on kept
     # results. The keys stood as are those computed on master before the edit.
-    "6142d0cbe09eead2": "07a638727360b028",  # the readKey: laptop_ocr.read_key, warm_first
-    "7114cc527b9064c3": "87f536144410d0c5",  # file_gale_listener's join_key
+    "6142d0cbe09eead2": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "7114cc527b9064c3": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # open_grid's `aslant` answers, ring_lights' scattered rings, tiles' typed rows and groups.names_squares (Listeners 1222, 1676,
+    # 2307): asked only of a puzzle with `openGrid`, `startHidden` or `board`, which typed pages alone have. So no kept read or
+    # join changes. Reasoned, not measured on kept results.
+    "07a638727360b028": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "87f536144410d0c5": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # The two edits above with 10e91d8d28e's and 1046a981435's together, as master carries them. The sources at 8cead1ab81d
+    # answer the keys named here unpinned, and what the two reach has changed since only in dashes._minused (numeric puzzles),
+    # letter_sums (`sums`), open_grid (`openGrid`), tiles (`board`), groups.names_squares (`openGrid` aslant) and, for the
+    # readKey, index_build's `later` (puzzle_io.stuck_unsolved: a field of the index row, no reading). So no kept read or join
+    # changes. Reasoned, not measured on kept results.
+    "b31ad18c793eb2f8": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "e95d8cb50d166933": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

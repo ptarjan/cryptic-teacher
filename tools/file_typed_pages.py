@@ -15386,7 +15386,7 @@ def main(argv=None):
                 f"{pid}/{held_copies.light_of(e)}": [text, text, next(
                     (why for said, _, why in weighed_of.get(pid, {}).values() if said == text),
                     LETTER_TWICE if witnessed[pid][text] == LETTER_TWICE else
-                    f"a reader and a closer look at the printed clue typed it alike; without this row: {witnessed[pid][text]}")]
+                    f"two readings of the printed clue typed it alike; without this row: {witnessed[pid][text]}")]
                 for e in shown[pid]["entries"] if (text := (e.get("clue") or {}).get("text")) in witnessed[pid]})
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")

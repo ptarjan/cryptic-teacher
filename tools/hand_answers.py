@@ -144,7 +144,8 @@ Where the solver blacks out a fleet of ships and a clue leads "either to the lig
 
 An unanswered Listener printed in figures throughout is filed as `numeric` by its print (in_figures). One marked
 `numeric` whose preamble speaks of words and whose print is letters throughout loses the mark (in_letters). Of a page of clues tied to no one
-light, a line that names its squares, and a word square's word, are read off the print (read_lines). Where each answer runs along two arms
+light, a line that names its squares, and a word square's word, are read off the print (read_lines), and so is the line of each light under a
+head letter (`headLetters`, head_letters.lines_shown). Where each answer runs along two arms
 out from the grey cell of its letter (`openGrid` `arms`), --lines gives every answer and open_grid.lay_arms finds its arms. Radials a preamble has read in and out
 by turns are laid its way first (lay_radials). A number that goes in no light is worked out from its clue's sum on the lights'
 (tools/lettered_sums.py); so is a clue line that is a sum on the squares of a magic square of whole numbers and halves, whose halves are
@@ -195,6 +196,7 @@ import paired_letters
 import paired_squares
 import grid_sums
 import groups
+import head_letters
 import garden_walk
 import handed_turns
 import kept_fill
@@ -1726,6 +1728,11 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         altered_from = {}   # the word each line entered altered is filed as altered from: what its count counts
         judged, bad, told = annotation.puzzle_as_read(puzzle), [], {} if rings else dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
+        if "headLetters" in puzzle and not told:     # the printed letter at the head of a light's row or column names its line
+            told, why = head_letters.lines_shown(puzzle, {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])})
+            if why:
+                out["refused"].append((pid, why))
+                continue
         if "openGrid" in puzzle and open_grid.clumps(puzzle):      # the list beside the print names every answer that clumps letters
             puzzle["solutions"][clumped_print.KEY] = {"listed": clumped_print.typed({r: readings[r] for r in readers}),
                                                       **({"misprint": told.pop("misprint")} if "misprint" in told else {})}

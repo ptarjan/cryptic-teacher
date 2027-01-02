@@ -363,9 +363,10 @@ def cache_path(fp):
     return CACHE.with_name(f"{CACHE.stem}-{fp[:16]}{CACHE.suffix}")
 
 
-def _prune(keep, days=3):
+def _prune(keep, days=1):
     """Drop cache files of other fingerprints untouched for `days`, and the
-    old single-file cache."""
+    old single-file cache. Each is ~220 MB and made again in minutes; at several
+    code versions a day, three days of them held 4 GB of a full disk."""
     cutoff = time.time() - days * 86400
     for old in [CACHE, *CACHE.parent.glob(f"{CACHE.stem}-*{CACHE.suffix}*")]:
         if old.name.startswith(keep.name):

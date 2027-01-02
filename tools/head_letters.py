@@ -25,7 +25,9 @@ def placed(lights, numbers, lines, preamble):
     """({light: its clue}, the other lines, None) of a page whose reader typed the clues of its head lights among the `lines` that
     name no light, each under its printed number (Listener 2162's "Head-Lights"); ({}, `lines`, None) of any other page, and
     (None, None, why) where such lines are not the head lights', one each. `lights`: {(number, way): squares (row, column)} of the
-    grid, `numbers`: {square: printed number}. A head light lies in the first row or column, so its number says its way."""
+    grid, `numbers`: {square: printed number}. A head light lies in the first row or column, so its number says its way. Its clue's
+count is its light's length; a page that prints no count by any of its clues (Listener 2236) says the lengths by its diagram
+alone, and does so where the numbered lights fill the first row and column from end to end (`filled`)."""
     named = [line for line in lines if re.fullmatch(r"\d+", line.get("label") or "")]
     if not told(preamble) or not named:
         return {}, lines, None
@@ -35,13 +37,25 @@ def placed(lights, numbers, lines, preamble):
             way_of.setdefault(numbers[cells[0]], []).append((way, len(cells)))
     if sorted(int(line["label"]) for line in named) != sorted(numbers.values()) or any(len(way_of.get(n, ())) != 1 for n in numbers.values()):
         return None, None, "head lights: each printed number wants one clue and one light, in the first row or column"
+    counted = any(line["clue"].get("enumeration") for line in lines)
+    if not counted and not filled(lights, numbers):
+        return None, None, "head lights: no clue prints a count, and the numbered lights do not fill the first row and column"
     clues = {}
     for line in named:
         (way, size), = way_of[int(line["label"])]
-        if set(line) - {"label", "clue", "heading"} or parted(line["clue"].get("enumeration")) != size:
+        if set(line) - {"label", "clue", "heading"} or counted and parted(line["clue"].get("enumeration")) != size:
             return None, None, f"head lights: the clue {line['label']} does not count its light's {size} squares"
         clues[f"{line['label']}-{way}"] = line["clue"]
     return clues, [line for line in lines if line not in named], None
+
+
+def filled(lights, numbers):
+    """Whether the numbered lights that lie in the first row or column of the grid hold every square of the two but the corner."""
+    squares = {cell for cells in lights.values() for cell in cells}
+    held = {cell for cells in lights.values() if cells[0] in numbers and any(all(cell[k] == 0 for cell in cells) for k in (0, 1))
+            for cell in cells}
+    high, wide = (max((cell[k] for cell in squares), default=0) for k in (0, 1))
+    return {(r, 0) for r in range(1, high + 1)} | {(0, c) for c in range(1, wide + 1)} <= held
 
 
 def parted(count):
@@ -55,6 +69,20 @@ def head_square(puzzle, e):
     if e["direction"] == "across":
         return None if start[1] == at["y"] else (at["x"], start[1])
     return None if start[0] == at["x"] else (start[0], at["y"])
+
+
+def lines_shown(puzzle, letters):
+    """({entry id: the clue line it answers}, None) of each light under a head letter, as the printed solution's `letters`
+    ({square (x, y): letter}) show them: the letter at the head of its row or column is its line's label. (None, why) where a
+    head's letter is no line's, or heads two rows or columns."""
+    named = {item["label"].upper(): k for k, item in enumerate(puzzle.get("offGrid") or (), 1)}
+    heads = {groups.entry_id(e): (e["direction"], head) for e in puzzle["entries"] if (head := head_square(puzzle, e))}
+    at = {way: letters.get(way[1]) for way in heads.values()}
+    if odd := [f"row {y + 1} column {x + 1}" for (_, (x, y)), ch in at.items() if ch not in named]:
+        return None, f"headLetters: no clue line has the letter the print shows at {odd[0]}"
+    if twice := sorted(ch for ch, n in Counter(at.values()).items() if n > 1):
+        return None, f"headLetters: the print shows {twice[0]} at the head of two rows or columns"
+    return {eid: named[at[way]] for eid, way in heads.items()}, None
 
 
 def faults(puzzle):
