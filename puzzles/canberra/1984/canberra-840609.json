@@ -35,8 +35,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-02",
+  "check": "29 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "MISS",
+    "sure": 92,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "PROUDNESS",
+    "sure": 93,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ENTHRONE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "INTHEEYE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TYPE",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +96,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IHOPETOGOD",
+   "annotationWithheld": {
+    "why": "'My prayer is for a good hot pie!': the letters of 'good hot pie' rearrange exactly to I HOPE TO GOD, defined by 'My prayer', but no clue word signals the anagram and this paper is not one where an unsignalled anagram is allowed",
+    "clue": "My prayer is for a good hot pie!",
+    "answer": "IHOPETOGOD"
    }
   },
   {
@@ -76,6 +115,67 @@
    "clue": {
     "text": "Endless paper's lain untidily in Rome",
     "enumeration": "8"
+   },
+   "solution": "QUIRINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Rome",
+      "at": 30,
+      "note": "the clue gives only where the thing is to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Endless",
+         "at": 0,
+         "note": "endless means without an end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paper's",
+         "at": 8,
+         "gives": "QUIRE",
+         "note": "a quire is a quantity of paper, traditionally 24 or 25 sheets"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidily",
+         "at": 21,
+         "note": "untidily means in a mess, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lain",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A never-ending newspaper has been left in a mess in the Italian capital.",
+     "walkthrough": "The definition gives only a location, so the solver has to think of landmarks there.",
+     "definitionFit": "It is one of the city's seven hills, and the palace on it is the Italian president's residence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper's"
+    }
    }
   },
   {
@@ -89,6 +189,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "6"
+   },
+   "solution": "HERMIA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Hermia is the young Athenian who defies her father and elopes in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -102,6 +223,29 @@
    "clue": {
     "text": "The girl's a failure",
     "enumeration": "4"
+   },
+   "solution": "MISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl's",
+      "at": 0,
+      "meaning": "a young unmarried woman, or the title put before her name"
+     },
+     {
+      "text": "a failure",
+      "at": 11,
+      "meaning": "a shot that does not hit its target"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The apostrophe stands for 'is' and joins two separate meanings of the same word.",
+     "definitionFit": "A young woman can be called this, and so can a shot or attempt that goes wide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "failure"
+    }
    }
   },
   {
@@ -115,6 +259,42 @@
    "clue": {
     "text": "We are Wolverhampton Wanderers",
     "enumeration": "10"
+   },
+   "solution": "WEREWOLVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanderers",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We are",
+       "at": 0,
+       "gives": "WERE",
+       "note": "we are shortens to we're, used here without its apostrophe"
+      },
+      {
+       "words": "Wolverhampton",
+       "at": 7,
+       "gives": "WOLVES",
+       "note": "Wolves is the nickname of the football club from Wolverhampton, a city in the English Midlands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supporters or players of an English football club announce who they are.",
+     "walkthrough": "Wolverhampton Wanderers is the full name of one football club; the clue needs the two words taken apart.",
+     "definitionFit": "In folklore these people change shape at full moon and roam the night in animal form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wanderers"
+    }
    }
   },
   {
@@ -128,6 +308,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "8"
+   },
+   "solution": "LYSANDER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Lysander is the young Athenian who plans an elopement through the wood in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -141,6 +342,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "6"
+   },
+   "solution": "THISBE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Thisbe is the heroine who talks through a chink in the wall in the workmen's play in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -153,7 +375,8 @@
    "length": 4,
    "clue": {
     "text": "See 14"
-   }
+   },
+   "solution": "WORD"
   },
   {
    "number": 9,
@@ -166,6 +389,42 @@
    "clue": {
     "text": "Canst thou sew if everyone hides this?",
     "enumeration": "9"
+   },
+   "solution": "HOUSEWIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canst thou sew if everyone hides this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hides this",
+       "at": 27,
+       "note": "to hide something is to conceal it, so the thing wanted lies concealed in a run of the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canst thou sew if everyone",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An old-fashioned voice asks whether sewing is possible once the kit has been hidden.",
+     "walkthrough": "The whole question also describes the answer: in an older sense it is a pocket case of needles and thread, so without it nobody could sew.",
+     "definitionFit": "As well as a person who runs a home, it is the name of a small case of needles and thread, which you need for mending."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "everyone"
+    }
    }
   },
   {
@@ -179,6 +438,52 @@
    "clue": {
     "text": "Lout turning hay with rings",
     "enumeration": "5"
+   },
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 5,
+         "note": "turning can mean facing the other way, so the letters are read back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hay",
+         "at": 13,
+         "gives": "HAY"
+        }
+       ]
+      },
+      {
+       "words": "rings",
+       "at": 22,
+       "gives": "OO",
+       "note": "two rings look like the letter O written twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rough fellow works in a hayfield while wearing jewellery.",
+     "walkthrough": "Turning hay is a real farm job, done to dry it, which makes the instruction look like part of the scene.",
+     "definitionFit": "Swift's brutish creatures in Gulliver's Travels gave English this word for a coarse, rowdy person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -192,6 +497,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "7"
+   },
+   "solution": "PYRAMUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Pyramus is the doomed lover in the play that Bottom and his friends stage in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,6 +531,46 @@
    "clue": {
     "text": "Slipped away from Leeds, Pennsylvania",
     "enumeration": "7"
+   },
+   "solution": "ELAPSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slipped away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from can mean made out of, so new letters are made out of the ones that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leeds",
+       "at": 18
+      },
+      {
+       "words": "Pennsylvania",
+       "at": 25,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for the American state of Pennsylvania"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quietly left a small American town called Leeds.",
+     "walkthrough": "'Slipped' wants to be the signal for a rearrangement, but it is needed in the definition.",
+     "definitionFit": "Time that has slipped away has passed or expired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slipped"
+    }
    }
   },
   {
@@ -218,6 +584,45 @@
    "clue": {
     "text": "See above, beheaded, Russian",
     "enumeration": "5"
+   },
+   "solution": "TANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 11,
+       "note": "to behead is to cut off the top, so the opening letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "gives": "TITANIA",
+       "note": "the preamble's list leads to Titania, the fairy queen in A Midsummer Night's Dream"
+      },
+      {
+       "gives": "TI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian has apparently been executed.",
+     "walkthrough": "The beheading is a generous one, since it takes off two letters rather than the usual one.",
+     "definitionFit": "It is a Russian woman's name, a pet form of Tatiana."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -231,6 +636,33 @@
    "clue": {
     "text": "A rare form of pride",
     "enumeration": "9"
+   },
+   "solution": "PROUDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rare form of pride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rare form of pride",
+       "at": 0,
+       "note": "rare here describes the word, not the feeling: it is a seldom-used noun for thinking highly of yourself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There are no lions here: 'form' means a form of the word, the seldom-seen noun made from the adjective.",
+     "definitionFit": "Most people use the shorter noun for self-esteem; this one, built with a suffix on the adjective, is seldom met."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -255,10 +687,45 @@
      }
     ]
    },
+   "solution": "PASSINGTHE",
    "group": [
     "14-down",
     "8-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That would be telling!",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Alter",
+       "at": 0,
+       "note": "to alter something is to change it, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ing the password",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to say how a secret code is being changed.",
+     "walkthrough": "'Altering' has to be cut in two: its first five letters give the instruction, and its last three join the letters to be used.",
+     "definitionFit": "Telling people the news and getting them to spread it is exactly what this phrase describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "telling"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,6 +744,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SANDIESHAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SANDIESHAW",
+     "indicators": [
+      {
+       "text": "who sounds like",
+       "at": 7,
+       "note": "to sound like something is to match it in speech, whatever the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beach",
+       "at": 23,
+       "gives": "SANDYSHORE",
+       "note": "a beach is often a sandy shore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist's voice is like waves breaking on the coast.",
+     "walkthrough": "The match works in an English accent that does not sound the final R. The singer was a British pop star of the 1960s.",
+     "definitionFit": "She was the barefoot British pop star who won the 1967 Eurovision Song Contest with Puppet on a String."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -296,6 +801,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLDENSOVEREIGN",
+   "annotationWithheld": {
+    "why": "'What was there, with silver gone and d.gone?': the letters of 'silver gone' + 'd.gone' rearrange exactly to GOLDEN SOVEREIGN, but no clue word signals the anagram ('gone' is fodder both times) and this paper is not one where an unsignalled anagram is allowed",
+    "clue": "What was there, with silver gone and d.gone?",
+    "answer": "GOLDENSOVEREIGN"
    }
   },
   {
@@ -309,6 +820,34 @@
    "clue": {
     "text": "Give the chair to 16, for example",
     "enumeration": "8"
+   },
+   "solution": "ENTHRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the chair to 16, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give the chair to 16, for example",
+       "at": 0,
+       "note": "the chair is a ceremonial seat, and the answer at 16 ends with a word for a monarch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Give the chair' might suggest a professorship, a meeting or even an execution, but this seat is for royalty.",
+     "definitionFit": "To install a king or queen formally is to place them on the royal seat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chair"
+    }
    }
   },
   {
@@ -332,6 +871,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHEEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's one — for Harold!\" said Norman archer",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"That's one — for Harold!\" said Norman archer",
+       "at": 0,
+       "note": "a setback for somebody is called 'one' in a certain place, and this king is said to have been hit by an arrow there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "King Harold of England died at the Battle of Hastings in 1066, by tradition from a Norman arrow. The phrase to complete begins with 'one' and means a humiliating blow.",
+     "definitionFit": "The Bayeux Tapestry is often taken to show the English king struck there by an arrow, and 'one' placed there is a setback for a rival."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -345,6 +912,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "9"
+   },
+   "solution": "DEMETRIUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Demetrius is one of the young Athenians lost in the wood in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -358,6 +946,62 @@
    "clue": {
     "text": "Leek cooked in my case without 14 across",
     "enumeration": "6"
+   },
+   "solution": "MEEKLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without 14 across",
+      "at": 23,
+      "note": "14 across is a rare noun for pride, so this is how someone behaves who lacks it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that one piece goes within another"
+      },
+      {
+       "text": "case",
+       "at": 18,
+       "note": "a case is a container, so it goes round the outside of something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 15
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 5,
+         "note": "cooking changes the state of something, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leek",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vegetable has been prepared inside somebody's own container.",
+     "walkthrough": "The definition depends on solving 14 across first.",
+     "definitionFit": "Someone who acts humbly and submissively acts with no pride."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -371,6 +1015,12 @@
    "clue": {
     "text": "Bit of short life on the Danube",
     "enumeration": "5"
+   },
+   "solution": "ORTLI",
+   "annotationWithheld": {
+    "why": "'Bit of short life on the Danube': ORTLI is hidden in 'shORT LIfe' and fits every crossing, but what 'on the Danube' defines could not be established, as no place or person of that name on the river is known to the annotator",
+    "clue": "Bit of short life on the Danube",
+    "answer": "ORTLI"
    }
   },
   {
@@ -384,6 +1034,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "6"
+   },
+   "solution": "OBERON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Oberon is the king of the fairies in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1078,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AREDRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provocative",
+      "at": 25,
+      "note": "the answer is a noun phrase for something that provokes, where the clue has the adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0
+      },
+      {
+       "words": "transvestite clothes",
+       "at": 4,
+       "gives": "DRAG",
+       "note": "drag is clothing usually worn by the opposite sex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether cross-dressing is meant to stir people up.",
+     "walkthrough": "The answer's spaces fall in different places from the joins in the wordplay, so go by the enumeration.",
+     "definitionFit": "Waving one at a bull is proverbially the way to enrage it, so the phrase means something sure to cause anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provocative"
+    }
    }
   },
   {
@@ -420,6 +1125,38 @@
    "clue": {
     "text": "Pain for a revolutionary",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "revolutionary",
+       "at": 11,
+       "gives": "CHE",
+       "note": "Che Guevara was the Argentine-born revolutionary who fought in Cuba"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel is suffering for the cause.",
+     "definitionFit": "A dull, lasting hurt, as in a tooth or a back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -433,6 +1170,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "7"
+   },
+   "solution": "THESEUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Theseus is the Duke of Athens whose wedding frames A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -446,6 +1204,34 @@
    "clue": {
     "text": "A kind of writer",
     "enumeration": "4"
+   },
+   "solution": "TYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kind of writer",
+       "at": 0,
+       "note": "the writer may be a machine, whose name begins with a word that also means a kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue works two ways at once: the answer means 'a kind', and it also goes in front of 'writer' to name an office machine with keys.",
+     "definitionFit": "It means a sort or category, and it is the sort of writer that has a keyboard and a ribbon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
@@ -459,6 +1245,40 @@
    "clue": {
     "text": "See above, a short form",
     "enumeration": "5"
+   },
+   "solution": "HELEN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a short form",
+       "at": 11,
+       "note": "a short form of a name is one that has been trimmed, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "gives": "HELENA",
+       "note": "the preamble's list leads to Helena, one of the young Athenian women in A Midsummer Night's Dream"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is referred to an earlier, briefer version of something.",
+     "walkthrough": "The grid has room for only five letters, so the clue warns that the character's name is cut.",
+     "definitionFit": "Helen is a shortened version of Helena, the lovelorn young woman of A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -472,6 +1292,27 @@
    "clue": {
     "text": "See above",
     "enumeration": "9"
+   },
+   "solution": "HIPPOLYTA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See above",
+       "at": 0,
+       "note": "this sends you back to the preamble printed over the clues, which pairs off lovers from a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper prints no wordplay here: the preamble and the crossing letters have to give the name.",
+     "definitionFit": "Hippolyta is the Amazon queen about to be married in A Midsummer Night's Dream, one of the characters the preamble pairs off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
