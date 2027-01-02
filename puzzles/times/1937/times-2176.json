@@ -56,6 +56,11 @@
     "answer": "LIGHTHEADED",
     "sure": 95,
     "flag": false
+   },
+   "24-across": {
+    "answer": "TYPES",
+    "sure": 84,
+    "flag": false
    }
   }
  },
@@ -126,11 +131,45 @@
     "enumeration": "7"
    },
    "solution": "SAUSAGE",
-   "annotationWithheld": {
-    "why": "'Get wise about' is cut short: the wordplay is SAGE (wise) about USA, and the word for USA, 'America', has strayed into the clue at 6 down; no scan to restore it",
-    "clue": "Get wise about",
-    "answer": "SAUSAGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get tells the solver to obtain the result of the instruction that follows"
+      },
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wise",
+       "at": 4,
+       "gives": "SAGE",
+       "note": "sage means wise, as in sage advice"
+      },
+      {
+       "words": "America",
+       "at": 15,
+       "gives": "USA",
+       "note": "USA is the abbreviation for the United States of America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to learn the facts about the United States.",
+     "walkthrough": "No word defines the answer, a habit of early Times puzzles: the wordplay alone leads to this item of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -314,11 +353,31 @@
     "enumeration": "7"
    },
    "solution": "GARBLER",
-   "annotationWithheld": {
-    "why": "'He gives one America false impression' holds a stray word, 'America', run in from the clue at 1 down; the clue was 'He gives one false impression', and no scan shows it",
-    "clue": "He gives one America false impression",
-    "answer": "GARBLER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gives one a false impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gives one a false impression",
+       "at": 0,
+       "note": "the impression is what a listener takes away from a message or story, and this person passes it on muddled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Impression' may suggest a mimic or a printer's work; here it is the idea a listener is left with after a muddled account.",
+     "definitionFit": "Someone who jumbles or distorts a message leaves the hearer with the wrong idea of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -499,15 +558,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "At the spring, sang",
+    "text": "At the spring, sang Pippa",
     "enumeration": "4"
    },
    "solution": "YEAR",
-   "annotationWithheld": {
-    "why": "'At the spring, sang' is cut short: it needs its last word 'Pippa' (Browning's 'The year's at the spring', sung in Pippa Passes), which has strayed into the clue at 24 across; no scan to restore it",
-    "clue": "At the spring, sang",
-    "answer": "YEAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the spring, sang Pippa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the spring, sang Pippa",
+       "at": 0,
+       "note": "a quotation to complete: Pippa is the girl in Robert Browning's Pippa Passes, and her song opens by saying what is at the spring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Spring' is the season, not a well. Pippa's song in Browning's verse drama goes on to 'God's in his heaven, All's right with the world!'",
+     "definitionFit": "Browning's Pippa sings 'The year's at the spring, And day's at the morn', so this is the thing she places there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -652,11 +731,40 @@
     "enumeration": "5"
    },
    "solution": "SHARP",
-   "annotationWithheld": {
-    "why": "'Harps needing tun vessel' is garbled: the clue seems to have been 'Harps needing tuning', an anagram, with 'vessel' run in from the clue at 21 down; no scan shows it",
-    "clue": "Harps needing tun vessel",
-    "answer": "SHARP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harps needing tuning apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needing tuning apparently",
+       "at": 6,
+       "note": "something that needs tuning has to be adjusted, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Harps",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some stringed instruments seem to be out of tune.",
+     "walkthrough": "The whole clue serves twice: it gives the letters and how to treat them, and it also describes strings at the wrong pitch.",
+     "definitionFit": "Instruments that are too high in pitch are out of tune and need adjusting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tuning"
+    }
    }
   },
   {
@@ -672,11 +780,32 @@
     "enumeration": "6"
    },
    "solution": "OMELET",
-   "annotationWithheld": {
-    "why": "'Tom Lee can't displant dispense with eggs' holds a stray word, 'displant', which has no job; the clue seems to have been 'Tom Lee can't dispense with eggs', and no scan shows it",
-    "clue": "Tom Lee can't displant dispense with eggs",
-    "answer": "OMELET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can't dispense with eggs",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tom Lee",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Tom Lee insists on having eggs in his diet.",
+     "walkthrough": "Tom Lee is nobody in particular: the name is there only for its letters, and the clue prints no anagram signal.",
+     "definitionFit": "This dish is made by frying beaten eggs, so it cannot do without them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dispense"
+    }
    }
   },
   {
@@ -688,15 +817,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Can't Hero become petitor a lover of solitude?",
+    "text": "Can't Hero become a lover of solitude?",
     "enumeration": "8"
    },
    "solution": "ANCHORET",
-   "annotationWithheld": {
-    "why": "'Can't Hero become petitor a lover of solitude? four words' holds stray words, 'petitor' and 'four words', run in from the clue at 30 across; no scan shows the clean clue",
-    "clue": "Can't Hero become petitor a lover of solitude? four words",
-    "answer": "ANCHORET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lover of solitude",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 11,
+       "note": "to become is to turn into something else, so the letters are rearranged into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't Hero",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could Hero, the sweetheart of Leander, turn into someone who prefers to be alone?",
+     "walkthrough": "Hero is the priestess of Greek legend whose lover Leander swam the Hellespont to her, so a solitary life sounds unlikely.",
+     "definitionFit": "This is an old word for a hermit, a religious recluse who chooses to live alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hero"
+    }
    }
   },
   {
@@ -751,11 +907,32 @@
     "enumeration": "8"
    },
    "solution": "GRUESOME",
-   "annotationWithheld": {
-    "why": "'What the gardener truncated nether who liked horrible garments plants did' holds stray words, 'truncated nether garments', run in from the clue at 1 across; no scan shows the clean clue",
-    "clue": "What the gardener truncated nether who liked horrible garments plants did",
-    "answer": "GRUESOME",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the gardener who liked horrible plants did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the gardener who liked horrible plants did",
+       "at": 0,
+       "note": "think what a gardener does with plants they like, in the past tense; said aloud, that short phrase is also a word for horrible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue rests on a sound: the gardener 'grew some', which is heard as the adjective meaning 'horrible'.",
+     "definitionFit": "It means horrible or grisly, and it sounds like 'grew some', which is what the gardener did with the plants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plants"
+    }
    }
   },
   {
@@ -999,11 +1176,32 @@
     "enumeration": "5"
    },
    "solution": "TYPES",
-   "annotationWithheld": {
-    "why": "'Just printing office Pippa' is garbled: 'Pippa' has run in from the clue at 10 across, and what is left, 'Just printing office', has words missing; no scan shows the clue",
-    "clue": "Just printing office Pippa",
-    "answer": "TYPES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just printing office specimens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just printing office specimens",
+       "at": 0,
+       "note": "one word covers both specimens, as typical examples of a class, and the metal letters kept in a printing office"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Specimens' suggests sample pages from the press; the word wanted means representative examples and also the printer's pieces of metal.",
+     "definitionFit": "They are characteristic examples of a kind, and also the small metal blocks bearing letters that a printer sets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "specimens"
+    }
    }
   },
   {
