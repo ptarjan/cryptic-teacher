@@ -190,6 +190,11 @@ got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
 assert got.get("cut-short") == 1 and "read-no-report" not in got, got
 (broot / "clues_only" / "book" / "book-1009.json").unlink()
 report.write_text(kept_report)
+# A book that reprints one series (books.json `reprints`) leaves its unfiled positions to that series.
+listed["books"][0]["reprints"] = "listener"
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+assert not any(b["cause"] in ("clues-only-refused", "budget-exhausted", "not-split") for b in cov.books().result()["buckets"])
+del listed["books"][0]["reprints"]
 del listed["books"][0]["printed_count"]
 (broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
 reads.write_text(reads.read_text().replace('"found": 6', '"found": 5'))
@@ -382,6 +387,10 @@ for name, gone in (("beelzebub", {1361, 1363}), ("indysunday", set())):
     assert cov.never_printed(led, name, {1360, 1362}) == gone, name
 # The website went from the paper's last cryptic (1361) to 1363: 1362 never appeared, and is not counted.
 assert cov.never_printed(led, "indysunday", {1360}) == {1362}
+# A Listener number whose own page was seen to print a competition is gone, though that page was read; a filed one is not.
+comp = cov.Ledger("listener", "numbers")
+comp.exists, comp.filed, comp.estimate = {397, 398, 402, 406}, {402}, lambda n: None
+assert cov.never_printed(comp, "listener", {397, 398}) == {398, 406}
 # The Times Jumbo's first printed number is 126: an unfiled one below it has no date to look for; a filed or read one counts.
 jumbo = cov.Ledger("timesjumbo", "numbers")
 jumbo.exists, jumbo.filed, jumbo.estimate = set(range(97, 128)), {99, 105}, lambda n: None

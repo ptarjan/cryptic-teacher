@@ -1052,6 +1052,10 @@ SKIPPED_NUMBERS = {"independent": {2522, 3182, 3574, 6391, 6758}, "indysunday": 
                    # number, so no page gives an unfiled number below 126 its date. One filed or read still counts.
                    "timesjumbo": set(range(1, 126))}
 
+#: Series whose SKIPPED_NUMBERS were settled by opening each number's own page: a reading of that page is of whatever
+#: it prints instead (a Listener competition page carries an older puzzle's solution grid), not of the number's puzzle.
+SKIPS_SEEN_ON_PAGE = {"listener"}
+
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
 #: Concise No 1362 (tools/gale_rejected.txt).
@@ -1061,9 +1065,9 @@ NOT_ON_HELD_PAGE = {"independent": {1362}}
 def never_printed(led, series, read):
     """The numbers of `led` that never appeared: SKIPPED_NUMBERS, and those whose estimated date is past the paper's
     last issue (last_printed): the count runs to the highest number we hold, which one misread number carries past
-    the end. Not one filed, nor one a page was `read` as."""
+    the end. Not one filed, nor one a page was `read` as, but for the skips of SKIPS_SEEN_ON_PAGE."""
     missing = led.exists - led.filed - read
-    gone = missing & SKIPPED_NUMBERS.get(series, set())
+    gone = (led.exists - led.filed if series in SKIPS_SEEN_ON_PAGE else missing) & SKIPPED_NUMBERS.get(series, set())
     last = last_printed(series)
     if last is None:
         return gone
@@ -1682,8 +1686,8 @@ def books():
                 # A report with no row for a number: its split gave no leaf that number (it found too few, or a
                 # held puzzle kept a number and the leaf is reported past it).
                 cause = next(past, "not-split" if "puzzles" in report else "read-no-report")
-            if cause in BOOK_ELSEWHERE:
-                continue
+            if cause in BOOK_ELSEWHERE or b.get("reprints"):
+                continue  # a book of one series' puzzles (books.json `reprints`): that series counts each of them
             led.exists.add(f"{i}:{p}")
             led.claim(f"{i}:{p}", "book", cause)
     if no_id:
