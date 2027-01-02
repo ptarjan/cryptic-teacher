@@ -26,7 +26,8 @@ it. With batches set, home starts a run only on what a cloud run cannot do: some
 (home_only), its conversation among that. What the burn's launch checks refuse goes to home too, for the record and
 not for a run. Everything else waits for a batch, hand requests first, and what fails on the way is tried again in the
 cloud: a session that would not start (rest), a push, a run cut off, a result that did not land. A puzzle sent TRIES
-times in a week with nothing landed rests a day between tries (Whose.resting).
+times in a week with nothing landed rests a day between tries, until its file changes or it is cleared by hand
+(Whose.resting).
 
 HOME TAKES EVERYTHING only while the setting is 0. That the cloud takes no work (not_taking) is said in the status, and
 the burn's alarm rings for an idle cloud with puzzles waiting.
@@ -735,14 +736,15 @@ class Whose:
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new = self._read(), {}
         self.pictures, self.cut = picture_setting(), cut_files()
-        self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
+        self.tries = {}   # {id: [(when, its file's mark then or None) of each send since it last landed or moved]}
         self.refused = set()   # the ids whose last result did not pass here
         self.taken_back = withdrawals()
+        import failed_inputs
+        self.cleared = failed_inputs.cleared()
         for r in log_rows():
             if self.now - r["at"] < WEEK_S:
                 if r["event"] == "sent":
-                    n, _ = self.tries.get(r["id"], (0, 0))
-                    self.tries[r["id"]] = n + 1, r["at"]
+                    self.tries.setdefault(r["id"], []).append((r["at"], r.get("mark")))
                 elif r["event"] in ("landed", "moved"):
                     self.tries.pop(r["id"], None)
                     self.refused.discard(r["id"])
@@ -750,9 +752,15 @@ class Whose:
                     self.refused.add(r["id"])
 
     def resting(self, pid):
-        """Whether the cloud has had `pid` so often for nothing that it is not sent again today."""
-        n, last = self.tries.get(pid, (0, 0))
-        return n >= TRIES and self.now - last < REST_DAY_S
+        """Whether the cloud has had `pid` so often for nothing that it is not sent again today. A try made before
+        it was cleared by hand (failed_inputs.cleared), or on another file than it has now, does not count."""
+        sent = self.tries.get(pid, ())
+        if len(sent) < TRIES:
+            return False   # and its file is not read: most of the queue
+        # The runner's fact and this tree's file may differ for a while, and `send` marks the latter.
+        marks = {None, "", file_mark(pid), blob_here(pid)}
+        counted = [at for at, mark in sent if at > self.cleared.get(pid, 0) and mark in marks]
+        return len(counted) >= TRIES and self.now - counted[-1] < REST_DAY_S
 
     def withdrew(self, pid):
         """Whether the last run on `pid` took its own work back and nothing has changed since (failed_inputs.due). The
@@ -1299,7 +1307,7 @@ def send(batch, ids, run=subprocess.run):
             return False
         cold = {p for j in jobs if j["solve"] for p in j["ids"]}
         for p in ids:
-            log("sent", batch, p, solve=p in cold)
+            log("sent", batch, p, solve=p in cold, mark=file_mark(p))
     if land:
         cloud_landings.offer(batch, jobs, until)
     print(f"cloud: batch {batch} is out with {len(ids)} puzzles, due back within {HOURS:g} h"

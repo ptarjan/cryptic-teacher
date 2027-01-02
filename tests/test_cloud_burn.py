@@ -10,6 +10,7 @@
 #   - off is the default, and a session that will not start gives its puzzles back.
 #
 #     python3 tests/test_cloud_burn.py
+import argparse
 import contextlib
 import io
 import json
@@ -1423,6 +1424,31 @@ class Poll(Origin):
             self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [None, None])
             self.assertEqual(cb.Whose().resting("times-1"), n + 1 >= cb.TRIES)
         self.assertEqual((cb.root() / "again").read_text().split(), ["times-1", "times-2"] * (cb.TRIES + 1))
+
+    def test_a_changed_file_or_a_clear_by_hand_ends_the_rest(self):
+        resting = lambda: cb.Whose().resting("times-1")
+        clear = lambda *more: failed_inputs.cmd_clear(argparse.Namespace(
+            kind="annotate", ids=["times-1"], reason=None, all=False, auto=bool(more)))
+        for n in range(cb.TRIES):
+            cb.log("sent", f"batch-{n}", "times-1", mark="as it was")
+        with mock.patch.object(cb, "blob_here", lambda pid: "as it was"):
+            self.assertTrue(resting())
+            clear("--auto")   # a program's own: no repair
+            self.assertTrue(resting())
+        with mock.patch.object(cb, "blob_here", lambda pid: "repaired"):
+            self.assertFalse(resting())
+            # The runner's fact is of the old file still: a try counts on either.
+            with mock.patch.object(cb, "FACTS", {"times-1": {"blob": "as it was"}}):
+                self.assertTrue(resting())
+        with mock.patch.object(cb, "blob_here", lambda pid: "as it was"):
+            clear()   # with no ledger row, as after runs cut off
+            self.assertFalse(resting())
+
+    def test_a_try_logged_with_no_mark_counts_on_any_file(self):
+        for n in range(cb.TRIES):
+            cb.log("sent", f"batch-{n}", "times-1")
+        with mock.patch.object(cb, "blob_here", lambda pid: "repaired"):
+            self.assertTrue(cb.Whose().resting("times-1"))
 
     def test_a_dead_batch_gives_its_puzzles_back_and_a_late_result_is_left(self):
         self.lend("batch-a", "times-1", "times-2", until=time.time() - 1)

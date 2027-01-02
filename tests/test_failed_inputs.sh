@@ -149,6 +149,12 @@ check "the other stays skipped" "$(ledger skipped solve)" "ct-6"
 check "a named id its --reason does not match is said" "$(ledger clear solve --reason "CI green" ct-6 2>&1; echo "rc=$?")" \
   "failed_inputs.py clear: still parked, their reason does not say 'CI green': ct-6"$'\n'"rc=1"
 check "clear --all" "$(ledger clear solve --all >/dev/null; ledger skipped solve)" ""
+# What the cloud's rest of a puzzle reads (cloud_burn.Whose): a clear by hand, never a program's own.
+when() { python3 -c "import json,sys; print(sorted(set(sys.argv[2:]) & set(json.load(open(sys.argv[1])))))" "$sand/.failed_inputs_cleared.json" "$@"; }
+ledger clear annotate ct-7 --auto >/dev/null
+ledger clear annotate ct-8 >/dev/null
+check "only the clear by hand is on record, with no row to remove" "$(when ct-7 ct-8)" "['ct-8']"
+check "and a --reason's clears are" "$(when ct-5)" "['ct-5']"
 
 echo "a record from before the puzzle hash stays skipped, held to the puzzle as it is"
 python3 - "$FAILED_INPUTS_FILE" <<'EOF2'

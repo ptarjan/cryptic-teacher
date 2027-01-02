@@ -45,6 +45,7 @@ under REFUSAL, and `triage` lists it.
     python3 tools/failed_inputs.py clear <kind> <id> [<id> ...]   # it succeeded, or retry it
     python3 tools/failed_inputs.py clear <kind> --reason "pieces"  # retry those whose reason says this
     python3 tools/failed_inputs.py clear <kind> --all              # retry every one
+    python3 tools/failed_inputs.py clear <kind> <id> --auto        # a program's own, after no repair
     python3 tools/failed_inputs.py skipped <kind>     # ids to leave out tonight
     python3 tools/failed_inputs.py triage annotate    # withdrawn records, oldest first
     python3 tools/failed_inputs.py summary            # one line for the log
@@ -63,6 +64,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 import clues_only
@@ -501,6 +503,18 @@ def save(data):
     json_merge.write_atomic(LEDGER, json.dumps(data, indent=1, sort_keys=True) + "\n")
 
 
+def cleared_path():
+    return LEDGER.with_name(".failed_inputs_cleared.json")
+
+
+def cleared():
+    """{id: when it was last cleared without --auto}: cloud_burn.Whose counts no earlier send of it."""
+    try:
+        return json.loads(cleared_path().read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 def alone(cmd):
     """`cmd` with the ledger held from its load to its save: the burn's workers record at once, and
     one that loaded before another saved would drop the other's row."""
@@ -605,6 +619,11 @@ def cmd_clear(args):
         del data[args.kind][i]
     if gone:
         save(data)
+    # A named id with no record counts too: a run cut off leaves none, and its repair must still end its rest.
+    released = [i for i in args.ids or gone if i not in data[args.kind]]
+    if released and not args.auto:
+        json_merge.write_atomic(cleared_path(), json.dumps({**cleared(), **dict.fromkeys(released, int(time.time()))},
+                                                           indent=1, sort_keys=True) + "\n")
     # --reason picks records, it does not explain the clear: a named id it left
     # parked is said, or the caller takes it for released.
     kept = [i for i in args.ids if i in data[args.kind]]
@@ -800,6 +819,8 @@ def main():
     p.add_argument("ids", nargs="*", metavar="id")
     p.add_argument("--reason", help="a filter, not a note: only failures whose reason contains this (any case)")
     p.add_argument("--all", action="store_true", help="every failure of this kind")
+    p.add_argument("--auto", action="store_true",
+                   help="a program clears after no repair: the cloud's rest of the puzzle stands")
     p.set_defaults(func=cmd_clear)
     p = sub.add_parser("skipped", help="ids to leave out tonight, one per line; given several kinds, "
                        "one line of space-joined ids per kind")

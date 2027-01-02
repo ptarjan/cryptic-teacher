@@ -1494,7 +1494,7 @@ worker_withdraw() {   # id why [fill]
     0) echo "  [$1] its run lacked a grant the preamble gives: read again and granted, so it is queued again$kept — $2" ;;
     75)
       # No reading was had, so nothing was judged: not parked. The ask is kept, and read before its next run.
-      python3 tools/failed_inputs.py clear annotate "$1" || true
+      python3 tools/failed_inputs.py clear annotate "$1" --auto || true
       echo "  [$1] its preamble could not be read again yet: it is queued, and read before its next run$kept — $2" ;;
     *) echo "  [$1] the run withdrew its own work, $(worker_kept_words "$1") — $2" ;;
   esac
@@ -2188,7 +2188,7 @@ worker_settle() {   # id partial verdict pending
 worker_settle_clean() {   # id...
   [ $# -gt 0 ] || return 0
   worker_note_committed "$@"
-  python3 tools/failed_inputs.py clear annotate "$@" >/dev/null
+  python3 tools/failed_inputs.py clear annotate "$@" --auto >/dev/null
   python3 tools/discard_alert.py clear "$@" --dir "$(worker_runs_root)/discards" || true
 }
 # A job that records what it changed (the pre-reset burn's scoped --tighten)
