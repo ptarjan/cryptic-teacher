@@ -1488,6 +1488,7 @@ def unprinted_dashes(readings, looks, article):
     paper's text kept it. `readings`, `looks`: {name: {light: (text, count)}}. The gap is blank, no lost word, only where another
     reading has the same words with nothing there; a gap the article has no dash for, or that some reading
     has another mark at, stays unread. The second: the clues whose text two readings have alike but for the gap."""
+    import dashes
     filled, sure = {}, {}
     said = [*looks.items(), *readings.items()]
     for light in sorted({k for _, of in said for k, (text, _) in of.items() if GAP.search(text or "")}):
@@ -1499,7 +1500,7 @@ def unprinted_dashes(readings, looks, article):
                 continue
             if all(dash_at(" ".join(pieces[:i]), " ".join(pieces[i:]), article) for i in range(1, len(pieces))) \
                     and not any(other_mark(pieces, t) for t, _ in texts):
-                filled.setdefault(light, {})[text] = " ".join(GAP.sub("\u2014", text).split())
+                filled.setdefault(light, {})[text] = dashes.at_gaps(text, GAP)
         alike = collections.Counter(" ".join(GAP.sub(" ", t).split()) for t, _ in texts)
         best = [(t, n) for t, n in texts if t in filled.get(light, {}) and alike[" ".join(GAP.sub(" ", t).split())] >= 2]
         if best and len({filled[light][t] for t, _ in best}) == 1 and len({n for _, n in texts}) == 1:

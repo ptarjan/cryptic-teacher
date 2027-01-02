@@ -280,6 +280,12 @@ def spaced(text):
     return re.sub("\\s*\u2014\\s*", HOUSE, text)
 
 
+def at_gaps(text, gap):
+    """`text` with the house dash at each `gap` (a compiled pattern): a blank a typed reading notes where the
+    press dropped the dash. Whether a dash belongs there is the caller's to prove."""
+    return " ".join(gap.sub(HOUSE, text).split())
+
+
 #: A scan's hyphen spaced before and closed after that is certainly a dash whose second space the reader lost: before a
 #: pronoun or a clause's contraction ("monstrous -it's"), which ends no compound, or after a mark ("doubt, -for").
 #: A line's broken word keeps its hyphen on its first half ("weight- watchers"), and a space after alone stays. Elsewhere
