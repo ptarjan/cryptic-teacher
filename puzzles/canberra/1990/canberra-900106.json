@@ -17,8 +17,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-02",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CHAR",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "REPORT",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "STOCKS",
+    "sure": 96,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "DETERMINATION",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "OHMS",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "REST",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TRIALBALANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "MERE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,6 +79,71 @@
    "clue": {
     "text": "Shrink as girl overturns vehicle in race",
     "enumeration": "8"
+   },
+   "solution": "CONTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "CON",
+       "note": "Con is a short form of the name Constance"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 36,
+         "gives": "TT",
+         "note": "TT is the Tourist Trophy, the Isle of Man motorcycle race"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "overturns",
+           "at": 15,
+           "note": "overturns means flips over, so a piece is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "vehicle",
+           "at": 25,
+           "gives": "CAR",
+           "note": "a car is a road vehicle"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver flips over mid-race while a psychiatrist seems to look on.",
+     "walkthrough": "The TT, or Tourist Trophy, is a motorcycle race held on the Isle of Man, and setters use it constantly for 'race'.",
+     "definitionFit": "Metal that shrinks as it cools becomes smaller, which is the verb sense wanted here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shrink"
+    }
    }
   },
   {
@@ -44,6 +157,28 @@
    "clue": {
     "text": "Fish-tea",
     "enumeration": "4"
+   },
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a cold-water relative of the trout and salmon"
+     },
+     {
+      "text": "tea",
+      "at": 5,
+      "meaning": "British slang for a cuppa, from the Chinese word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen only makes the pair look like a strange brew; read the two words separately.",
+     "definitionFit": "It names a freshwater relative of the trout, and it is also British slang for a cup of tea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -57,6 +192,52 @@
    "clue": {
     "text": "Doctor writing up article on ointment",
     "enumeration": "4"
+   },
+   "solution": "NARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ointment",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "writing up",
+       "at": 7,
+       "note": "in a down entry, writing up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "DR"
+        },
+        {
+         "words": "article",
+         "at": 18,
+         "gives": "AN",
+         "note": "an is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic is composing a journal paper about a skin cream.",
+     "walkthrough": "The ointment is an ancient one, best known from the Bible, where it is also called spikenard.",
+     "definitionFit": "It is a costly perfumed balm of the ancient world, made from a Himalayan plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -70,6 +251,29 @@
    "clue": {
     "text": "Account for rumour",
     "enumeration": "6"
+   },
+   "solution": "REPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account",
+      "at": 0,
+      "meaning": "a description of what happened, such as a journalist files"
+     },
+     {
+      "text": "rumour",
+      "at": 12,
+      "meaning": "a piece of common talk, as in 'there is a story going about'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Account for' looks like a verb meaning explain; split it after the first word.",
+     "definitionFit": "A journalist's account of events is one sense, and a story going about unconfirmed is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Account"
+    }
    }
   },
   {
@@ -89,6 +293,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRITICALSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crucial juncture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 45,
+       "note": "at places one piece right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who judges",
+       "at": 21,
+       "gives": "CRITIC",
+       "note": "a critic judges plays, books or films"
+      },
+      {
+       "words": "a",
+       "at": 36,
+       "gives": "A"
+      },
+      {
+       "words": "novice",
+       "at": 38,
+       "gives": "L",
+       "note": "L is the letter on a learner driver's plates, so it stands for a novice"
+      },
+      {
+       "words": "the theatre",
+       "at": 48,
+       "gives": "STAGE",
+       "note": "the stage is another name for the theatre as a profession"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reviewer has a make-or-break evening watching a beginner act.",
+     "walkthrough": "British learner drivers display a red L on the car, hence L for 'novice'.",
+     "definitionFit": "A phase on which the whole outcome depends is a turning point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novice"
+    }
    }
   },
   {
@@ -102,6 +359,29 @@
    "clue": {
     "text": "Form of punishment for keeps",
     "enumeration": "6"
+   },
+   "solution": "STOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of punishment",
+      "at": 0,
+      "meaning": "a wooden frame that held an offender by the ankles in public"
+     },
+     {
+      "text": "keeps",
+      "at": 23,
+      "meaning": "has in the shop, ready for sale"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Keeps' is the shopkeeper's verb: a grocer keeps several kinds of tea.",
+     "definitionFit": "One sense is the old wooden frame for locking up offenders' feet; the other is what a shop does with its goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeps"
+    }
    }
   },
   {
@@ -121,6 +401,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOPTEAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Football's divisional leaders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 30,
+       "gives": "TO"
+      },
+      {
+       "words": "exercise",
+       "at": 33,
+       "gives": "PT",
+       "note": "PT is physical training, exercise of the school kind"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "option",
+         "at": 47,
+         "note": "an option is an alternative, so the letters take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "same",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clubs at the head of their leagues all plan to make an identical choice.",
+     "walkthrough": "'Exercise same option' sounds like boardroom language; 'exercise' is really the gymnasium kind.",
+     "definitionFit": "The sides heading each division's table are its leaders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -134,6 +464,70 @@
    "clue": {
     "text": "Those entrusted to climb observed soldier's NCO falter",
     "enumeration": "10"
+   },
+   "solution": "CONSIGNEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those entrusted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to climb",
+       "at": 16,
+       "note": "in a down entry, climbing means the letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "observed",
+         "at": 25,
+         "gives": "SEEN",
+         "note": "seen means observed"
+        },
+        {
+         "words": "soldier's",
+         "at": 34,
+         "gives": "GIS",
+         "note": "a GI is an American soldier, and the possessive adds its S"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "falter",
+           "at": 48,
+           "note": "to falter is to stumble, so the letters lose their proper order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "NCO",
+           "at": 44,
+           "note": "the three letters are used as printed"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops picked for an ascent watched their sergeant lose his nerve.",
+     "walkthrough": "'Entrusted to climb' runs together as one idea; the break comes after 'entrusted'.",
+     "definitionFit": "People to whom goods are formally delivered have been entrusted with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climb"
+    }
    }
   },
   {
@@ -153,6 +547,51 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SPEEDBOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possible attraction for holiday-makers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drug",
+       "at": 0,
+       "gives": "SPEED",
+       "note": "speed is slang for amphetamine"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boast",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists might be lured by narcotics that a resort brags of.",
+     "walkthrough": "The definition is singular while the answer is plural: the craft are taken together as one attraction.",
+     "definitionFit": "Fast motor craft give rides or tow water-skiers at seaside resorts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drug"
+    }
    }
   },
   {
@@ -166,6 +605,40 @@
    "clue": {
     "text": "Paid her to become withered",
     "enumeration": "9"
+   },
+   "solution": "ATROPHIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withered",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 12,
+       "note": "to become is to change into something else, so the letters turn into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paid her to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was given money to let herself wilt.",
+     "walkthrough": "'To' looks like a joining word, but its two letters are needed to make up the nine.",
+     "definitionFit": "A muscle that has wasted away through lack of use has withered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paid"
+    }
    }
   },
   {
@@ -179,6 +652,29 @@
    "clue": {
     "text": "Resolve to end",
     "enumeration": "13"
+   },
+   "solution": "DETERMINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolve",
+      "at": 0,
+      "meaning": "a noun here: firmness of purpose"
+     },
+     {
+      "text": "end",
+      "at": 11,
+      "meaning": "a noun here: the conclusion or termination of something, as in law"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Resolve to end' reads as verbs, but both definitions are nouns.",
+     "definitionFit": "Firmness of purpose is resolve, and in legal language the word also means the ending of a contract or estate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resolve"
+    }
    }
   },
   {
@@ -192,6 +688,53 @@
    "clue": {
     "text": "Writer about city change",
     "enumeration": "5"
+   },
+   "solution": "PENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 7,
+         "note": "about can mean turned round, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 13,
+         "gives": "EC",
+         "note": "EC is the postcode area of the City of London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is describing how a town is being transformed.",
+     "walkthrough": "EC is East Central, the postal district covering London's financial quarter, known as the City.",
+     "definitionFit": "Small coins, the British kind, are the change in a pocket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -215,6 +758,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRAINTHEMIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practise mental discipline",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Direct",
+       "at": 0,
+       "gives": "TRAIN",
+       "note": "to train a gun or camera on something is to direct it there"
+      },
+      {
+       "words": "those people",
+       "at": 7,
+       "gives": "THEM",
+       "note": "them is the pronoun for those people"
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 29,
+         "note": "a capital is the large letter that opens a name, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dutch",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Send a group to Amsterdam for a course in meditation.",
+     "walkthrough": "'Dutch capital' wants to be Amsterdam or The Hague; it is only the capital letter of the word.",
+     "definitionFit": "Schooling one's thoughts through exercises is a discipline of the brain rather than the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -228,6 +828,65 @@
    "clue": {
     "text": "They may hope to win a brown model in brief combinations",
     "enumeration": "10"
+   },
+   "solution": "COMBATANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may hope to win",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means inside, so one run of letters sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief combinations",
+       "at": 38,
+       "gives": "COMBS",
+       "note": "combs is a short form of combinations, an old one-piece undergarment"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 21,
+         "gives": "A"
+        },
+        {
+         "words": "brown",
+         "at": 23,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        },
+        {
+         "words": "model",
+         "at": 29,
+         "gives": "T",
+         "note": "the Model T was Ford's famous early car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contestants are after a tanned beauty wearing skimpy underwear.",
+     "walkthrough": "Combinations were a British undergarment joining vest and long pants; 'brief' signals the shortened word.",
+     "definitionFit": "People fighting in a battle each want victory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -241,6 +900,40 @@
    "clue": {
     "text": "Captain Mee set free?",
     "enumeration": "10"
+   },
+   "solution": "EMANCIPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 12,
+       "note": "to set is to arrange, as a printer sets type, so the letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Captain Mee",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer has been let out of captivity.",
+     "walkthrough": "'Set free' looks like the whole definition, but 'set' is needed to signal what happens to the officer's name.",
+     "definitionFit": "To free slaves is to release them from bondage, and both words are verbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -254,6 +947,30 @@
    "clue": {
     "text": "Official symbols of resistance",
     "enumeration": "4"
+   },
+   "solution": "OHMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official",
+      "at": 0,
+      "meaning": "the letters printed on British government mail, short for On Her Majesty's Service"
+     },
+     {
+      "text": "symbols of resistance",
+      "at": 9,
+      "meaning": "the units in which electrical resistance is measured, shown by the Greek letter omega"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Resistance' suggests rebels and their flags, but it is the electrical kind.",
+     "definitionFit": "The initials on government envelopes mark official post, and the same letters name the units of electrical resistance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resistance"
+    }
    }
   },
   {
@@ -267,6 +984,40 @@
    "clue": {
     "text": "Cameras not unusual in this place",
     "enumeration": "10"
+   },
+   "solution": "SACRAMENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 12,
+       "note": "unusual means out of the ordinary, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cameras not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Photography is a common sight at this spot.",
+     "walkthrough": "'Not unusual' reads as one phrase meaning common; split it, because 'not' supplies letters.",
+     "definitionFit": "It is the state capital of California, so a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -280,6 +1031,48 @@
    "clue": {
     "text": "In conclusion near to being surrounded",
     "enumeration": "8"
+   },
+   "solution": "ENCLOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being surrounded",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusion",
+       "at": 3,
+       "gives": "END",
+       "note": "the end is the conclusion"
+      },
+      {
+       "words": "near",
+       "at": 14,
+       "gives": "CLOSE",
+       "note": "close means near"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To sum up, the troops are almost encircled by the enemy.",
+     "walkthrough": "'In conclusion' looks like a speaker's closing phrase, but 'In' has a job of its own.",
+     "definitionFit": "A garden with walls on all sides is surrounded by them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusion"
+    }
    }
   },
   {
@@ -299,6 +1092,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BANANASKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What many slip on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 18,
+       "note": "to meet is to come together, so the two pieces join up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crazy",
+       "at": 26,
+       "gives": "BANANAS",
+       "note": "bananas is slang for crazy"
+      },
+      {
+       "words": "relatives",
+       "at": 32,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People throw on some clothes before seeing their eccentric family.",
+     "walkthrough": "'Slip on' suggests putting on a garment; here it means losing one's footing, as in the old slapstick routine.",
+     "definitionFit": "Discarded fruit peel on the pavement is the classic cause of a comic fall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -312,6 +1148,29 @@
    "clue": {
     "text": "Break beneficial to snooker player",
     "enumeration": "4"
+   },
+   "solution": "REST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0,
+      "meaning": "a pause from work"
+     },
+     {
+      "text": "beneficial to snooker player",
+      "at": 6,
+      "meaning": "the support for the cue that helps with a shot out of reach"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Break' is also a snooker term for a run of points, which makes the clue look like one statement about the game.",
+     "definitionFit": "A pause from work is a break, and a snooker player uses a long-handled cue support of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
    }
   },
   {
@@ -325,6 +1184,48 @@
    "clue": {
     "text": "Bill has charge to speak first",
     "enumeration": "6"
+   },
+   "solution": "ACCOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speak first",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 5,
+       "note": "has means owns, so the first piece takes the next one alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill"
+      },
+      {
+       "words": "charge",
+       "at": 9,
+       "gives": "COST",
+       "note": "a cost is a charge to be paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called William is given the job of opening the debate.",
+     "walkthrough": "'Bill' is an invoice rather than a man, and 'charge' goes with it as money.",
+     "definitionFit": "To approach a stranger and address them is to be the one who starts the talking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -344,6 +1245,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRIALBALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test of equilibrium of book-keeper perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Test of equilibrium of book-keeper perhaps",
+       "at": 0,
+       "note": "the equilibrium is between two columns of figures, not a person staying upright"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accounts clerk is made to walk along a tightrope.",
+     "walkthrough": "Think of ledgers: debits and credits should come to the same total.",
+     "definitionFit": "In double-entry accounts, this is the list of debits and credits drawn up to check that the totals agree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "equilibrium"
+    }
    }
   },
   {
@@ -357,6 +1287,53 @@
    "clue": {
     "text": "People see one in the air",
     "enumeration": "4"
+   },
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "see",
+       "at": 7,
+       "note": "to see someone in is to admit them, so a piece is let inside"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "People",
+       "at": 0,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd spots something flying overhead.",
+     "walkthrough": "'In the air' suggests flight, but this air is the kind a person has about them.",
+     "definitionFit": "A person's air is their bearing or manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -370,6 +1347,29 @@
    "clue": {
     "text": "Pure water",
     "enumeration": "4"
+   },
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pure",
+      "at": 0,
+      "meaning": "nothing more than, as in 'pure chance'"
+     },
+     {
+      "text": "water",
+      "at": 5,
+      "meaning": "a lake or pond, as in the names of some in the English Lake District"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words suggest something clean to drink; each is a separate definition.",
+     "definitionFit": "Pure chance is nothing but chance, and the same word names a lake or pond, as in Windermere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pure"
+    }
    }
   },
   {
@@ -383,6 +1383,40 @@
    "clue": {
     "text": "Approaches made to northern listeners",
     "enumeration": "5"
+   },
+   "solution": "NEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "northern",
+       "at": 19,
+       "gives": "N"
+      },
+      {
+       "words": "listeners",
+       "at": 28,
+       "gives": "EARS",
+       "note": "ears are what we listen with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Overtures are directed at a radio audience in Yorkshire or Lancashire.",
+     "walkthrough": "'Approaches' looks like a plural noun beside 'made', but it is a verb.",
+     "definitionFit": "Someone who approaches a place comes closer to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approaches"
+    }
    }
   },
   {
@@ -396,6 +1430,50 @@
    "clue": {
     "text": "Pie that is most difficult to shorten",
     "enumeration": "9"
+   },
+   "solution": "EPITOMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shorten",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difficult",
+       "at": 17,
+       "note": "difficult can mean awkward or unruly, so the letters will not stay in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pie",
+       "at": 0
+      },
+      {
+       "words": "that is",
+       "at": 4,
+       "gives": "IE",
+       "note": "IE is the abbreviation of the Latin id est, meaning that is"
+      },
+      {
+       "words": "most",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker struggles to cut one pastry down to size.",
+     "walkthrough": "'Most difficult' reads as a single phrase, but the two words have separate jobs.",
+     "definitionFit": "To make a summary of a book is to shorten it; the commoner sense today is to be a perfect example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "most"
+    }
    }
   },
   {
@@ -409,6 +1487,59 @@
    "clue": {
     "text": "Point to modern pen outside stable",
     "enumeration": "6"
+   },
+   "solution": "STEADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stable",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 20,
+       "note": "outside means one piece goes around the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pen",
+       "at": 16,
+       "gives": "STY",
+       "note": "a sty is a pen for pigs"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Point",
+         "at": 0,
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        },
+        {
+         "words": "modern",
+         "at": 9,
+         "gives": "AD",
+         "note": "AD marks the years of the present era, so it can stand for modern"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone indicates a new enclosure by the building where horses live.",
+     "walkthrough": "'Stable' seems to belong with the farmyard 'pen', but it is an adjective.",
+     "definitionFit": "A ladder that is stable stands firm and does not wobble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -422,6 +1553,51 @@
    "clue": {
     "text": "Inns at odds with church for example",
     "enumeration": "8"
+   },
+   "solution": "INSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "example",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odds",
+         "at": 8,
+         "note": "odds suggests things that are odd or irregular, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Inns at",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 18,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pubs are quarrelling with the local vicar, to name one dispute.",
+     "walkthrough": "'At odds' looks like one phrase, but 'at' provides letters and only 'odds' does the signalling.",
+     "definitionFit": "A single case that illustrates a general point is an example of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odds"
+    }
    }
   }
  ]
