@@ -21,7 +21,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1424,11 +1425,46 @@
     "enumeration": "5"
    },
    "solution": "PRANG",
-   "annotationWithheld": {
-    "why": "The scan prints 'RAF crash, having flown in Portugal (5)', the same as held. 'RAF crash' defines PRANG and Portugal gives P, but 'having flown in' gives neither RANG nor RAN with a G, so no sound parse was found.",
-    "clue": "RAF crash, having flown in Portugal",
-    "answer": "PRANG",
-    "recheck": "the puzzle's preamble was filed or changed"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "RAF crash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within another, so the outer piece is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Portugal",
+       "at": 27,
+       "gives": "PG",
+       "note": "Pg. is a dictionary abbreviation for Portugal, less common than P or PT"
+      },
+      {
+       "words": "having flown",
+       "at": 11,
+       "gives": "RAN",
+       "note": "to fly can mean to flee, and someone who fled ran away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An air force plane comes to grief after a flight over Portuguese soil.",
+     "walkthrough": "'Flown' looks like air travel, but the sense is taking flight, as a fugitive does. Setters usually shorten Portugal to one letter; here it gives two, an abbreviation some dictionaries list.",
+     "definitionFit": "British airmen of the Second World War used this slang word for smashing up an aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flown"
+    }
    }
   },
   {
