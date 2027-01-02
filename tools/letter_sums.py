@@ -454,8 +454,8 @@ ALPHABETICAL = re.compile(r"(?i)\blights have been clued in alphabetical order\b
 
 
 def _number(clue):
-    """The total a clue line prints, in figures, or None: "66.", and "=1-25=34;" after the squares its word runs between (Listener 916)."""
-    said = re.fullmatch(r"(?:=(?:\d+-\d+=)?)?(\d+)\s*[.;]?", clue.replace(",", "").strip())
+    """The total a clue line prints, in figures, or None: "66.", and "=1-25=34;", spaced or not, after the squares its word runs between (Listener 916, 997)."""
+    said = re.fullmatch(r"(?:=\s*(?:\d+-\d+\s*=\s*)?)?(\d+)\s*[.;]?", clue.replace(",", "").strip())
     return int(said[1]) if said else None
 
 

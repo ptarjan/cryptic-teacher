@@ -138,6 +138,8 @@ check("and so worded, of the words clued by numbers alone", [], sums.page_faults
 placed = with_answer(LISTED, 0, "UPON")
 placed["entries"][0]["clue"]["text"] = "=1-25=66;"
 check("a total printed after the squares of its word", "", said(placed, 0, "21 + 16 + 15 + 14 = 66"))
+placed["entries"][0]["clue"]["text"] = "= 1-25 = 66;"
+check("and so printed with spaces", "", said(placed, 0, "21 + 16 + 15 + 14 = 66"))
 check("a number that is not said to be such a sum is none", 1, len(sums.page_faults({**LISTED, "sums": {"in": "total", "words": "Each word is clued by a number"}})))
 check("a long dash is a minus", "O + ROSE - EBON = ENA", sums.clue_reading(CODE, CODE["entries"][2]["clue"]["text"], "ENA"))
 for what, more in (("a code with no key", {}), ("a key with a letter twice", {"key": "SOLVERMATCHDBUNS"})):

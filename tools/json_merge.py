@@ -223,6 +223,16 @@ def opened_list(key, o, a, b):
     return key == "fullSquares" and a == [] and bool(b) and b is not MISSING and (o is MISSING or not o)
 
 
+def unasked_list(merged):
+    """`merged` without the empty `fullSquares` one side's reading opened, where the other side's reading stands and grants no
+    such squares (listener-3543)."""
+    if isinstance(merged, dict) and merged.get("fullSquares") == []:
+        import full_squares
+        if not full_squares.granted(merged):
+            del merged["fullSquares"]
+    return merged
+
+
 def entry_key(e):
     return (e.get("number"), e.get("direction")) if isinstance(e, dict) else e
 
@@ -487,7 +497,7 @@ def reapply(o, a, b, fixes=None):
     if solved is not None:
         notes.append("the replayed solve of the whole grid stands over origin's program fill")
         a = solved
-    merged = puzzle_schema.order(reapply_puzzle(o, a, b, notes, fixes=fixes))
+    merged = puzzle_schema.order(unasked_list(reapply_puzzle(o, a, b, notes, fixes=fixes)))
     wanted = new_annotations(o, b)
     withheld = new_withheld(o, b)
     if not wanted and not withheld:
@@ -617,7 +627,7 @@ def main_puzzle(o_path, a_path, b_path):
         # An empty ancestor is a file both sides added (add/add).
         o, a, b = (json.loads(t) if t.strip() or p != o_path else {}
                    for p in (o_path, a_path, b_path) for t in [Path(p).read_text(encoding="utf-8")])
-        merged = puzzle_schema.order(merge_puzzle(o, a, b))
+        merged = puzzle_schema.order(unasked_list(merge_puzzle(o, a, b)))
     except (ValueError, Conflict) as err:
         print(f"json_merge --puzzle: {type(err).__name__} at {err}; "
               "leaving a marked conflict", file=sys.stderr)

@@ -551,6 +551,26 @@ print(J.merge_puzzle(o, read, filed)["fullSquares"] == full, J.merge_puzzle(o, f
 ' "$ROOT"; }
 check "a filed list of full squares stands over the empty one a reading opens" "$(fcheck)" "True True True True []"
 
+# A second reading that grants full squares opens the empty list, and the first reading, which grants none, stands: the
+# list goes too, by the merge and by the replay. One the standing reading grants is kept.
+ucheck() { python3 -c '
+import json, sys, tempfile, os
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def p(*grants, **more):
+    return {"id": "x-13", **more, **({"preambleGrants": [{"grants": list(grants), "words": "w"}]} if grants else {}), "entries": []}
+def merged(o, a, b):
+    paths = [os.path.join(tempfile.mkdtemp(), n) for n in "oab"]
+    for path, held in zip(paths, (o, a, b)):
+        open(path, "w").write(json.dumps(held))
+    assert J.main_puzzle(*paths) == 0
+    return json.load(open(paths[1])).get("fullSquares")
+read = p("fullSquares", fullSquares=[])
+print(merged(p(), p("twoSteps"), read), merged(p(), p("fullSquares"), read),
+      "fullSquares" in J.unasked_list(J.reapply_puzzle(p(), p("twoSteps"), read, [])))
+' "$ROOT"; }
+check "an empty list of full squares goes with the reading that opened it" "$(ucheck)" "None [] False"
+
 # A clue of no light (offGrid) merges line by line as an entry does: a note on one line's reading and master's split of
 # another line's answer both stand, and one line changed both ways is the only conflict.
 ocheck() { python3 -c '
