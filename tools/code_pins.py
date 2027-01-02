@@ -1663,6 +1663,11 @@ STANDS = {
     # page is the same; a merge can only keep more held words. Reasoned, not measured on kept results.
     "dbac445a4e19a700": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "2563ef7027ede10d": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # clue_answer_fit.puzzle_misfit reads a light's count through source_rows.meant_count. Only a light with a
+    # printed_count_wrong row, or a second number after its length (never tested either way), reads differently, and no
+    # reading of a page asks it; a join's write can only refuse less. Reasoned, not measured on kept results.
+    "c5ab2f4ffef1b2c0": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "86695d9673e3616f": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

@@ -147,12 +147,20 @@ def answers_misfit(pairs, words=None):
 
 def puzzle_misfit(puzzle, words=None):
     """answers_misfit of a puzzle file's answered lights, None when one of them is annotated
-    (a session read its clues against its answers)."""
+    (a session read its clues against its answers). Each count is the one its answer reads by
+    (source_rows.meant_count: a count the paper printed wrong has its evidence row)."""
+    from source_rows import meant_count
     entries = puzzle.get("entries") or []
     if any(e.get("annotation") for e in entries):
         return None
-    return answers_misfit([((e.get("clue") or {}).get("enumeration") if isinstance(e.get("clue"), dict) else None,
-                            e.get("solution")) for e in entries if e.get("solution") and not e.get("group")], words)
+    pairs = []
+    for e in entries:
+        if not e.get("solution") or e.get("group"):
+            continue
+        printed = (e.get("clue") or {}).get("enumeration") if isinstance(e.get("clue"), dict) else None
+        meant = printed and meant_count(puzzle, f"{e.get('number')}-{e.get('direction')}", printed)
+        pairs.append((meant or printed, e["solution"]))
+    return answers_misfit(pairs, words)
 
 
 #: Wrong grids pinned by hand: {id: {"reason": why, "answers": {"1-across": ANSWER}}}. A puzzle whose

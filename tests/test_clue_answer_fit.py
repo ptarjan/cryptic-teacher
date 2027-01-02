@@ -14,6 +14,7 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import clue_answer_fit as F
+import source_rows
 from _check import label_last as check, fails
 
 
@@ -160,5 +161,20 @@ try:
     check(flags, [], "a write that leaves the answers as held is not asked")
 finally:
     F.pins = orig
+
+# A count the paper printed wrong (source_rows.PRINTED_COUNT_WRONG): the light is read by its row's count.
+miscounted = puzzle([(f"Clue ({n})", a) for n, a in bad[:3]], pid="t-miscounted")
+for e, (n, _) in zip(miscounted["entries"], bad):
+    e["clue"]["enumeration"] = n
+check(F.puzzle_misfit(miscounted, words) is not None, True, "printed counts with no row refuse the grid")
+rows = {("t-miscounted", "1-down"): ("3,5", "8", "evidence"), ("t-miscounted", "2-down"): ("4,6", "10", "evidence")}
+source_rows.PRINTED_COUNT_WRONG.update(rows)
+try:
+    check(F.puzzle_misfit(miscounted, words), None, "lights with evidence rows are read by the rows' counts")
+    check(F.puzzle_misfit({**miscounted, "id": "t-other"}, words) is not None, True, "a row is its own puzzle's alone")
+finally:
+    for key in rows:
+        del source_rows.PRINTED_COUNT_WRONG[key]
+check(F.puzzle_misfit(miscounted, words) is not None, True, "the same puzzle without its rows is still refused")
 
 sys.exit(1 if fails else 0)
