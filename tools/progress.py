@@ -294,8 +294,15 @@ def _later(c, filed, solved, hinted):
     return min(answers, filed - solved), min(hints, solved - hinted)
 
 
-def split(c, buckets, gridless=0):
-    """The Split of one series' row `c`, its ledger `buckets` ({"<source>/<cause>": puzzles}) and its clue_lists().
+def aside_clue_lists(root=ROOT):
+    """{series: those of clue_lists() set aside for work by hand (set_aside.LIST)}."""
+    aside = {i for i, e in set_aside.load().items() if e.reason == set_aside.BY_HAND}
+    return count_clue_lists((p for p in (root / "clues_only").glob("*/*.json") if p.stem in aside), root)
+
+
+def split(c, buckets, gridless=0, aside=0):
+    """The Split of one series' row `c`, its ledger `buckets` ({"<source>/<cause>": puzzles}) and its clue_lists(),
+    `aside` of which are set aside (aside_clue_lists) and so not left.
 
     The target is what is known less `outside`, so target + outside is every puzzle known. The files are
     live and the buckets last night's: a puzzle filed since is still in a bucket, so the surplus comes off
@@ -310,8 +317,9 @@ def split(c, buckets, gridless=0):
         bucket = tuple(name.split("/", 1))
         into = absent if coverage_plans.outside(*bucket) else piles
         into[coverage_plans.plan_key(*bucket) or "unsorted"] += n
+    absent["by-hand"] += aside
     outside = sum(absent.values())
-    piles["grid"] += gridless
+    piles["grid"] += gridless - aside
     over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
     piles["unsorted"] += max(-over, 0)
     for key in sorted(piles, key=lambda k: (k != "read", -piles[k])):

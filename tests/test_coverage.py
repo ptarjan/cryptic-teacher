@@ -501,6 +501,11 @@ london = {a: {"londonDate": d, "how": how, "number": 1} for a, d, how in
 files = [f'{{"url": "https://trove.nla.gov.au/newspaper/article/{a}"}}' for a in ("11", "13", "14")]
 assert cov.canberra_london_numbers.held_dates("times", files, london) == {"1974-01-17", "1977-07-28"}
 assert cov.canberra_london_numbers.held_dates("ft", iter(lambda: 1 / 0, None), london) == set()
+# A Guardian date counts as held only once a Canberra file says it is that number's reprint.
+guardians = {"1989-01-18": {"number": 17055, "guardianDates": ["1984-10-11"]}}
+copy = ['{"reprintOf": "cryptic-17055"}']
+assert cov.canberra_london_numbers.held_dates("cryptic", copy, guardians) == {"1984-10-11"}
+assert cov.canberra_london_numbers.held_dates("cryptic", ['{"id": "canberra-890118"}'], guardians) == set()
 # Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
 # crossword is not listed, a found document not downloaded is still to download.
 _docs = cov._gale_docs

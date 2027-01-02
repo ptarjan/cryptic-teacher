@@ -27,7 +27,10 @@ def waiting(entries, held):
 
 
 def key_in(unit, entry):
-    """`entry`'s key in a ledger of coverage.py counting by `unit`: its number, its print date, or a book's position."""
+    """`entry`'s key in a ledger of coverage.py counting by `unit`: its number, its print date, a book's position, or a
+    Canberra Times puzzle's id (its ledger's key, coverage.trove_key)."""
+    if entry.series == "canberra":
+        return entry.id
     if entry.series == "book":
         book, position = divmod(number(entry), series_meta.POSITIONS_PER_BOOK)
         return f"{book}:{position}"

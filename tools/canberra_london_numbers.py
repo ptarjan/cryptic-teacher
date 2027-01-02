@@ -324,8 +324,11 @@ def load(path=OUT):
 
 def held_dates(series, texts, table=None):
     """The print dates of the `series` puzzles we hold as the Canberra Times reprint of them: each date the map gives
-    an article that one of `texts` (the filed canberra puzzle files) was read from, matched and bracketed rows alike,
+    a Guardian number a file of `texts` is the reprint of (source.reprintOf), or a Times article that one of `texts` (the filed canberra puzzle files) was read from, matched and bracketed rows alike,
     as tools/file_trove_puzzles.py takes either for source.reprintOf. `texts` is read only for the series the map dates."""
+    if series == "cryptic":  # only a copy filed as that number's reprint: the map alone is a guess
+        held = {int(n) for text in texts for n in re.findall(r'"reprintOf": *"cryptic-(\d+)"', text or "")}
+        return {day for r in (load(GUARDIANS) if table is None else table).values() if r.get("number") in held for day in r["guardianDates"]}
     if series != "times":
         return set()
     held = {a for text in texts for a in re.findall(r"nla\.gov\.au/newspaper/article/(\d+)", text or "")}

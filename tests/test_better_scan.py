@@ -110,6 +110,20 @@ def a_books_puzzle_is_counted_by_its_position():
     check(ledgers["book"].claims == {"9:8": ("none", "by-hand"), "9:9": ("gale", "page-held")}, "its position alone")
 
 
+def a_canberra_puzzle_is_counted_by_its_id():
+    unit = "Trove articles read as a cryptic"
+    ledgers = {"canberra": led("canberra", unit, ["canberra-870625", "canberra-870626"])}
+    entry = set_aside.Entry("canberra-870625", "canberra", S.BY_HAND, "1987-06-25", frozenset())
+    coverage.claim_cut_scans(ledgers, [entry])
+    check(ledgers["canberra"].claims == {"canberra-870625": ("none", "by-hand"),
+                                          "canberra-870626": ("gale", "page-held")}, f"{ledgers['canberra'].claims}")
+
+
+def a_clue_list_set_aside_is_not_left():
+    sp = progress.split([10, 0, 7, 7, 7], {}, gridless=3, aside=2)
+    check(sp.piles == {"grid": 1} and sp.absent == {"by-hand": 2}, f"{sp}")
+
+
 def by_hand_has_its_own_line():
     sp = progress.split([1210, 0, 2, 2, 2], {"gale/page-held": 5, "none/by-hand": 1201, "none/cut-scan": 2})
     html = page_progress.paper_bars({"listener": sp}, [0] * 6, "2027-01-01")
@@ -222,6 +236,8 @@ ignored_once_filed()
 other_reads_are_untouched()
 by_hand_is_counted_apart_until_filed()
 a_books_puzzle_is_counted_by_its_position()
+a_canberra_puzzle_is_counted_by_its_id()
+a_clue_list_set_aside_is_not_left()
 by_hand_has_its_own_line()
 the_reasons_are_in_one_fold()
 by_hand_with_a_scan_ends_on_a_new_one()
