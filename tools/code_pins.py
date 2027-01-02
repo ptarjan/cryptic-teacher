@@ -1658,6 +1658,11 @@ STANDS = {
     # those master answers before the edit.
     "339f90c6b836bd37": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "e323711d9afa4e1e": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # fa_clues.own_lines, lost_ops and cut_short, with shortened_held: a clue already held keeps its text where a re-read lost its
+    # words to a column's heading (times-3916 12a). Asked only as a reading is merged into a held puzzle, so what is read of a
+    # page is the same; a merge can only keep more held words. Reasoned, not measured on kept results.
+    "dbac445a4e19a700": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "2563ef7027ede10d": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

@@ -395,7 +395,7 @@ from fa_clues import (  # moved there; every name stays this module's too
     alike_foldable, alike_word, alt_rank, band_readers, borrowed_run, breaks_lost, carry_preamble,
     collapse_held_spaces, cols_cut, content_words, context_alike, count_closed_text, count_slipped, count_spliced,
     count_tail_lights, covered_by_pieces, crossed_replaced, cut_fragments, cut_laid, cut_laid_settled, cut_listed,
-    cut_mended_text, drops_orphans, edge_lines, edge_reach, end_completed, fill_blanks, flawed_lights, foreign_count,
+    cut_mended_text, cut_short, drops_orphans, edge_lines, edge_reach, end_completed, fill_blanks, flawed_lights, foreign_count,
     fragment_ends, fragment_gained, ft_cut_restored, ft_fragment_of, ft_fragments_mended, fuller_clue, fuller_merge,
     fuller_reading, function_word, furniture_gained, gains_neighbour, garbled_accept, garbled_band, garbled_blank,
     garbled_box, garbled_ends_alike, garbled_kind, garbled_own, garbled_readers, garbled_vouchable, garbled_vouched,
@@ -39393,7 +39393,7 @@ def shortened_held(old, puzzle, lights, key=None):
     """The lights of `lights` whose clue in `puzzle`, a reading about to be filed over `old`, is the held clue with words lost and
     nothing to say the loss is right (scan_queue.keep_longer_text puts the held clue back). The reading stands where
       - the held clue is itself at fault: shared with another light, strayed, refused, holding the page's text or its headings;
-      - it is another clue altogether (rewritten), or the lost words are a neighbour's (mend_lights, neighbour_tail, trimmed_lights);
+      - it is another clue altogether (rewritten, and not the held one cut_short), or the lost words are a neighbour's (mend_lights, neighbour_tail, trimmed_lights);
       - readers of two engines (ocr_clues.FAMILIES) both print it, whole and closed by the light's count, on the page cached under
         `key` (union_sources): ch and en5 are one engine and share its slips, so the two of them agreeing is one vote."""
     from fetch_puzzle import duplicated_clues
@@ -39407,7 +39407,8 @@ def shortened_held(old, puzzle, lights, key=None):
     stands = {i for ids in duplicated_clues(old["entries"], times=times) for i in ids} | strayed(old, spaces=False) | set(faults(old))
     swapped, glued, spliced = mend_lights(old, puzzle)
     stands |= set(swapped) | glued | spliced | set(trimmed_lights(old, puzzle, set(swapped) | glued | spliced))
-    left = [lid for lid in lost if lid not in stands and not ocr_clues.bled(was[lid]) and not rewritten(was[lid], now[lid])
+    left = [lid for lid in lost if lid not in stands and not ocr_clues.bled(was[lid])
+            and (not rewritten(was[lid], now[lid]) or cut_short(was[lid], now[lid], {k: t for k, t in now.items() if k != lid}))
             and not (len(lost[lid]) > 1 and heading_leftover(now[lid], was[lid]))
             and not neighbour_tail(was[lid], now[lid], [t for k, t in now.items() if k != lid])]
     if not left or not key or str(key).rpartition("_")[2] != str(puzzle.get("number")):

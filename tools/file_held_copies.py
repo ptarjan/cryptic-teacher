@@ -58,7 +58,7 @@ from pathlib import Path
 DERIVED = ("cutClues", "cutKey", "relaid", "edgeExtended", "headsRestored", "suspectRelaid", "blankRelaid", "unbroken", "blank",
            "unfiled", "wrote", "newWhole", "skip", "refusedWrite", "writeFailed", "blankedAtWrite", "printedDropped",
            "joinedUnfiled", "unionReads", "runOnCut", "agreedSpelled", "linkedByCount", "mended", "answered", "heldWhole",
-           "heldClues", "cutReply", "cutMended", "gridMended", "wrongGrid")
+           "heldClues", "reworded", "cutReply", "cutMended", "gridMended", "wrongGrid")
 
 
 #: An edition a ledger line names, at any depth.

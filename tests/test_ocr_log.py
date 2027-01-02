@@ -34,6 +34,8 @@ check(run([f"09:41:02 read {UNIT}: 5355 wrote times-5355 (vlm 0)"])[0][:5], "09:
 check(bare(run([f"09:41:02 read {UNIT}: 5355 wrote times-5355 (vlm 0)",
                 f"read {UNIT}: 5355 wrote times-5355 (vlm 0)"])),
       ["✓ Times 1947-05-10: puzzle No 5355 filed"], "the same result printed twice is one line")
+check(bare(run([f"09:41:02 read {UNIT}: 5355 wrote times-5355 (changed 12-across, not asked for) (vlm 0)"])),
+      ["✓ Times 1947-05-10: puzzle No 5355 filed"], "a write that names the held clues it changed is still a filing")
 check(bare(run([f"09:41:02 read {UNIT}: 5324 wrote times-5324 (incomplete: 4 blank, unfiled) (vlm 8 cached)"])),
       ["✗ Times 1947-05-10: No 5324 read, but 4 clues are still blank, so it was not filed (still missing)"],
       "an incomplete read says what was lost")

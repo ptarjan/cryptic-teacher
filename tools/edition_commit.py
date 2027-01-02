@@ -20,6 +20,7 @@ file_archive_org_puzzles imports the parts both paths share from here.
 import functools
 import json
 import os
+import re
 import signal
 import sys
 import time
@@ -276,8 +277,20 @@ def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=No
     return out
 
 
+def reworded_note(verdict, unit):
+    """" (changed 12-across, not asked for)": the held clues a write gave other words (verdict "reworded"), and whether the
+    queue `unit` that read the page was asked for this puzzle (reason "annotation asked", its detail naming the puzzle if
+    any); "" where it changed none. A read run by hand ({}) was asked for."""
+    if not verdict.get("reworded"):
+        return ""
+    detail = unit.get("detail") or ""
+    asked = not unit or unit.get("reason") == "annotation asked" and (not detail or verdict["id"] in re.findall(r"[\w-]+", detail))
+    return f" (changed {', '.join(verdict['reworded'])}{'' if asked else ', not asked for'})"
+
+
 def read_line(rel, verdicts):
     """The log line of an edition's read, ending with its VLM asks (vlm_reader.vlm_note)."""
+    unit = json.loads(os.environ.get("CT_EDITION_UNIT") or "{}").get("unit") or {}
     import vlm_reader
     # "(incomplete: N blank, unfiled)": N is the clues with no text (verdict "unfiled" = entries less clues with text; answers
     # are no part of it), 0 when the file is held by a garbled or cut word instead. The token stays this short: the line is cut at 60.
@@ -286,7 +299,7 @@ def read_line(rel, verdicts):
                              if v.get("wrote") else
                              v.get("skip") or v.get("refused") or v.get("refusedWrite")
                              or ("write failed: " + v["writeFailed"] if v.get("writeFailed") else None)
-                             or v.get("id") or "read")[:60]
+                             or v.get("id") or "read")[:60] + reworded_note(v, unit)
         for v in verdicts) or "nothing filed") + f" ({vlm_reader.vlm_note()})"
 
 

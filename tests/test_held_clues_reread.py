@@ -224,6 +224,9 @@ level = fa.level_lines({"djvu": COLS}, LAID)
 check("a whole line of the next column level with the clue's line is measured", "trouble" in level.get("1-across", ()), level)
 check("a line not level is not", "sea dog by the door" not in level.get("1-across", ()), level)
 check("the clue's own line is not", "metallic tone two words" not in level.get("1-across", ()), level)
+HEAD = [[(100, 120, 100, 400, "12 Does it tell when to say"), (118, 138, 100, 400, "Neigh ? (5,5).")], [(108, 126, 500, 800, "DOWN")]]
+level_head = fa.level_lines({"en5": HEAD}, {"12-across": ("Down Neigh?", "5,5", None)})
+check("the next column's heading is no clue's own line", "does it tell when to say" not in level_head.get("12-across", ()), level_head)
 LOW = [[(300, 320, 100, 400, "trouble (7)."), COLS[0][1]], COLS[1]]
 low = fa.level_lines({"djvu": LOW}, LAID)
 check("the line with no box at the clue's height is not", "trouble" not in low.get("1-across", ()), low)

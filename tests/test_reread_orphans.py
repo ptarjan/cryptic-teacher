@@ -40,6 +40,17 @@ check("the run must follow the word there",
 held = 'In Utopia, not China, creditors offer a second loan" (hidden)'
 check("one stray quote does not unclean a held clue when pairing is off",
       fa.reread_clean(held, None, None, {}, paired=False) or not fa.reread_clean(held, None, None, {}, paired=True))
+# times-3916 12a: the next column's DOWN heading run into the clue, its first line lost.
+NEIGH = 'Does it tell when to say "Neigh "?'
+check("held words that gave way to a column heading are lost", fa.drops_orphans(NEIGH, "Down Neigh?", {}))
+check("a clue that opens on Down is its own words, and a word misread as one is mended",
+      not fa.drops_orphans("Down in the mouth, perhps", "Down in the mouth, perhaps", {})
+      and not fa.drops_orphans("Dawn in the mouth", "Down in the mouth", {})
+      and not fa.drops_orphans("Dow n in the mouth", "Down in the mouth", {}))
+check("a few of the held clue's words are that clue cut, another clue's are not",
+      fa.cut_short(NEIGH, "Neigh?", {}) and fa.cut_short(NEIGH, "Down Neigh?", {})
+      and not fa.cut_short("Bill's relations", "Virtue", {}))
+
 check("pairing still asked by default", not fa.reread_clean('Not paired" here', None, None, {}))
 
 # SUDOKU_TEXT: a sudoku printed beside the last down clue is no clue (ftcryptic-13031 CASTE, -13084 NEE, -12890 OWNER, -13386 MUFTI)

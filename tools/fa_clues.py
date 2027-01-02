@@ -2741,6 +2741,15 @@ def rewritten(was, now):
     return bool((was or "").strip() and (now or "").strip()) and clue_text.likeness(was, now) < REWRITE_LIKENESS
 
 
+def cut_short(was, now, others):
+    """Whether the reading `now` is only some of the held clue `was`'s own words in their order, a column's heading among them or
+    not, and the words it lacks stand in no clue of `others` (drops_orphans): that clue cut, however little is left of it, and
+    not the other clue rewritten() takes it for ("Neigh?" of "Does it tell when to say "Neigh "?")."""
+    old, new = ([m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for t in (was, now))
+    ops = {op for op, *_ in lost_ops(old, new)}
+    return "equal" in ops and ops <= {"equal", "delete"} and drops_orphans(was, now, others)
+
+
 #: COLUMN_GLUE_DROPPED: a held clue that took a neighbouring column's lines in (times-2844, Gale Times 1939-04-01: 1a
 #: "Messengers take a don't seem to get letter to Miss much fun out of Lamb's father in cards", the VLM's reading of
 #: a double-width crop joining the rows of two columns) is taken back by the reread's clean clue when what the
@@ -2867,17 +2876,27 @@ def cut_fragments(runs, texts):
     return out
 
 
+def lost_ops(old, new):
+    """The word diff of the held tokens `old` and the reread's `new` (SequenceMatcher opcodes), where held words that gave way to
+    fewer words, all of them a column's heading (scan_queue.HEADING_RUN), are a deletion: the heading mends nothing (times-3916
+    12a "Does it tell when to say "Neigh "?" read as "Down Neigh?"). The same letters in other spaces ("dow n") are no loss."""
+    from scan_queue import HEADING_RUN
+    return [("delete" if op == "replace" and j1 - j0 < i1 - i0 and HEADING_RUN.fullmatch(" ".join(new[j0:j1]))
+             and "".join(old[i0:i1]) != "".join(new[j0:j1]) else op, i0, i1, j0, j1)
+            for op, i0, i1, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes()]
+
+
 def drops_orphans(was, now, others):
     """Whether the reread `now` deletes words of the held `was` that stand in no other clue of the reread (`others`, {light: text}):
     a word that moved to its own clue is a neighbour's, one that stands nowhere is lost. A column mix that two held clues share (the
     run "want to get game crest?" held by 18 down and by 21 down, times-1162) is dropped from both by each taking the other as its
     owner, and a clue read short is no better than the held one ("A great help if you", telegraph-2197's "In two ways this",
-    times-1752's "Saintly": 12-05). Only a deletion counts: a replaced word is a misreading mended, and the clue's own words and
+    times-1752's "Saintly": 12-05). Only a deletion counts (lost_ops): a replaced word is a misreading mended, and the clue's own words and
     its notes ("(anag.)", also one a neighbour's words were read into) are left out of the comparison."""
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
     old, new = toks(was), toks(now)
     kept = set(new).union(*[content_words(t) for t in others.values()])
-    ops = SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+    ops = lost_ops(old, new)
     # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" / "ren" and its "warren") are not lost.
     words = {w for t in others.values() for w in toks(t)}
     gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in old[i0:i1]]
@@ -3257,10 +3276,13 @@ def line_words(text):
 
 def own_lines(text, col):
     """The lines of the column `col` (columns()' (y0, y1, x0, x1, text) rows) whose letters, number and count off (line_words),
-    are part of the clue `text`'s letters: the clue's own lines in that column (three letters or more)."""
+    are part of the clue `text`'s letters: the clue's own lines in that column (three letters or more). A line that is a
+    column's heading is no clue's own, though a clue read with it run in holds its letters: taken for one, "DOWN" in the next
+    column made the clue's true first line, level with it, another column's (times-3916 12a)."""
     key = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
     whole = key(text)
-    return [ln for ln in col if len(key(line_words(ln[4]))) >= 3 and key(line_words(ln[4])) in whole]
+    return [ln for ln in col if len(key(line_words(ln[4]))) >= 3 and key(line_words(ln[4])) in whole
+            and not clue_text.HEADING_LINE.match(ln[4])]
 
 
 def level_lines(cols, laid):

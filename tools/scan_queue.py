@@ -727,6 +727,10 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
         verdict["writeFailed"] = failure((puzzle.get("id"),), e)
     else:
         verdict["wrote"] = True
+        text = lambda p: {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in (p or {}).get("entries") or ()}
+        was = text(held)
+        if changed := sorted(lid for lid, t in text(puzzle).items() if was.get(lid) and was[lid] != t):
+            verdict["reworded"] = changed  # the held clues this write gave other words: the log line names them
         if blanked:
             verdict["blankedAtWrite"] = sorted(blanked)
             was = verdict.get("blank") or {}
