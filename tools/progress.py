@@ -74,8 +74,9 @@ import set_aside
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "tools" / "data" / "progress.json"
 #: The newest nightly count, numbers only: {"at": day, "series": {s: [known, acquired, downloaded, queued,
-#: recoverable]}, "piles": {s: {"<source>/<cause>": puzzles}}, "moved": {s: {coverage_plans key: day}}, "readPace": n}: each
-#: series' ledger buckets, and the day each of its piles last shrank (coverage.moved); read_pace() of the unread pages.
+#: recoverable]}, "piles": {s: {"<source>/<cause>": puzzles}}, "moved": {s: {coverage_plans key: day}}, "readPace": n,
+#: "waiting": {s: {"<source>/<cause>": [puzzle id, number or print date]}}}: each series' ledger buckets, which puzzles
+#: those in the target are (held_since), and the day each of its piles last shrank (coverage.moved); read_pace() of the unread pages.
 COUNTS = ROOT / "tools" / "data" / "progress_counts.json"
 #: The same ledger buckets night by night, for /progress/'s lines: {day: {"known": {s: [known, acquired]}, "piles": as
 #: COUNTS has them, "clues": {s: clue_lists() of that night, where it was counted}}}. One line a day, merged per day
@@ -300,14 +301,27 @@ def aside_clue_lists(root=ROOT):
     return count_clue_lists((p for p in (root / "clues_only").glob("*/*.json") if p.stem in aside), root)
 
 
-def split(c, buckets, gridless=0, aside=0):
+def held_since(puzzles, waiting):
+    """{series: {"<source>/<cause>": n}}: how many of each pile's puzzles (COUNTS' "waiting": ids, numbers or print
+    dates) the index rows `puzzles` now hold."""
+    keys = collections.defaultdict(set)
+    for p in puzzles:
+        keys[p["series"]].update((p.get("id"), p.get("number"), p.get("date")))
+    return {s: {name: len(keys[s].intersection(of)) for name, of in piles.items()} for s, piles in waiting.items()}
+
+
+def split(c, buckets, gridless=0, aside=0, held=None):
     """The Split of one series' row `c`, its ledger `buckets` ({"<source>/<cause>": puzzles}) and its clue_lists(),
     `aside` of which are set aside (aside_clue_lists) and so not left.
 
     The target is what is known less `outside`, so target + outside is every puzzle known. The files are
     live and the buckets last night's: a puzzle filed since is still in a bucket, so the surplus comes off
     the piles being worked, the unread pages first, then the largest. What is left over is an issue printed
-    since the count, and the target grows by it. A puzzle no bucket explains is "unsorted", in the target."""
+    since the count, and the target grows by it. A puzzle no bucket explains is "unsorted", in the target.
+
+    With `held` (held_since of this series; {} for none) the count says which puzzles each pile is, so a bucket loses
+    only those now on the site, and no other new file comes off a pile. The surplus rule is for a count with no
+    "waiting"."""
     known, _, filed, solved, hinted = c[:5]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
@@ -316,13 +330,13 @@ def split(c, buckets, gridless=0, aside=0):
     for name, n in buckets.items():
         bucket = tuple(name.split("/", 1))
         into = absent if coverage_plans.outside(*bucket) else piles
-        into[coverage_plans.plan_key(*bucket) or "unsorted"] += n
+        into[coverage_plans.plan_key(*bucket) or "unsorted"] += n - min(n, (held or {}).get(name, 0))
     absent["by-hand"] += aside
     outside = sum(absent.values())
     piles["grid"] += gridless - aside
     over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
     piles["unsorted"] += max(-over, 0)
-    for key in sorted(piles, key=lambda k: (k != "read", -piles[k])):
+    for key in sorted(piles, key=lambda k: (k != "read", -piles[k])) if held is None else ():
         off = min(max(over, 0), piles[key])
         piles[key] -= off
         over -= off

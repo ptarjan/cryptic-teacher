@@ -641,3 +641,27 @@ if sorted(_first) != ["new-1", "new-2", "new-3", "old-1", "old-2", "solo-1"]:
     print(f"FAIL annotate_dates: {sorted(_first)}")
     sys.exit(1)
 print("annotate_dates, old and new batch forms: ok")
+
+# A count that names its piles' puzzles loses only those now on the site: new files that were in no pile leave the
+# piles alone, where a count without the names takes them off as surplus.
+_buckets = {"trove/no-grid": 1, "trove/no-clue-lists": 1}
+_waiting = {"canberra": {"trove/no-grid": ["canberra-690116"], "trove/no-clue-lists": ["canberra-690109"]},
+            "telegraph": {"gale/not-listed": ["1939-08-25"]}, "mephisto": {"gale/page-held": [992]}}
+_new = [{"series": "canberra", "id": f"canberra-{n}", "number": n} for n in range(8)]
+_since = P.held_since(_new, _waiting)
+assert not any(_since["canberra"].values()), _since
+assert sum(P.split([10, 8, 10, 10, 10], _buckets, held=_since["canberra"]).piles.values()) == 2
+assert not sum(P.split([10, 8, 10, 10, 10], _buckets).piles.values()), "a count with no names keeps the surplus rule"
+_since = P.held_since([{"series": "canberra", "id": "canberra-690116", "number": 690116},
+                       {"series": "telegraph", "id": "telegraph-1", "number": 1, "date": "1939-08-25"},
+                       {"series": "mephisto", "id": "mephisto-992", "number": 992}], _waiting)
+assert _since == {"canberra": {"trove/no-grid": 1, "trove/no-clue-lists": 0},
+                  "telegraph": {"gale/not-listed": 1}, "mephisto": {"gale/page-held": 1}}, _since
+assert sum(P.split([10, 8, 9, 9, 9], _buckets, held=_since["canberra"]).piles.values()) == 1
+
+_missing = Path(TMPDIR) / "missing.json"
+_missing.write_text('{"at":"2026-10-09T05:00:00","items":[["canberra","canberra-690116","reprint","trove/no-grid",[],null]]}')
+assert R.waiting_keys("2026-10-09", _missing) == {"canberra": {"trove/no-grid": ["canberra-690116"]}}
+assert R.waiting_keys("2026-10-10", _missing) is None, "another day's list is not these piles'"
+assert R.waiting_keys("2026-10-09", Path(TMPDIR) / "absent.json") is None
+print("piles lose only their own puzzles: ok")

@@ -272,7 +272,9 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     days[today] = progress.with_counts(days[today], counts)
     lists = progress.clue_lists()
     held_aside = progress.aside_clue_lists()
-    splits = {s: progress.split(c, counts.get("piles", {}).get(s, {}), lists[s], held_aside[s])
+    since = progress.held_since(idx["puzzles"], counts["waiting"]) if "waiting" in counts else None
+    splits = {s: progress.split(c, counts.get("piles", {}).get(s, {}), lists[s], held_aside[s],
+                                None if since is None else since.get(s, {}))
               for s, c in days[today].items()}
     stages = [sum(col) for col in zip(*map(split_stages, splits.values()))]
     wait = waits(days, today, stages)

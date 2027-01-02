@@ -312,6 +312,22 @@ def backfill_piles():
     return [day for day, _ in new]
 
 
+def waiting_keys(today, path=None):
+    """{series: {"<source>/<cause>": [puzzle]}} of the target's missing puzzles, off the row-a-puzzle list the
+    coverage ledger saves beside itself (coverage.write_piles, missing.json); None where it is not `today`'s, so the
+    page falls back to taking any surplus off the piles (progress.split)."""
+    try:
+        held = json.loads((path or coverage.STATE / "missing.json").read_text())
+    except (OSError, ValueError):
+        return None
+    if held["at"][:10] != today:
+        return None
+    out = {}
+    for series, key, _, bucket, *_ in held["items"]:
+        out.setdefault(series, {}).setdefault(bucket, []).append(key)
+    return out
+
+
 def write_counts(today):
     """Save today's coverage ledger and media-disk counts to COUNTS. 75 (never
     began, retried at the next tick) with no ledger yet."""
@@ -345,8 +361,10 @@ def write_counts(today):
     unread = [(day, sum(n for (_, key), n in coverage.pile_counts(led).items() if key == "read")) for day, led in nights]
     for (s, key), day in coverage.moved(nights).items():
         fell[s][str(key)] = day
+    waiting = waiting_keys(today)
     COUNTS.write_text(json.dumps({"at": today, "moved": fell, "piles": piles, "readPace": progress.read_pace(unread),
-                                  "series": series}, sort_keys=True, separators=(",", ":")) + "\n")
+                                  "series": series, **({} if waiting is None else {"waiting": waiting})},
+                                 sort_keys=True, separators=(",", ":")) + "\n")
     print(f"{len(series)} series' counts for {today} saved")
     return 0
 
