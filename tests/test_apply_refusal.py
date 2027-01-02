@@ -699,6 +699,19 @@ for what, text, d, frm, passes in (
     check(f"a mid-clue definition where two clues are run together: {what}", ("sits in the middle" in said) != passes)
     check(f"... and the refusal of an altered light says which to state: {what}",
           ("two clues run together" in said) == bool(frm and not passes))
+# listener-965 NODULE, entered LONUDE, left blank: the clue says the answer cut in two is NO DULE, so its definition stands mid-clue.
+lump = "There'll be nae grief in Auld Reekie if ye cut a wee lump in twa"
+for what, text, d, ans, frm, passes in (
+        ("an altered light's", lump, "a wee lump", "LONUDE", "NODULE", True),
+        ("without its article", lump, "wee lump", "NODULE", None, True),
+        ("words before \"if cut in two\"", "Ruminant makes attack if cut in two", "attack", "GOAT", None, False),
+        ("an answer that is not two words", lump, "a wee lump", "PIMPLE", None, False),
+        ("other middle words", lump, "grief", "NODULE", None, False),
+        ("no condition", "Carriage cutting horse in two that looks ghastly", "horse", "NODULE", None, False),
+        ("not cut in two", lump.replace("in twa", "in Fife"), "a wee lump", "NODULE", None, False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans},
+                                                    froms={"15-across": frm} if frm else ()))
+    check(f"a mid-clue definition of an answer the clue cuts in two: {what}", ("sits in the middle" in said) != passes)
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators

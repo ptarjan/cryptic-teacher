@@ -1121,6 +1121,27 @@ def _joined_beside(joined, text, d, spots):
     return False
 
 
+#: "If ye cut a wee lump in twa": the words that say the answer, X being its definition, parts in two. Not "X if cut in two":
+#: what stands just before that is mostly wordplay ("Ruminant makes attack if cut in two" = GOAT).
+CLEFT = re.compile(r"\b(?:if|when|once) (?:(?:you|ye|we|one|they) )?(?:cut|split|divide|break|chop|slice|tear)s? "
+                   r"(?:(?:an?|the|this) )?X (?:in|into) (?:two|twa|twain|half|halves)\b")
+
+
+def _cleft_beside(answer, text, d, spots):
+    """Whether the clue says that the definition's word, cut in two, gives what its other words say, and `answer` (an altered light's
+    before its change) is two known words end to end ("There'll be nae grief in Auld Reekie if ye cut a wee lump in twa" =
+    NO + DULE, Listener 965). The condition is asked for: "carriage cutting horse in two" cuts a word of the wordplay."""
+    lexicon, words = wordplay._lexicon_words(), lambda s: re.findall(r"[a-z]+", s.replace("'", ""))
+    if not any(answer[:k] in lexicon and answer[k:] in lexicon for k in range(2, len(answer) - 1)):
+        return False
+    for at in spots:
+        said = " ".join([*words(text[:at]), "X", *words(text[at + len(d):])])
+        m = CLEFT.search(said)
+        if m and _less_links(words(said[:m.start()] + said[m.end():])):
+            return True
+    return False
+
+
 #: "3 down this hurry years": a clue that opens on another light and goes on to "this", which stands where the answer does.
 SENTENCE_OF = re.compile(r"\s*(\d+)\s*(across|down|ac|dn|a|d)\b\.?\s*this\s*", re.IGNORECASE)
 #: How many clues must have used a definition for the answer before it is taken as one here.
@@ -1435,7 +1456,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
-    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), or puts them inside one (_filled_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), is two clues to an altered light's two words (_joined_beside), or where the hint on file
+    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside), or puts them inside one (_filled_beside), says a word becomes it by losing letters (_lost_beside) or names its own kind (_kind_said), is two clues to an altered light's two words (_joined_beside), says its word cut in two is two others (_cleft_beside), or where the hint on file
     proves the answer and files that definition (hint_proves), or "this" and the definition stand where the answer does in a sentence about another
     light, and the crossings leave no other answer (said_in_place).
 
@@ -1563,7 +1584,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     f"verbatim from the clue, wherever it sits in it ({misplaced_owed(puzzle)})")
         elif (_at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise))
               or _past_spoken_label(entry["clue"].get("text", ""), d)
-              or froms.get(eid) and _joined_beside(held_letters(puzzle, froms[eid], normalise), text, d, spots)):
+              or froms.get(eid) and _joined_beside(held_letters(puzzle, froms[eid], normalise), text, d, spots)
+              or _cleft_beside(held_letters(puzzle, froms.get(eid) or (answers or {}).get(eid) or "", normalise), text, d, spots)):
             pass
         elif definition_anywhere(puzzle, eid):
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
