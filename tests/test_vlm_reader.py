@@ -245,8 +245,13 @@ random.seed(3)
 noisy = Image.new("RGB", (300, 200))
 noisy.putdata([tuple(random.choice((0, 90, 255)) for _ in range(3)) for _ in range(300 * 200)])
 noisy = noisy.resize((600, 400))
-check("png_as() makes png()'s bytes for this host's encoder, in every mode it takes",
-      [True] * 4, [vlm.png_as(noisy.convert(m), vlm.encoder()) == vlm.png(noisy.convert(m))
+# Pillow's Linux wheels deflate with zlib-ng from 13.1.0: Python's zlib cannot
+# make those bytes, so png_as() must make nothing there rather than others.
+import zlib
+from PIL import features
+same_zlib = features.version("zlib") == zlib.ZLIB_RUNTIME_VERSION
+check("png_as() makes png()'s bytes for this host's encoder, in every mode it takes, or nothing with another zlib",
+      [True] * 4, [vlm.png_as(noisy.convert(m), vlm.encoder()) == (vlm.png(noisy.convert(m)) if same_zlib else None)
                    for m in vlm.FILTERED_MODES])
 check("png_as() makes nothing for another encoder or a palette image", (None, None),
       (vlm.png_as(noisy, "0.0.0/1.3.1"), vlm.png_as(noisy.convert("P"), vlm.encoder())))
