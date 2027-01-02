@@ -546,6 +546,28 @@ check("a page that leaves a fifth as clued passes", not unaltered({"1-down", "2-
 check("a light the preamble names is not asked", not unaltered({"1-down"}, {**hydra, "preamble": "All are altered except 1."}))
 check("notAltered lets the answer stand", not unaltered({"1-down"}, stand={"1-down"}))
 check("a light left blank is not asked", not unaltered({"1-down"}, skip={"1-down"}))
+# listener-962 AMGGO (MAGOG), answered AGGGO with no "from" where letters go in alphabetically: five words already in order hid it.
+abecedary = {"preamble": "The letters of each answer are to be inserted in alphabetical order.", "entries": [
+    {"number": n, "direction": "down", "clue": {"text": "Some clue"}} for n in range(1, 49)]}
+in_order = dict(zip((f"{n}-down" for n in range(1, 7)), ("BELL", "BEL", "BENN", "AL", "AIL", "AGGGO")))
+ordered = lambda last="AGGGO", **kw: apply_solution.check_unaltered(
+    abecedary, {**{f"{n}-down": "AEHL" for n in range(7, 49)}, **in_order, "6-down": last}, {f"{n}-down": "HALE" for n in range(7, 49)}, **kw)
+said = "".join(ordered())
+check("past the few with no from, the one that is no word is refused, and only it",
+      "6-down AGGGO: no" in said and "42 of the 48" in said and "BELL" not in said)
+check("as many that are all words pass", not ordered("BEN"))
+check("notAltered lets the one that is no word stand", not ordered(stand={"6-down"}))
+# Given its "from", AGGGO is still no jumble of MAGOG, though the applier can read it as a substitution.
+lettered = lambda entered, whole="MAGOG", others=("HALE", "AEHL"), **kw: apply_solution.check_same_letters(
+    abecedary, {**{f"{n}-down": others[1] for n in range(7, 20)}, "6-down": entered},
+    {**{f"{n}-down": others[0] for n in range(7, 20)}, "6-down": whole}, **kw)
+said = "".join(lettered("AGGGO"))
+check("an answer that swaps a letter on a page of jumbles is refused, and only it",
+      "6-down: AGGGO is no rearrangement of MAGOG, which lacks its G" in said and "7-down" not in said)
+check("its own letters pass in any order", not lettered("AMGGO"))
+check("one a letter shorter is not asked", not lettered("AGGO"))
+check("a page that swaps letters in all its answers passes", not lettered("AGGGO", others=("HALE", "HARE")))
+check("notAltered lets the swapped letter stand", not lettered("AGGGO", stand={"6-down"}))
 # listener-3265 SOLER (SOLERA), answered SOLES with no "from" under a heading that alters its answers, on a page where another does not.
 medley = {**hydra, "entries": hydra["entries"] + [{**e, "direction": "across"} for e in hydra["entries"]], "clueGroups": [
     {"heading": "NORMAL CLUES", "lights": [f"{n}-across" for n in range(1, 11)]}, {"heading": "TOPPED AND TAILED", "lights": list(heads)}]}

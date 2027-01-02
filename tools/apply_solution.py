@@ -2659,7 +2659,7 @@ def check_jumbled(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
-#: check_unaltered asks when at least this share of a page's answers, or a heading's, give a `from`, and at most this many do not.
+#: check_unaltered asks when at least this share of a page's answers, or a heading's, give a `from`, and at most this many do not (past that, at most this many that are in no word list).
 MOSTLY_ALTERED, FEW_UNALTERED = 0.85, 4
 
 
@@ -2674,6 +2674,9 @@ def check_unaltered(puzzle, fill, froms, stand=(), skip=()):
     (Listener 3265: SOLES, which is SOLER from SOLERA, among 27 lights "topped and tailed" beside 19 of "normal clues"). Of
     the 21 puzzles with headings and altered answers in 45 Listener years (956 answers) that fires on one, for DOR there,
     which has no parse.
+    Where more than FEW_UNALTERED have no `from`, only those in no word list are asked: the others may be words the alteration
+    leaves alone (Listener 962, each answer's letters in alphabetical order: BELL, AIL and three more hid AGGGO, a crossing fit
+    for MAGOG). In the Listener and Genius files that adds 2 of the 249 puzzles with a key (2 of 10,616 answers), and 3 of the 1,271 a model filled.
     `stand`: the entry ids the fill says go in as clued (its "notAltered")."""
     held = {entry_id(e): e for e in puzzle["entries"] if fill.get(entry_id(e)) and entry_id(e) not in skip}
     return _few_unaltered(puzzle, fill, froms, stand, held, "here") or [
@@ -2685,19 +2688,50 @@ def check_unaltered(puzzle, fill, froms, stand=(), skip=()):
 def _few_unaltered(puzzle, fill, froms, stand, held, where):
     """check_unaltered of the lights `held`, {entry id: entry}, which the page has `where`."""
     bare = [eid for eid in held if not dict(froms).get(eid)]
-    if len(held) - len(bare) < MOSTLY_ALTERED * len(held) or len(bare) > FEW_UNALTERED:
+    changed = len(held) - len(bare)
+    if changed < MOSTLY_ALTERED * len(held):
         return []
+    if len(bare) > FEW_UNALTERED:
+        bare = [eid for eid in bare if (word := held_letters(puzzle, fill[eid], normalise)) not in wordplay._lexicon_words()
+                and word not in _known_words()]
+        if len(bare) > FEW_UNALTERED:
+            return []
     named = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
     asked = [eid for eid in bare if eid not in stand and str(held[eid]["number"]) not in named and not held[eid].get("group")
              and re.search(r"[^\W\d_]", held[eid]["clue"].get("text") or "") and "preamble" not in held[eid]["clue"]["text"].lower()]
     if not asked:
         return []
-    return [f"{', '.join(f'{eid} {fill[eid]}' for eid in asked)}: no \"from\", though {len(held) - len(bare)} of the {len(held)} answers "
+    return [f"{', '.join(f'{eid} {fill[eid]}' for eid in asked)}: no \"from\", though {changed} of the {len(held)} answers "
             f"{where} are altered before entry, so nothing shows that the clue gives what is entered, and a crossing with it proves "
             f"nothing. Reparse each: what word do its definition and wordplay give, and does the alteration the others take turn that "
             f"into these letters? If so add that word as \"from\"; if not, the answer is wrong, and so may be those that cross it: try "
             f"their other alterations too. If the preamble does leave one as clued, or its alteration changes nothing, add "
             f"\"notAltered\": true to it"]
+
+
+#: check_same_letters asks when at least this many answers are altered and MOSTLY_ALTERED of them keep their own letters.
+MANY_ALTERED = 10
+
+
+def check_same_letters(puzzle, fill, froms, stand=(), skip=()):
+    """Answers that swap a letter of their `from` for another, on a page whose altered answers nearly all go in as their own
+    letters in another order, as problems: AGGGO from MAGOG, which the crossings take as AMGGO, where fill_alterations reads a
+    substitution (Listener 962). One that is longer or shorter is not asked.
+    In the Listener and Genius files it fires on none of the 53 such pages with a key (1,138 altered answers), and on 3 of the 266 a model filled.
+    `stand`: the entry ids the fill says go in as clued (its "notAltered"). `skip`: those not asked."""
+    pairs = {eid: (held_letters(puzzle, whole, normalise), held_letters(puzzle, fill[eid], normalise))
+             for eid, whole in dict(froms).items() if whole and fill.get(eid) and eid not in skip}
+    pairs = {eid: (whole, entered) for eid, (whole, entered) in pairs.items() if whole != entered}
+    kept = sum(sorted(whole) == sorted(entered) for whole, entered in pairs.values())
+    if len(pairs) < MANY_ALTERED or kept < MOSTLY_ALTERED * len(pairs):
+        return []
+    return [f"{eid}: {entered} is no rearrangement of {whole}, which lacks its {'/'.join(sorted((Counter(entered) - Counter(whole)).elements()))}, "
+            f"though {kept} of the {len(pairs)} altered answers here keep their own letters. If {whole} is what the clue gives, enter its own "
+            f"letters, even out of the order the preamble asks if the crossings force that, as the setter may have slipped; if they "
+            f"cannot be made to fit, reparse this clue and those that cross it. If the preamble does change a letter here, add "
+            f"\"notAltered\": true to the entry"
+            for eid, (whole, entered) in pairs.items()
+            if eid not in stand and len(whole) == len(entered) and sorted(whole) != sorted(entered)]
 
 
 #: A preamble that says some answers go in as anagrams: "In one space an anagram is required", "Ten answers must be jumbled".
@@ -3816,6 +3850,7 @@ def main():
     rest = unlaid + unproved + ill + rest + unmade
     as_clued = {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")}
     rest += check_unaltered(judged, fill, froms, as_clued, {*aside, *unsolved})
+    rest += check_same_letters(judged, fill, froms, as_clued, {*aside, *unsolved})
     rest += check_promised(judged, froms, as_clued) if not unsolved else []
     rest += check_said_mixed(judged, fill, froms, as_clued, {*aside, *unsolved, *provenance.printed_answers(puzzle)})
     rest += check_rows_read(judged, fill, froms, cells, [eid for eid, v in raw.items() if isinstance(v, dict) and v.get("rowsRead")])
