@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2027-01-02",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CUDGEL",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SHAVER",
+    "sure": 77,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "DRAUGHTS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SEASON",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "DESDEMONA",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "EXTRA",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,12 @@
    "clue": {
     "text": "Many like having month with a lover in Italy",
     "enumeration": "8"
+   },
+   "solution": "CASANOVA",
+   "annotationWithheld": {
+    "why": "Clue as held: '27 Like a native of an ancient empire?'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Many like having a month with a lover in Italy' (OCR misread: the feed drops the 'a' before 'month', which the wordplay needs for a second letter A), which is more than a misread and has no scan behind it.",
+    "clue": "Many like having month with a lover in Italy",
+    "answer": "CASANOVA"
    }
   },
   {
@@ -42,6 +86,35 @@
    "clue": {
     "text": "Staff going to strike?",
     "enumeration": "6"
+   },
+   "solution": "CUDGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staff going to strike?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Staff going to strike?",
+       "at": 0,
+       "note": "staff can be a single stick as well as a workforce, and to strike can be to hit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The workers are about to walk out.",
+     "walkthrough": "Industrial action is the false trail; nobody here has a job.",
+     "definitionFit": "A short thick stick used as a weapon is a staff meant for hitting people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Staff"
+    }
    }
   },
   {
@@ -55,6 +128,31 @@
    "clue": {
     "text": "Youngster seen in early feature film?",
     "enumeration": "6"
+   },
+   "solution": "SHAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youngster",
+      "at": 0,
+      "meaning": "an old informal word for a boy, usually with 'little' or 'young' before it"
+     },
+     {
+      "text": "seen in early feature film",
+      "at": 10,
+      "meaning": "features are parts of the face, and the film is the layer of lather on them first thing in the morning"
+     }
+    ],
+    "explanation": {
+     "surface": "A child actor appears in a movie from the silent days.",
+     "walkthrough": "The feature film is not a movie: it is the soapy layer on a face in the morning.",
+     "definitionFit": "An informal word for a lad, and also a man removing his beard under a layer of soap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -74,6 +172,51 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NIGHTWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "near",
+       "at": 15,
+       "gives": "NIGH",
+       "note": "nigh is an old word for near"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in resort",
+         "at": 26,
+         "note": "to re-sort is to sort again, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left clothes on the beach at a seaside town.",
+     "walkthrough": "The seaside 'resort' is really re-sort.",
+     "definitionFit": "Pyjamas and the like, the clothes worn in bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
@@ -87,6 +230,39 @@
    "clue": {
     "text": "Abuse burst out in private",
     "enumeration": "12"
+   },
+   "solution": "VITUPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "burst",
+       "at": 6,
+       "note": "burst means broken apart, so the letters are scattered and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out in private",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insults erupted behind closed doors.",
+     "definitionFit": "Bitter, sustained verbal attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "private"
+    }
    }
   },
   {
@@ -100,6 +276,57 @@
    "clue": {
     "text": "Someone in charge, including a woman in Jane Eyre, perhaps",
     "enumeration": "6"
+   },
+   "solution": "MANIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman in Jane Eyre, perhaps",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Someone",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a man is some person or other"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "including",
+         "at": 19,
+         "note": "including means having within, so one piece takes another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in charge",
+         "at": 8,
+         "gives": "IC"
+        },
+        {
+         "words": "a",
+         "at": 29,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person with authority, possibly a female character from Charlotte Bronte's novel.",
+     "walkthrough": "The obvious woman in Jane Eyre is the heroine; the novel has another, locked in the attic.",
+     "definitionFit": "Bertha Mason, Rochester's first wife, is kept in the attic because she is violently insane."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -113,6 +340,35 @@
    "clue": {
     "text": "Divert Clio, for example?",
     "enumeration": "5"
+   },
+   "solution": "AMUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A MUSE",
+     "parts": [
+      {
+       "words": "Clio, for example",
+       "at": 7,
+       "note": "Clio was one of the nine Greek goddesses of the arts, the one in charge of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests sending a person called Clio another way.",
+     "walkthrough": "'Divert' is not about changing a route.",
+     "definitionFit": "To entertain, as a diversion does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divert"
+    }
    }
   },
   {
@@ -126,6 +382,46 @@
    "clue": {
     "text": "Figure cut in label — £10",
     "enumeration": "8"
+   },
+   "solution": "INTAGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN"
+      },
+      {
+       "words": "label",
+       "at": 14,
+       "gives": "TAG",
+       "note": "a tag is a label"
+      },
+      {
+       "words": "£10",
+       "at": 22,
+       "gives": "LIO",
+       "note": "L stands for pounds, as in the old LSD for pounds, shillings and pence, and IO looks like the number ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price on a ticket has been reduced to ten pounds.",
+     "walkthrough": "'Figure cut' suggests a lowered price, but the cutting is done with an engraver's tool.",
+     "definitionFit": "A design engraved into the surface of a gem or stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -139,6 +435,58 @@
    "clue": {
     "text": "Approach edge after new NCO.",
     "enumeration": "8"
+   },
+   "solution": "CONVERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after means following, so this part comes later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 20,
+         "note": "new means changed from before, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "NCO",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "edge",
+       "at": 9,
+       "gives": "VERGE",
+       "note": "a verge is an edge, as of a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creep up to the brink behind a freshly promoted corporal.",
+     "walkthrough": "The NCO (non-commissioned officer) is not to be replaced by a rank such as CPL or SGT.",
+     "definitionFit": "To move towards the same point and so draw near to one another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "NCO"
+    }
    }
   },
   {
@@ -152,6 +500,31 @@
    "clue": {
     "text": "Game might be enjoyed in glasses?",
     "enumeration": "8"
+   },
+   "solution": "DRAUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "the British name for the board game Americans call checkers"
+     },
+     {
+      "text": "might be enjoyed in glasses",
+      "at": 5,
+      "meaning": "servings of beer drawn from the cask, drunk from glasses"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether a sport is more fun with spectacles on.",
+     "walkthrough": "The glasses are for drinking from, not for the eyes.",
+     "definitionFit": "The British name for checkers is also a word for servings of beer from the barrel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "glasses"
+    }
    }
   },
   {
@@ -165,6 +538,36 @@
    "clue": {
     "text": "Man is the latest arrival?",
     "enumeration": "6"
+   },
+   "solution": "JUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "JUST IN",
+     "parts": [
+      {
+       "words": "the latest arrival",
+       "at": 7,
+       "note": "someone who has only this moment come through the door can be described in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evolution's newest species has turned up, and it is us.",
+     "walkthrough": "'Man' suggests the human race, but it is only a male first name.",
+     "definitionFit": "It is a male forename, so it names a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -178,6 +581,60 @@
    "clue": {
     "text": "Clergymen appear before stars — must be round the bend!",
     "enumeration": "12"
+   },
+   "solution": "PREBENDARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clergymen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be round",
+       "at": 32,
+       "note": "being round something means surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "before",
+         "at": 17,
+         "gives": "PRE",
+         "note": "pre- is a prefix meaning before"
+        },
+        {
+         "words": "stars",
+         "at": 24,
+         "gives": "ARIES",
+         "note": "Aries is a constellation, the Ram"
+        }
+       ]
+      },
+      {
+       "words": "bend",
+       "at": 50,
+       "gives": "BEND",
+       "note": "a bend is a curve, used here as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vicars turning up in front of celebrities have surely gone mad.",
+     "walkthrough": "'Round the bend' looks like the idiom for crazy; take it literally.",
+     "definitionFit": "They are honorary canons of a cathedral, so members of the clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stars"
+    }
    }
   },
   {
@@ -191,6 +648,42 @@
    "clue": {
     "text": "Result could be read in 1979",
     "enumeration": "5"
+   },
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "could be read in",
+       "at": 7,
+       "note": "what can be read in something is there among its letters, in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1979",
+       "at": 24,
+       "gives": "NINETEENSEVENTYNINE",
+       "note": "the year written out in words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outcome was available to readers in a particular year.",
+     "walkthrough": "A number in figures gives nothing to work with until it is spelt out in words.",
+     "definitionFit": "A thing that happens as an outcome, as in 'in the event'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1979"
+    }
    }
   },
   {
@@ -204,6 +697,60 @@
    "clue": {
     "text": "Quiet dog swallows gold fish",
     "enumeration": "9"
+   },
+   "solution": "PORBEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 10,
+       "note": "swallowing something takes it inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Quiet",
+         "at": 0,
+         "gives": "P",
+         "note": "P is short for piano, the musical instruction to play softly"
+        },
+        {
+         "words": "dog",
+         "at": 6,
+         "gives": "BEAGLE",
+         "note": "a beagle is a small hound"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 19,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent hound gulps down somebody's pet from the bowl.",
+     "walkthrough": "'Gold fish' looks like the pet goldfish; separate the two words.",
+     "definitionFit": "It is a kind of shark found in the North Atlantic and elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gold"
+    }
    }
   },
   {
@@ -217,6 +764,36 @@
    "clue": {
     "text": "Discontent with central heating?",
     "enumeration": "12"
+   },
+   "solution": "HEARTBURNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discontent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEART BURNING",
+     "parts": [
+      {
+       "words": "central heating",
+       "at": 16,
+       "note": "central points to the core of something, and heating to its being on fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder is unhappy with the radiators.",
+     "walkthrough": "'Central heating' has nothing to do with radiators: take each word separately.",
+     "definitionFit": "An old word for a grudge or smouldering resentment, a state of being dissatisfied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heating"
+    }
    }
   },
   {
@@ -228,11 +805,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Possibly the usual cry about love being viewed harsly",
-    "enumeration": "9",
-    "asPrinted": [
-     "harsly"
-    ]
+    "text": "Possibly the usual cry about love being viewed harshly",
+    "enumeration": "9"
+   },
+   "solution": "RAUCOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harshly",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly means this is one way the letters might be arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "usual cry",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "love being viewed",
+       "at": 29,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, and seen on the page a nil is a round O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps it is the standard complaint that romance gets a bad press.",
+     "walkthrough": "'Viewed harshly' looks like one phrase; only its last word defines.",
+     "definitionFit": "In a rough, grating voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -246,6 +872,42 @@
    "clue": {
     "text": "Dressed the old players?",
     "enumeration": "8"
+   },
+   "solution": "BANDAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "players",
+       "at": 16,
+       "gives": "BAND",
+       "note": "a band is a group of people playing music"
+      },
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "AGED",
+       "note": "aged means old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Veteran sportsmen were helped into their kit.",
+     "walkthrough": "The players are musicians, and the dressing is the kind a nurse puts on.",
+     "definitionFit": "A wound that has been dressed has had a covering wrapped round it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dressed"
+    }
    }
   },
   {
@@ -259,6 +921,68 @@
    "clue": {
     "text": "Old voyager used SOS broadcast about youth leader",
     "enumeration": "8"
+   },
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old voyager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broadcast",
+         "at": 21,
+         "note": "broadcast means scattered widely, as seed is, so the letters are spread about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "used SOS",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 43,
+         "note": "a leader is the one at the front, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly sailor radioed for help over the head of a scout troop.",
+     "walkthrough": "'Old' means ancient here, not elderly.",
+     "definitionFit": "Homer's hero spent ten years sailing home from the Trojan War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -278,6 +1002,46 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ADDERSTONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of fern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 46,
+       "note": "unusual means out of the normal order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tundra's edge",
+       "at": 22
+      },
+      {
+       "words": "nothing",
+       "at": 38,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfectly ordinary plant grows on the margin of the Arctic plains.",
+     "walkthrough": "'Tundra's edge' looks like a request for an outside letter, but every letter of it is needed.",
+     "definitionFit": "This small plant with a narrow spike like a snake's tongue belongs to the ferns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -291,6 +1055,51 @@
    "clue": {
     "text": "Rodent — record it as climber",
     "enumeration": "6"
+   },
+   "solution": "TAPETI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rodent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 9,
+       "gives": "TAPE",
+       "note": "to tape something is to record it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "as climber",
+         "at": 19,
+         "note": "a climber goes up, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make a note that this rat is good on walls.",
+     "walkthrough": "The word is rare; the wordplay is the way in.",
+     "definitionFit": "A small Brazilian animal related to the rabbit, a family once classed among the rodents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
    }
   },
   {
@@ -304,6 +1113,30 @@
    "clue": {
     "text": "Flavour one of four?",
     "enumeration": "6"
+   },
+   "solution": "SEASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flavour",
+      "at": 0,
+      "meaning": "a verb: to add salt, pepper or herbs"
+     },
+     {
+      "text": "one of four",
+      "at": 8,
+      "meaning": "one of the quarters into which the year is divided, such as spring"
+     }
+    ],
+    "explanation": {
+     "surface": "An ice cream parlour has just a handful of varieties.",
+     "walkthrough": "'Flavour' looks like a noun, one variety among four; it is a verb.",
+     "definitionFit": "To add salt or herbs to food, and also spring, summer, autumn or winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flavour"
+    }
    }
   },
   {
@@ -317,6 +1150,35 @@
    "clue": {
     "text": "The late Mrs Moor, as it were",
     "enumeration": "9"
+   },
+   "solution": "DESDEMONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The late Mrs Moor, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The late Mrs Moor, as it were",
+       "at": 0,
+       "note": "Moor is not a surname here but a description of the husband, a Shakespearean general, and the wife is dead by the end of the play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A widower called Moor has lost his spouse.",
+     "walkthrough": "Othello is known as the Moor of Venice, and he smothers his wife.",
+     "definitionFit": "She is the wife Othello murders in Shakespeare's tragedy, so the dead spouse of the Moor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moor"
+    }
    }
   },
   {
@@ -330,6 +1192,31 @@
    "clue": {
     "text": "More often the result of clumsy overtaking?",
     "enumeration": "5"
+   },
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More",
+      "at": 0,
+      "meaning": "additional, as in a further helping"
+     },
+     {
+      "text": "often the result of clumsy overtaking",
+      "at": 5,
+      "meaning": "split the last word: in cricket an over is a set of six balls, and poor taking of them by the wicketkeeper lets through a run not scored off the bat"
+     }
+    ],
+    "explanation": {
+     "surface": "Bad driving leads to a growing number of accidents.",
+     "walkthrough": "The overtaking is not on a road but in cricket, where the ball is bowled in overs of six.",
+     "definitionFit": "Additional, and also a cricket run scored without the bat, such as a bye the wicketkeeper lets past."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overtaking"
+    }
    }
   },
   {
@@ -343,6 +1230,40 @@
    "clue": {
     "text": "Speak for a team's members?",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "members",
+       "at": 19,
+       "note": "members are the parts that make up a body, so the answer is some of the letters here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for a team's",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be the representative of everyone in the side.",
+     "walkthrough": "'Speak for' reads as one phrase, acting as spokesman; the break comes after 'Speak'.",
+     "definitionFit": "To make a formal speech, often a pompous one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
    }
   },
   {
@@ -356,6 +1277,43 @@
    "clue": {
     "text": "Examination of jars, say?",
     "enumeration": "6"
+   },
+   "solution": "GREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GREATS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 21,
+       "note": "say asks for the word to be spoken, so only its sound matters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jars",
+       "at": 15,
+       "gives": "GRATES",
+       "note": "a noise or manner that jars is one that grates on you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is inspecting pots, for instance.",
+     "walkthrough": "'Jars' is a verb here, not a set of pots.",
+     "definitionFit": "The name given at Oxford University to the final classics exams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jars"
+    }
    }
   },
   {
@@ -369,6 +1327,60 @@
    "clue": {
     "text": "Advisers of course in a quiet way — get into rows",
     "enumeration": "8"
+   },
+   "solution": "TIPSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advisers of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get into",
+       "at": 36,
+       "note": "getting into something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rows",
+       "at": 45,
+       "gives": "TIERS",
+       "note": "tiers are rows, one above another, as of seats"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 24,
+         "gives": "P",
+         "note": "P is short for piano, the musical instruction to play softly"
+        },
+        {
+         "words": "way",
+         "at": 30,
+         "gives": "ST",
+         "note": "ST is the abbreviation for street, a way through a town"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Consultants, naturally, end up in arguments without raising their voices.",
+     "walkthrough": "'Of course' is not 'naturally': the course is a racecourse. The rows are not quarrels either.",
+     "definitionFit": "At the races, these people recommend which horses to back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -382,6 +1394,72 @@
    "clue": {
     "text": "Dreary set-back about returned script",
     "enumeration": "6"
+   },
+   "solution": "DISMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dreary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 11,
+         "note": "back means in the opposite direction, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 7,
+         "gives": "LAID",
+         "note": "laid means set, as with a table"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 22,
+         "note": "returned means sent back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "script",
+         "at": 31,
+         "gives": "MS",
+         "note": "MS is the abbreviation for manuscript"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer suffers a gloomy disappointment when a screenplay is rejected.",
+     "walkthrough": "'Set-back' looks like a single noun, a misfortune; ignore the hyphen and it is two separate words.",
+     "definitionFit": "Gloomy and cheerless, like a wet afternoon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set-back"
+    }
    }
   },
   {
@@ -395,6 +1473,41 @@
    "clue": {
     "text": "Like a native of an ancient empire?",
     "enumeration": "8"
+   },
+   "solution": "ASSYRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of an ancient empire",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both introduce a comparison"
+      },
+      {
+       "words": "a native",
+       "at": 5,
+       "gives": "SYRIAN",
+       "note": "a Syrian is a native of a country in the Middle East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resembles a citizen of a long-vanished realm.",
+     "walkthrough": "The native comes from a modern country, and only the last words describe the old empire.",
+     "definitionFit": "The adjective for the Mesopotamian power whose capital was Nineveh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
    }
   }
  ]
