@@ -90,6 +90,10 @@ same("digits already filed are not stated again",
 same("a definition-anywhere preamble is read",
      definitions.definition_anywhere({"preamble": "Each clue, presented in the form of a 10, contains a definition "
                                       "and a jumble of the letters of the solution."}, "1-across"), True)
+same("nor is one whose definition is glossed and whose answer is the required one (Canberra 900703)",
+     definitions.definition_anywhere({"preamble": "Each clue contains a definition (one word or more) and a mixture of the letters of "
+                                                  "the required answer, beginning with the beginning or ending with the end of a word."},
+                                     "13-down"), True)
 same("an ordinary preamble is not", definitions.definition_anywhere({"preamble": "Each clue contains a definition."}, "1-across"), False)
 same("listener-2284's wording is read",
      definitions.definition_anywhere({"preamble": "This last clue is either a brief definition or an unmistakable confirmation or "

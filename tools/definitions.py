@@ -140,13 +140,14 @@ def misplaced_owed(puzzle):
 #: A preamble whose clues are running text holding a definition and a jumble of the answer's letters, the two
 #: in no fixed order (Genius 99, "Each clue, presented in the form of a 10, contains a definition and a jumble
 #: of the letters of the solution"; Listener 4066, "a definition of the answer and a consecutive jumble of its
-#: letters"): the definition may stand anywhere in the clue, not at an end. Or one that says
+#: letters"; Canberra 900703, "a definition (one word or more) and a mixture of the letters of the required
+#: answer"): the definition may stand anywhere in the clue, not at an end. Or one that says
 #: the clue to the entry "may appear at any point in the clue-sentence, even in the middle of one of the other
 #: clues" (Listener 2284): the same licence, worded as a position.
 DEFINITION_ANYWHERE = re.compile(
-    r"(?is)\bcontains?\s+(?:a\s+definition|definitions)\s+(?:of\s+(?:the|their|its)\s+(?:solutions?|answers?)\s+)?and\s+"
+    r"(?is)\bcontains?\s+(?:a\s+definition|definitions)\s+(?:\([^()]{1,40}\)\s+)?(?:of\s+(?:the|their|its)\s+(?:solutions?|answers?)\s+)?and\s+"
     r"(?:a\s+)?(?:(?:consecutive|hidden)\s+)?(?:jumble|mixture|scramble)s?\s+of\s+"
-    r"(?:(?:the\s+letters\s+of\s+)?(?:the|their)\s+(?:solution|answer)s?|its\s+letters)\b"
+    r"(?:(?:the\s+letters\s+of\s+)?(?:the|their)\s+(?:required\s+)?(?:solution|answer)s?|its\s+letters)\b"
     r"|\bmay\s+(?:appear|occur|come|stand|sit|be\s+found)\s+(?:at\s+|in\s+)?any\s+(?:point|place|position)\s+"
     r"(?:in|within)\s+the\s+clue(?:[-\s]+sentence)?\b")
 
