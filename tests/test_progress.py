@@ -475,7 +475,7 @@ def viewed_row(f):
     p = puzzle_io.read_puzzle_view(f)
     got = p["source"]["acquiredOn"]
     solved = max(got, (p.get("solutions") or {}).get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
-    return p["id"], p["series"], got, solved, puzzle_io.puzzle_is_annotated(p)
+    return p["id"], p["series"], got, solved, puzzle_io.puzzle_is_annotated(p), puzzle_io.stuck_unsolved(p)
 hinted = Path("tools/fixtures/quiptic-619.json")   # a frozen annotated puzzle: the corpus may hold no unannotated one
 for solved in (True, False):
     for annotated in (True, False):
