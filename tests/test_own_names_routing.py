@@ -25,6 +25,8 @@ check("bars typed beside clues that name squares are printed", typed.bars_printe
 check("unless the page says they are the solver's", not typed.bars_printed("own-names", True, True))
 check("a way that prints bars keeps them", typed.bars_printed(BARS[1], False, True))
 check("own-names alone, its clues naming no square, prints none", not typed.bars_printed("own-names", False, False))
+check("the blank diagram of a map's sheets stands as typed", typed.bars_printed("cited sheets=U:0,0,3,4,73;Q:3,0,10,4,03", False, False))
+check("that of a cited page with no sheets does not", not typed.bars_printed("cited", False, False))
 
 check("a figure under the line is the same figure", typed.squashed("F₁ (n)") == typed.squashed("F1 (n)"))
 check("but not another one", typed.squashed("F₁ (n)") != typed.squashed("F2 (n)"))

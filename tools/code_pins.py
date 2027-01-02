@@ -1629,6 +1629,21 @@ STANDS = {
     # changes. Reasoned, not measured on kept results.
     "b31ad18c793eb2f8": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "e95d8cb50d166933": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # A clue line that is its lights in brackets, and "See 6a" beside it (open_grid.as_light_refs, Listener 943): asked only of an
+    # `ownNames` page, which typed pages alone have. groups.pointed_lines no longer links two lines that both only point on
+    # ("See 7u"), which puzzle_write alone asks as a file is written. So no kept read or join changes. Reasoned, not measured on
+    # kept results.
+    "b5e5de2cc2b80b18": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "7c6115212caa3f47": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # 709802d0b30 and f91024d5947 as master carries them: letter_sums reads a spaced total (only a puzzle with `sums`), and
+    # hidden_messages.alteration_letter takes an annotated answer's first step (only an annotation has `alteration`). So no kept
+    # read or join changes. Reasoned from the two diffs, not measured on kept results.
+    "332af08793d1ea8c": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "3b54dc4508d278d7": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # Those with open_grid's `lightRefs` answers (`openGrid`) and groups.pointed_lines' "See 6a" (`offGrid` lines), which typed
+    # pages alone have. Reasoned, not measured on kept results.
+    "7f53e34060e7e0da": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
+    "36ac7e1b2f7f642e": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
 }
 
 

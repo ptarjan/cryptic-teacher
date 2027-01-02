@@ -1366,6 +1366,32 @@ def test_a_label_that_names_barred_lights_leaves_nothing_to_choose():
     assert any("`lightRefs`" in why for why in open_grid.faults(odd))
 
 
+def test_a_clue_that_is_its_lights_in_brackets_is_answered_by_the_grid():
+    """Listener 943: "[6a-12d]" is answered by those lights end to end, and "See 6a" has no answer of its own."""
+    rows = ["CAT", "DOA", "EMC"]
+    held = {(x, y): ch for y, row in enumerate(rows) for x, ch in enumerate(row)}
+
+    def page(*lines):
+        return {"squareLabels": [[""] * 3 for _ in rows], "openGrid": {"ownNames": True}, "bars": ["..."] * 3,
+                "marked": [{"x": x, "y": y, "text": name} for x, y, name in ((0, 0, "1"), (1, 0, "2"), (2, 0, "3"), (0, 1, "4"), (0, 2, "5"))],
+                "offGrid": [{**({"label": label} if label else {}), "clue": {"text": text}} for label, text in lines]}
+    given = page((None, "[1a-2d]"), ("2d", "See 1a"), (None, "[5b-3u-4a]"), ("3u", "See 5b."))
+    given["offGrid"][1]["group"] = ["2-offgrid", "4-offgrid"]       # two pointers once taken for one answer
+    puzzle = open_grid.as_light_refs(given)
+    assert puzzle["openGrid"] == {"ownNames": True, "lightRefs": True}
+    assert [item.get("noAnswer") for item in puzzle["offGrid"]] == [None, True, None, True] and "group" not in puzzle["offGrid"][1]
+    assert open_grid.light_refs_answers(puzzle, held) == (
+        {"1-offgrid": "CATAOM", "3-offgrid": "CMECATDOA"},
+        {"1-offgrid": "0,0 1,0 2,0 1,0 1,1 1,2", "3-offgrid": "2,2 1,2 0,2 2,2 2,1 2,0 0,1 1,1 2,1"}, None)
+    # a light is the same as another only where the grid has it so
+    same = open_grid.as_light_refs(page((None, "[1a]"), ("3d", "Same as 1a")))
+    assert same["offGrid"][1]["noAnswer"] and "TAC" in open_grid.light_refs_answers(same, held)[2]
+    assert open_grid.light_refs_answers(same, {**held, (0, 0): "T", (2, 0): "T", (2, 1): "A", (2, 2): "T"})[0] == {"1-offgrid": "TAT"}
+    # a pointer at a line that does not run through its light, a light the diagram has not, or words: no such page
+    for lines in (((None, "[1a]"), ("2d", "See 1a")), ((None, "[1a-9d]"),), ((None, "[1a]"), (None, "Feline"))):
+        assert open_grid.as_light_refs(page(*lines)) is None
+
+
 def stepping_page(headings=("ADDITION", "SUBTRACTION"), labels=("1,1", "1,2R", "1,3", "1,4", "1,1-2"), top=("1(2)", "2(2)", "3(3)", "4(1)"),
                   example="'addition 1, 1' will be entered in 1, 1; 3, 4; 2, 2; 4, 3", **change):
     """A page like Listener 1929's, unsolved: four lines add the increments from the first column, and one takes them away from 1,1."""

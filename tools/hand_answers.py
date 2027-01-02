@@ -1802,6 +1802,14 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 out["refused"].append((pid, why))
                 continue
             fill_ = whole | fill_
+        elif not told and (refs := open_grid.as_light_refs(puzzle)):     # each line names the lights its answer runs through
+            puzzle["openGrid"], puzzle["offGrid"] = refs["openGrid"], refs["offGrid"]
+            whole, paths, why = open_grid.light_refs_answers(puzzle, {at: part for e in puzzle["entries"] for at, part in zip(
+                squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])})
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            fill_ = whole | fill_
         elif told and fleet.stated(puzzle):      # a clue whose square is in a ship leads to its name, and any other to its light
             solver = told.pop("by", None) or solver
             asked = {cid for cid, _ in groups.off_grid(puzzle)}

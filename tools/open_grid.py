@@ -48,6 +48,7 @@ import preamble_grants
 import unclued_counts
 from unclued_counts import COUNT, NUMBER_WORDS, number
 from full_squares import parts
+import groups
 from groups import cells, off_grid, square_named
 import ring_lights
 import source_rows
@@ -2125,16 +2126,30 @@ COLUMN_ROWS = re.compile(r"([A-Z]) (\d+(?:\.\d+)+)")
 
 
 #: A line's label on a `lightRefs` page, its lights by their printed numbers after any letter of its own: "(b)\u2020 7A, 22A, 6D".
-LIGHT_REFS = re.compile(r"(?:\([a-z]\)[^\w\s]*\s+)?(\d{1,2}[ADBU](?:\s*,\s*\d{1,2}[ADBU])*)")
+LIGHT_REFS = re.compile(r"(?:\([a-z]\)[^\w\s]*\s+)?(\d{1,2}[ADBUadbu](?:\s*[-\u2013,]\s*\d{1,2}[ADBUadbu])*)")
+#: A whole clue that prints its lights in brackets and nothing else, on a line with no label: "[6a-12d]" (Listener 943).
+BRACKETED_REFS = re.compile(r"\s*\[([^\[\]]*)\]\s*\.?\s*")
+#: The one other way such a page says "See 44a", of a light that holds the same letters: "Same as 44a" (Listener 943).
+SAME_AS = re.compile(r"(?i)^\s*same\s+as\b")
+
+
+def light_refs(item):
+    """The names of the lights, "6A", that the line `item` of a `lightRefs` page prints for its answer, in order: by its label,
+    or where it has none by a clue that is nothing but those names in brackets. [] where it prints no such list."""
+    printed = (item.get("label") or "").strip()
+    if not printed and (inside := BRACKETED_REFS.fullmatch((item.get("clue") or {}).get("text") or "")):
+        printed = inside[1].strip()
+    found = LIGHT_REFS.fullmatch(printed)
+    return re.findall(r"\d+[ADBU]", found[1].upper()) if found else []
 
 
 def label_lights(puzzle, item):
-    """[the squares of each light, in the order it is entered] that the label of the line `item` names on a barred diagram
+    """[the squares of each light, in the order it is entered] that the line `item` names (light_refs) on a barred diagram
     that prints its numbers: A and D are the light across and down from the number's square, B (back) and U (up) that light
-    entered backwards, from its far end to the numbered square (Listener 782: "14A, 32U, 3D"). None where the label is no
+    entered backwards, from its far end to the numbered square (Listener 782: "14A, 32U, 3D"). None where it prints no
     such list, or names a light the diagram has not."""
-    found = LIGHT_REFS.fullmatch((item.get("label") or "").strip())
-    if not found or not puzzle.get("bars"):
+    refs = light_refs(item)
+    if not refs or not puzzle.get("bars"):
         return None
     size = len(puzzle["squareLabels"][0]), len(puzzle["squareLabels"])
     numbers = {(m["x"], m["y"]): two_numbers(m.get("text") or "") for m in puzzle.get("marked") or []}
@@ -2143,18 +2158,63 @@ def label_lights(puzzle, item):
         for run in bar_runs(size, puzzle["bars"], down):
             for name in numbers.get(run[0], ()):
                 lights[name + ahead], lights[name + back] = run, run[::-1]
-    out = [lights.get(ref) for ref in re.findall(r"\d+[ADBU]", found[1])]
+    out = [lights.get(ref) for ref in refs]
     return None if None in out else out
 
 
 def names_lights(puzzle):
-    """Whether every line's label names lights of the diagram (label_lights), each as long as the count its clue gives it:
-    a `lightRefs` page."""
+    """Whether every line names lights of the diagram (label_lights), each as long as the count its clue gives it where it
+    prints one: a `lightRefs` page."""
     lines = [item for _, item in off_grid(puzzle)]
     return bool(lines) and all(
         (lights := label_lights(puzzle, item))
-        and [str(len(light)) for light in lights] == re.split(r"\s*,\s*", (item.get("clue") or {}).get("enumeration") or "")
+        and (not (count := (item.get("clue") or {}).get("enumeration"))
+             or [str(len(light)) for light in lights] == re.split(r"\s*,\s*", count))
         for item in lines)
+
+
+def same_as(item):
+    """The name of the light, "44A", that the line `item` says its own is the same as ("Same as 44a"), or None."""
+    text = (item.get("clue") or {}).get("text") or ""
+    return SAME_AS.match(text) and groups.points_on(SAME_AS.sub("See", text)) and re.sub(r"[^\dA-Z]", "", SAME_AS.sub("", text).upper()) or None
+
+
+def as_light_refs(puzzle):
+    """The `ownNames` page `puzzle` as the `lightRefs` page it is (names_lights), or None. A line that only points on
+    (groups.points_on: "See 8d and 30b") has no answer of its own (`noAnswer`): its light is a part of the answer of each line it
+    points at, and the page is none where one of those has no such line. So has "Same as 44a", of a light as long as that one."""
+    if {**(puzzle.get("openGrid") or {}), "lightRefs": True} != {"ownNames": True, "lightRefs": True}:
+        return None
+    lines = puzzle.get("offGrid") or []
+    points = [item for _, item in off_grid(puzzle) if item.get("label") and not (item.get("clue") or {}).get("enumeration")
+              and (same_as(item) or groups.points_on((item.get("clue") or {}).get("text")))]
+    answers = [set(light_refs(item)) for _, item in off_grid(puzzle) if not any(item is one for one in points)]
+    for item in points:
+        own, same = light_refs(item), same_as(item)
+        at = [same] if same else re.findall(r"\d+[A-Z]?", item["clue"]["text"].upper())
+        if len(own) != 1 or not all(any({name, *(() if same else own)} <= refs for refs in answers) for name in at):
+            return None
+        if same and [len(x) for x in label_lights(puzzle, item) or ()] != [len(x) for x in label_lights(puzzle, {"label": same}) or ()]:
+            return None
+    silent = {f"{k}-{groups.OFF_GRID}" for k, item in enumerate(lines, 1) if any(item is one for one in points)}
+    out = {**puzzle, "openGrid": {"ownNames": True, "lightRefs": True}, "offGrid": [
+        {**{k: v for k, v in item.items() if k != "group" or not silent & {*v}},
+         **({"noAnswer": True} if f"{n}-{groups.OFF_GRID}" in silent else {})} for n, item in enumerate(lines, 1)]}
+    return out if names_lights(out) else None
+
+
+def light_refs_answers(puzzle, held):
+    """({line id: its answer}, {line id: its squares in order, as a `path`}, None) of a `lightRefs` page whose printed solution
+    holds `held` {square: letter}: the letters of the lights each line names, end to end. Or ({}, {}, why) where a light that is
+    "Same as" another does not read the same."""
+    for item in puzzle.get("offGrid") or ():
+        if item.get("noAnswer") and (same := same_as(item)):
+            one, other = ("".join(held[at] for light in label_lights(puzzle, x) for at in light) for x in (item, {"label": same}))
+            if one != other:
+                return {}, {}, f"{item['label']} is the same as {same.lower()}, and the grid has {one} and {other}"
+    lines = {cid: printed_path(puzzle, item) for cid, item in off_grid(puzzle)}
+    return ({cid: "".join(held[at] for at in line) for cid, line in lines.items()},
+            {cid: " ".join(f"{x},{y}" for x, y in line) for cid, line in lines.items()}, None)
 
 
 def printed_path(puzzle, item):
@@ -6805,7 +6865,7 @@ def faults(puzzle):
             (item.get("label") for _, item in off_grid(puzzle)), (name for m in puzzle.get("marked") or [] for name in two_numbers(m.get("text") or "")))):
         out.append("openGrid: `ownNames` is of a list whose names are not the numbers and letters that the diagram prints, each once, which are `marked`")
     if option(puzzle, "lightRefs") and (odd := [item.get("label") for _, item in off_grid(puzzle) if label_lights(puzzle, item) is None]):
-        out.append(f"openGrid: `lightRefs` is of a list whose labels each name lights of the barred diagram: {odd[:3]}")
+        out.append(f"openGrid: `lightRefs` is of a list whose lines each name lights of the barred diagram: {odd[:3]}")
     loose = free_lines(puzzle)
     if puzzle.get("uncluedPaths") and not unclued_said(puzzle) and not choice_said(puzzle):
         out.append("openGrid: `uncluedPaths` are of a page whose lines state their paths, and whose preamble counts its unclued entries")

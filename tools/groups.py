@@ -698,7 +698,7 @@ def pointed_lines(puzzle):
             why = f"{text!r} names {len(found)} lines labelled {named[0]}"
         else:
             other, lead = found[0]
-            if is_pointer(lead["clue"].get("text"), counted=True) or other in placed or other in done:
+            if points_on(lead["clue"].get("text")) or other in placed or other in done:
                 why = f"{text!r} names a line that has no clue of its own here"
             elif any(x.get(key) for x in (item, lead) for key in ("answers", "alsoAnswers")):
                 why = f"{text!r}: a line with several answers"

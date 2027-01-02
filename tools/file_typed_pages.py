@@ -8725,9 +8725,11 @@ def clues_name_squares(row, loose, clues):
 
 def bars_printed(way, squares_named, barred):
     """Whether the bars typed of a page with no light's clue are its print and stay on it: its `way` is one that prints them, or its
-    clues name squares and nothing says its bars are the solver's (`barred`)."""
+    clues name squares and nothing says its bars are the solver's (`barred`). So does the diagram of a `cited` page of `sheets`, typed with
+    none: its only heavy lines part the sheets and are `drawn`, and open_grid.sheet_faults holds the filed page to that."""
     import open_grid
-    return way in open_grid.PRINTED_BARS or "bars-counted" in way.split() or squares_named and not barred
+    return (way in open_grid.PRINTED_BARS or "bars-counted" in way.split() or way.startswith("cited sheets=")
+            or squares_named and not barred)
 
 
 def lowered_as_typed(preamble, said):
@@ -12179,9 +12181,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None, sett
             **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}
-    if said == {"ownNames": True} and open_grid.names_lights(out):    # its labels print where every answer goes
-        out["openGrid"] = {**said, "lightRefs": True}
-    return out, None
+    return open_grid.as_light_refs(out) or out, None    # a page whose lines print where every answer goes says so
 
 
 def partly_numbered(rows, numbers):
