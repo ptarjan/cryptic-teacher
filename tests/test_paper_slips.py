@@ -83,6 +83,19 @@ def test_a_light_with_no_count_of_its_own_could_be_the_rest():
     assert misprint(page(across_8="6 or 7"), page(across_8="6 or 7")) is None
 
 
+def test_a_proven_links_count_may_be_the_papers_slip():
+    """"1, 8 Set thy finger ... (3, 2, 3, 7, 3, 4, 3, 4)" over "8 See 1.": 29 for 28 squares (Canberra Times, 17 March 1991)."""
+    def link(count, tail="See 8.", label="(8, 14) Words"):
+        return {**page(), "8-across": (label, count), "14-across": (tail, None)}
+    assert misprint(link("5,6"), link("5,6")) == ("8-across", "5,6", 10)
+    for off in (link("5,7"),                          # by an even number: a misread pair of squares would do that
+                link("5,6", "Words"), link("5,6", "See 9."), link("5,6", "See 8 and wait")):
+        assert misprint(off, off) is None
+    assert misprint(link("5,6"), link("5,6", "See 9.")) is None
+    lone = {**page(), "8-across": ("(8, 10) Words", "5,14"), "10-across": ("See 8.", None)}     # no twin of itself
+    assert misprint(lone, lone) is None
+
+
 CELLS = {"23-across": 10, "24-across": 4, "25-across": 4, "24-down": 4}
 
 
@@ -132,6 +145,18 @@ def test_a_head_runs_on_into_a_light_of_the_other_way_it_names():
     for head in ("and 24 ac. ", "24ac ", ", 24A "):
         assert read_as(f"{head}Vulgar dance", "8", light="24-down") == "(24, 24A) Vulgar dance", head
     assert not read_as("and 24. Vulgar dance", "8", light="24-down")    # its own number again, no way said
+
+
+def test_a_bare_number_the_grid_has_the_other_way_alone_is_that_way():
+    """"19 1 It's wrong ..." across over "1 See 19 . . ." down, where no light is 1 across (Canberra Times, 19 January 1990)."""
+    down = {**CELLS, "1-down": 6}
+    said = {"23-across": ("1 Diet of thinkers . . .", "10,6"), "1-down": ("See 23 . . .", None)}
+    row = typed.odd_heads("canberra-0", [said, said], down)["canberra-0", "23-across"]
+    assert row[:2] == ("23 1 Diet of thinkers . . . (10,6)", "23, 1D Diet of thinkers . . . (10,6)")
+    both = {**said, "1-across": ("Words", "6")}
+    assert not typed.odd_heads("canberra-0", [both, both], {**down, "1-across": 6})     # 1 across is a light too, with its own clue
+    own = {**said, "1-down": ("Words", "6")}
+    assert not typed.odd_heads("canberra-0", [own, own], down)
 
 
 def test_a_further_light_may_only_point_back():

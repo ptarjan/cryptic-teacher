@@ -678,6 +678,24 @@ def wordy(lines):
     return [c for c in clues if len(re.findall(r"[A-Za-z]{2,}", c)) >= QUICK_WORDS]
 
 
+def stacked_headings(lines, opens):
+    """`lines` and `opens` (where each puzzle's ACROSS stands) with the English cryptic's heading put over its own lists,
+    where the OCR set it beside the Australian's over the first of two puzzles' (canberra-890330): the two headings stand
+    together right over the first ACROSS, and the second, which no heading stands over, has a byline of one of SETTERS,
+    who set the English cryptic alone. Both as given where the page prints anything else."""
+    top = opens[0] - 2 if len(opens) == 2 else -1
+    if top < 0 or heading_above(lines, opens[1], opens[0] + 1)[0]:
+        return lines, opens
+    pair = [said(x) if said(x) != "cryptic" or ENGLISH.search(x) else None for x in lines[top:opens[0]]]
+    by = opens[1] - 1
+    setter = re.fullmatch(r"\W*by\W+([a-z]+)\W*", lines[by], re.IGNORECASE)
+    if sorted(map(str, pair)) != ["australian", "cryptic"] or any(said(x) for x in lines[:top]) or not (
+            setter and difflib.get_close_matches(setter[1].title(), SETTERS, 1, 0.7)):
+        return lines, opens
+    at = top + pair.index("cryptic")
+    return lines[:at] + lines[at + 1:by] + [lines[at]] + lines[by:], [opens[0] - 1, opens[1]]
+
+
 def puzzles(ocr, title=""):
     """The puzzles printed on a page, [(what its heading says, whether it has both clue lists, its text)]: one from
     each ACROSS heading that opens lists of its own, headed by the lines over it, its text the page's date line, its
@@ -701,6 +719,7 @@ def puzzles(ocr, title=""):
         # Only over a Quick: a reading of the columns alone may print the DOWN column first.
         if (lost := across_at(lines[:opens[0]])) < opens[0] and heading_above(lines, opens[0], lost)[0] == "quick":
             opens.insert(0, lost)
+    lines, opens = stacked_headings(lines, opens)
     heads_, starts, english = [], [0], False
     for n, top in enumerate(opens or [across_at(lines)]):
         what, j = heading_above(lines, top, opens[n - 1] + 1 if n else 0)
@@ -2689,6 +2708,10 @@ UNCLUED = re.compile(r"(?i)^see (?:the )?preamble\s*(?:\(\s*(?:one|two|three|fou
 SEE_OTHERS = re.compile(r"(?i)^(see \d{1,2}(?:\s*(?:across|down|ac|dn)\b)?)"
                         r"(?:\s*(?:,|;|&|\band\b|\bor\b)\s*\d{1,2}(?:\s*(?:across|down|ac|dn)\b)?)+\s*\.?$")
 
+#: A whole typed clue that points at another and trails off into the next, "See 19 . . ." (canberra-900119): clues() takes the
+#: dots for words.
+SEE_TRAILS = re.compile(r"(?i)^(see \d{1,2}(?:\s*(?:across|down|ac|dn)\b)?)\s*(?:\u2026|(?:\.\s*){3})$")
+
 #: A typed clue that opens on a pointer's words and goes on as a clue of its own, "See 21. So here's a division (4)":
 #: clues() ends the clue at the pointer.
 SEE_OPENS = re.compile(r"(?i)^see \d{1,2}(?:\s*(?:across|down)\b)?\. +(?=[a-z])")
@@ -2709,11 +2732,11 @@ def typed_lists(typed):
         def one(got, why):
             return not why and len(got) == 1 and got[0]["tokens"] and int(number) in got[0]["tokens"][0]
         got, why = clues(f"{number} {text}{count_}")
-        if not count_ and UNCLUED.match(text):  # parsed round a stand-in, its words the light's own as printed
-            got, why = clues(f"{number} Unclued")
+        if UNCLUED.match(text):  # parsed round a stand-in, its words the light's own as printed
+            got, why = clues(f"{number} Unclued{count_}")
             if one(got, why):
                 got[0]["text"] = text
-        if not count_ and (see := SEE_OTHERS.match(text)):  # parsed as its first pointer, its words as printed
+        if not count_ and (see := SEE_OTHERS.match(text) or SEE_TRAILS.match(text)):  # parsed as its first pointer, its words as printed
             got, why = clues(f"{number} {see.group(1)}.")
             if one(got, why):
                 got[0]["text"] = text
@@ -2868,6 +2891,21 @@ def counts_changed(puzzle, typed):
     return "; ".join(off) or None
 
 
+def altered_counts(pid, ocr, typed, grid):
+    """{light: its squares on `grid`} of each light of `typed` ({light: (text, count or None)}) whose printed count is off
+    them as the page's own preamble says it is (source_rows.counts_altered: a row whose words the preamble prints). None
+    of them where any counted light differs another way, or the grid lacks it: the grid or a count is then misread."""
+    note = preamble_rows.held().get(pid, {}).get("preamble") or head_note(ocr)[0]
+    row = source_rows.counts_altered(pid, note)
+    if not row:
+        return {}
+    cells = {f"{n}-{way}": len(c) for (n, way), c in rg.light_cells(grid).items()}
+    said = {lid: (enumeration.counts(enum), cells.get(lid)) for lid, (_, enum) in typed.items() if enum}
+    if any(held is None for _, held in said.values()) or source_rows.misaltered(row, said):
+        return {}
+    return {lid: held for lid, (counts, held) in said.items() if sum(counts) != held}
+
+
 def consider(d, taken, typed=None, drawn=None, unprinted=(), told_day=None):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
@@ -2904,6 +2942,8 @@ def consider(d, taken, typed=None, drawn=None, unprinted=(), told_day=None):
         for lid, (text, enum) in typed[0].items():
             if meant := enum and printed_count_wrong(pid, lid, enum):
                 printed[lid], read[lid] = enum, (text, meant)
+        for lid, cells in (altered_counts(pid, ocr, typed[0], drawn) if drawn else {}).items():
+            printed[lid], read[lid] = typed[0][lid][1], (typed[0][lid][0], str(cells))
         parsed, why = typed_lists(read)
         if why:
             return refuse({}, "clues-dont-parse", why), None, None

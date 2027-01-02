@@ -1447,6 +1447,80 @@ def unstretched(text, joined):
     return text
 
 
+#: A place a reader marks as not read, standing alone between two words: a blank gap wide enough for a sign.
+GAP = re.compile(r"(?<=\s)\{\?\}(?=\s)")
+#: A dash as a newspaper article's own text has one: a long stroke, or two short ones. A lone hyphen is none.
+ARTICLE_DASH = re.compile(r"[\u2013\u2014]|--+")
+
+
+def dash_at(before, after, article):
+    """Whether `article`, a page's own OCR text, has an ARTICLE_DASH between the words `before` and `after` of one clue. The word on
+    one side of it at least is letter for letter the clue's, the other like it (the OCR's "Dail" for "Dad"), and the clue's
+    letters on both sides together are mostly the article's. A word the article breaks over a line end is one word."""
+    from difflib import SequenceMatcher
+
+    def letters(text):
+        return re.sub(r"[\W_]+", "", text).lower()
+
+    def whole(word):
+        return r"[-'\u2019\n]*".join(map(re.escape, letters(word)))
+    left, right = [w for w in before.split() if letters(w)], [w for w in after.split() if letters(w)]
+    if not left or not right:
+        return False
+    head, tail = letters(before), letters(after)
+    for m in ARTICLE_DASH.finditer(article):
+        said, goes_on = article[:m.start()], article[m.end():]
+        nearest = letters(said[-3 * len(before) - 40:]), letters(goes_on[:3 * len(after) + 40])
+        sides = (bool(re.search(rf"(?<![^\W_]){whole(left[-1])}[\W_]{{0,3}}$", said[-len(before) - 40:], re.IGNORECASE)),
+                 bool(re.match(rf"[\W_]{{0,3}}{whole(right[0])}(?![^\W_])", goes_on, re.IGNORECASE)))
+        near = [max(SequenceMatcher(None, letters(word), its, autojunk=False).ratio() for its in theirs) for word, theirs in (
+            (left[-1], (nearest[0][-len(letters(left[-1])):], *map(letters, said.split()[-1:]))),
+            (right[0], (nearest[1][:len(letters(right[0]))], *map(letters, goes_on.split()[:1]))))]
+        if any(sides) and min(near) >= 0.5 and SequenceMatcher(
+                None, head + tail, nearest[0][-len(head):] + nearest[1][:len(tail)], autojunk=False).ratio() >= 0.8:
+            return True
+    return False
+
+
+def unprinted_dashes(readings, looks, article):
+    """({light: {text typed: the text with its dash}}, {light: (text, count, why)}) of the clues where a blind reading notes a
+    GAP and the page's own OCR text, `article`, has a dash at that same place (dash_at): the press dropped it, and the
+    paper's text kept it. `readings`, `looks`: {name: {light: (text, count)}}. The gap is blank, no lost word, only where another
+    reading has the same words with nothing there; a gap the article has no dash for, or that some reading
+    has another mark at, stays unread. The second: the clues whose text two readings have alike but for the gap."""
+    filled, sure = {}, {}
+    said = [*looks.items(), *readings.items()]
+    for light in sorted({k for _, of in said for k, (text, _) in of.items() if GAP.search(text or "")}):
+        texts = [of[light] for _, of in said if light in of]
+        for text in {t for t, _ in texts if GAP.search(t or "")}:
+            plain = " ".join(GAP.sub(" ", text).split())
+            pieces = GAP.split(text)
+            if unread(plain) or not any(not GAP.search(t) and same_words(t, plain) for t, _ in texts):
+                continue
+            if all(dash_at(" ".join(pieces[:i]), " ".join(pieces[i:]), article) for i in range(1, len(pieces))) \
+                    and not any(other_mark(pieces, t) for t, _ in texts):
+                filled.setdefault(light, {})[text] = " ".join(GAP.sub("\u2014", text).split())
+        alike = collections.Counter(" ".join(GAP.sub(" ", t).split()) for t, _ in texts)
+        best = [(t, n) for t, n in texts if t in filled.get(light, {}) and alike[" ".join(GAP.sub(" ", t).split())] >= 2]
+        if best and len({filled[light][t] for t, _ in best}) == 1 and len({n for _, n in texts}) == 1:
+            sure[light] = (filled[light][best[0][0]], best[0][1],
+                           "a closer reading notes a blank gap as wide as a dash, and the newspaper article's own text has the dash there")
+    return filled, sure
+
+
+def other_mark(pieces, text):
+    """Whether `text` has a mark that is no dash where the `pieces` of a clue, split at its gaps, meet."""
+    for a, b in zip(pieces, pieces[1:]):
+        last, first = re.findall(r"[^\W_]+", a), re.findall(r"[^\W_]+", b)
+        if not last or not first:
+            continue
+        own = re.search(r"[\W_]*$", a)[0] + re.match(r"[\W_]*", b)[0]
+        for m in re.finditer(rf"(?<![^\W_]){re.escape(last[-1])}([\W_]+)(?={re.escape(first[0])}(?![^\W_]))", text, re.IGNORECASE):
+            if re.sub(r"[\s\u2013\u2014{?}-]", "", m[1]) != re.sub(r"[\s{?}]", "", own):
+                return True
+    return False
+
+
 def undecided_hyphens(clues, open_, looks):
     """["3-down Anglo - Saxon"]: the settled `clues` with a dash that stands on a spaced hyphen nothing decides (`open_`,
     spaced_hyphens). A closer look that types the dash as one settles it. `looks`: the looks' files."""
@@ -6770,15 +6844,19 @@ ODD_TAIL = re.compile(r"[\s.,;:&/+\u2013\u2014-]*(?:\band\s+)?(?<!\d)(\d{1,2})(?
                       r"(?=\s|[,;:&/]\s*\d|[.,;:]\s)")
 
 
-def odd_tails(light, text):
+def odd_tails(light, text, lights=()):
     """[(further light, where its number ends in `text`)] of the numbers `text`, typed after the number of `light`, opens on,
-    each of the way said beside it, else `light`'s own. A bare number after one of the other way is either's: none from there."""
+    each of the way said beside it, else `light`'s own, or the other way where the page's `lights` have the number that way alone
+    ("19 1 ..." across, where 1 is down only). A bare number after one of the other way is either's: none from there."""
     way, at, out = light.split("-")[1], 0, []
     while m := ODD_TAIL.match(text, at):
         said = next((w for w in m.groups()[1:] if w), "")
         its = ("across" if said[0] in "aA" else "down") if said else way
         if not said and out and not out[-1][0].endswith(way):
             break
+        other = "down" if way == "across" else "across"
+        if not said and f"{int(m[1])}-{way}" not in lights and f"{int(m[1])}-{other}" in lights:
+            its = other
         out.append((f"{int(m[1])}-{its}", at := m.end()))
     return out
 
@@ -6800,14 +6878,14 @@ def odd_heads(pid, lists, lengths):
         found = set()
         for clues in lists:
             said, n = clues.get(light) or ("", None)
-            run = [light, *(k for k, _ in odd_tails(light, said or ""))] if n and not labelled(light, said) else [light]
+            run = [light, *(k for k, _ in odd_tails(light, said or "", lengths))] if n and not labelled(light, said) else [light]
             fits = [tuple(run[:i]) for i in range(1, len(run) + 1) if len(set(run[:i])) == i and set(run[:i]) <= set(lengths)
                     and sum(lengths[k] for k in run[:i]) == settled_grid.printed_total((said, n))]
             found.add(fits[0] if len(fits) == 1 and len(fits[0]) > 1
                       and all(only_points(k, light, c) for k in fits[0][1:] for c in lists) else None)
         if len(found) != 1 or not (group := found.pop()):
             continue
-        rest = re.sub(r"^\s*[.,;:]?\s+", "", text[odd_tails(light, text)[len(group) - 2][1]:])
+        rest = re.sub(r"^\s*[.,;:]?\s+", "", text[odd_tails(light, text, lengths)[len(group) - 2][1]:])
         if not re.search(r"[^\W\d_]", rest):
             continue
         number, way = light.split("-")
@@ -6870,25 +6948,52 @@ def english_beside(stems, editions, heading, filed):
 DASH_WORDS = re.compile(r"\s*\(\s*(\d{1,2})\s*[\u2013\u2014-]\s*(\d words)\s*\)$")
 
 
-#: The end of a clue whose count lost its opening bracket in the paper, "(no Latin translation) 3-4)" (canberra-951029).
+#: The end of a clue whose count lost its opening bracket in the paper, "(no Latin translation) 3-4)" (canberra-951029), or has
+#: a closing one printed for it, "worse )9)" (canberra-900113).
 LOST_BRACKET = re.compile(r"\d\s*\)$")
-UNOPENED_COUNT = re.compile(r"\s+(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)$")
+UNOPENED_COUNT = re.compile(r"\s+\)?(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)$")
+#: The end of a clue whose count is not closed but for a stop, "mostly (40." (canberra-950115).
+STOPPED_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*0)\.$")
 
 
 def unopened_counts(clues, cells):
-    """(`clues` ({light: (text, count)}), None) with each UNOPENED_COUNT whose figures add up to its light's squares
-    (`cells`, {light: length}) taken as its count; (None, why) where a clue ends in a figure and a closing bracket nothing
-    opens and they do not."""
+    """(`clues` ({light: (text, count)}), None) with each UNOPENED_COUNT, file_trove_puzzles.UNSHIFTED_COUNT ("fair 98)")
+    whose figures add up to its light's squares (`cells`, {light: length}) taken as its count, and each STOPPED_COUNT that
+    shut_as_nought reads as printed; (None, why) where a clue ends in a figure and a closing bracket nothing opens and they do not."""
+    from file_trove_puzzles import UNSHIFTED_COUNT
     out = dict(clues)
+
+    def fills(m, light):
+        return m and sum(map(int, re.findall(r"\d+", m[1]))) == cells.get(light)
     for light, (text, count) in clues.items():
         text = (text or "").rstrip()
+        if not count and (m := STOPPED_COUNT.search(text)) and nought_off(said := re.sub(r"\s", "", m[1]), light, cells):
+            out[light] = text[:m.start()], said
+            continue
         if count or not LOST_BRACKET.search(text) or text.count(")") <= text.count("("):
             continue
-        m = UNOPENED_COUNT.search(text)
-        if not m or sum(map(int, re.findall(r"\d+", m[1]))) != cells.get(light):
+        m = next((m for m in (UNOPENED_COUNT.search(text), UNSHIFTED_COUNT.search(text)) if fills(m, light)), None)
+        if not m:
             return None, f"held: {light} ends in a count with no opening bracket that does not fill its light: {text[-30:]!r}"
         out[light] = text[:m.start()], re.sub(r"\s", "", m[1])
     return out, None
+
+
+def nought_off(count, light, cells):
+    """The count that `count` is with its last 0 taken for a closing bracket, the two share a key ("(70" for "(7)"): where that fills
+    `light` of `cells` ({light: length}) and the figures as printed are more than any light holds; else None."""
+    if not re.fullmatch(r"\d{1,2}(?:[,\-]\d{1,2})*", count or "") or not re.search(r"[1-9]0$", count) or light not in cells:
+        return None
+    meant = count[:-1]
+    return meant if settled_grid.total(meant) == cells[light] and settled_grid.total(count) > max(cells.values()) else None
+
+
+def shut_as_nought(pid, clues, cells):
+    """{(pid, light): its printed_count_wrong row} of the `clues` ({light: (text, count)}) whose count's closing bracket the page
+    prints as a 0 (nought_off): the count is filed as printed, "70", and its row says the 7 it is."""
+    return {(pid, light): (count, meant, f"the page prints ({count} with a 0 for the closing bracket; the grid gives {light} "
+                                         f"{cells[light]} cells")
+            for light, (_, count) in clues.items() if (meant := nought_off(count, light, cells))}
 
 
 def dash_counts(clues):
@@ -13268,8 +13373,9 @@ def main(argv=None):
         return holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
                                 *(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values())])
 
-    def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
-        """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
+    def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None, article=""):
+        """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held.
+        `article`: a newspaper page's own OCR text, for the dashes the press dropped (unprinted_dashes)."""
         import clue_text
         import ocr_clues
         row, readings, looks, cut = rows[pid], {}, {}, {}
@@ -13358,6 +13464,11 @@ def main(argv=None):
                 source_rows.see_print(pid, light, text, f"a reader and a closer look at the clue typed it alike ({why})")
                 witnessed.setdefault(pid, {})[text] = why
         looks = off_shared(looks, shared_of.get(pid, ()))
+        if article and not misprinted:
+            filled, sure = unprinted_dashes(readings, looks, article)
+            readings, looks = ({name: {k: (filled.get(k, {}).get(t, t), n) for k, (t, n) in said.items()} for name, said in read.items()}
+                               for read in (readings, looks))
+            weighed_of[pid] = {**weighed_of.get(pid, {}), **sure}
         read_by[pid], look_by[pid] = readings, looks
         if not misprinted:  # where the paper misprints on purpose, the odd word may be the print's
             models, why = look_models(looks_of.get(stem_of[pid], {}), stem_of[pid])
@@ -13609,6 +13720,13 @@ def main(argv=None):
             source_rows.PRINTED_COUNT_WRONG.update(counts)
         slipped[pid] = {"clue_number_wrong": heads, "printed_count_wrong": counts}
 
+    def lay_noughts(pid, clues, cells):
+        """Lay the rows of the page's counts closed with a 0 (shut_as_nought) that no table row has yet, as own_slips lays its."""
+        new = {key: row for key, row in shut_as_nought(pid, clues, cells).items() if key not in source_rows.PRINTED_COUNT_WRONG}
+        if new:
+            source_rows.PRINTED_COUNT_WRONG.update(new)
+            slipped.setdefault(pid, {}).setdefault("printed_count_wrong", {}).update(new)
+
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
@@ -13797,6 +13915,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
+        lay_noughts(pid, clues, lengths)
         clues, link_counts = meant_links(pid, clues)
         clues = relabelled_links(split_link_counts(slashed_counts(clues, lengths), lengths), lengths)
         link_shared_heads(copy_, clues, further)
@@ -15409,7 +15528,7 @@ def main(argv=None):
         if not further:
             own_slips(pid, grids, drawn)
         if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)),
-                              alone=bare, lengths=lengths_of(drawn) if drawn else None)):
+                              alone=bare, lengths=lengths_of(drawn) if drawn else None, article=text_of)):
             return
         clues, by, alike, _ = got
         if untexted and (alone_typed := sorted(k for k in clues if k not in bare and len(set(by[k]) & set(pages[pid])) < 2)):
@@ -15420,6 +15539,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
+        lay_noughts(pid, clues, lengths_of(drawn) if drawn else {})
         seconds = []
         if further and not drawn:
             row["result"] = "held: two clues at one light, and no typed grid to count their lights on"

@@ -311,6 +311,10 @@ def half_turned(rows):
 FIGURES = re.compile(r"\d{1,2}(?:\s*[,\-\u2013'. ]\s*\d{1,2})*")
 
 
+#: A light's line that is a pointer at one other clue and no more, "See 1.", "(See 19 ac)".
+POINTS_BACK = re.compile(r"\W*see\s+(\d{1,2})\s*(?:across|down|ac|dn|a|d)?\W*", re.IGNORECASE)
+
+
 def one_misprint(grids, lists, tails_of=None):
     """(light, the count printed, its squares) of the one count that two typings of a page print alike and its light does not
     fill, or None. `grids`: the rows each typed; `lists`: each one's clues ({light: (text, count)}); `tails_of` as by_counts takes it.
@@ -320,11 +324,13 @@ def one_misprint(grids, lists, tails_of=None):
     - each list has a clue for every light and for no other, and every light has a count of its own or is in a linked clue whose
       count fills all its lights. A light left with neither could be the rest of the misfit's answer;
     - one count alone does not fill its light. Two could be one wrong square, or two clues under each other's numbers;
-    - the light stands in no link, and the count is over its squares by less than the page's shortest light. A count over by more
+    - the count is over its squares by less than the page's shortest light. A count over by more
       can be of an answer that runs on through lights with clues of their own ("4, 11, 4 Whistler's alleged reply", its label
       left on the words);
+    - the light stands in no link, which could name a wrong light, but one where each further light's own line points back at it
+      ("1, 8 Set thy finger ..." over "8 See 1.") and whose lights together are their own half-turn twin: the squares are the link's;
     - its half-turn twin is another light, whose squares are as many: a pair of squares
-      misread at the one is misread at the other, whose count would not fit either. A light that is its own twin has only its
+      misread at the one is misread at the other, whose count would not fit either. A light (or such a link) that is its own twin has only its
       count against its squares, so it passes only where the two differ by an odd number, which no such pair can give."""
     import reconstruct_grid as rg
     if len(grids) < 2 or len(lists) < 2 or any(g != grids[0] for g in grids) or not half_turned(rows := grids[0]):
@@ -333,21 +339,25 @@ def one_misprint(grids, lists, tails_of=None):
     size, off = {k: len(cells) for k, cells in lights.items()}, {}
     if by_counts(lights, lists, misprinted=off, tails_of=tails_of) or len(off) != 1:
         return None
-    (light,) = off
+    (light,), linked = off, set()
     for clues in lists:
         links = {k: [k, *(tails_of(k, clues, size) if tails_of else ())] for k in clues if printed_total(clues[k])}
-        if set(clues) - set(lights) or set(lights) - {k for group in links.values() for k in group} \
-                or any(len(group) > 1 and light in group for group in links.values()):
+        if set(clues) - set(lights) or set(lights) - {k for group in links.values() for k in group}:
             return None
+        linked.add(next((tuple(group) for group in links.values() if len(group) > 1 and light in group), (light,)))
     printed = lists[0][light][1]
     if any(clues[light][1] != printed for clues in lists) or not FIGURES.fullmatch(printed or ""):
         return None
-    if total(printed) - size[light] >= min(size.values()):
+    (group, *others), cells = linked, [at for k in next(iter(linked)) for at in lights[k]]
+    if others or group[0] != light or total(printed) - len(cells) >= min(size.values()):
         return None
-    turned = {(len(rows) - 1 - y, len(rows[0]) - 1 - x) for y, x in lights[light]}
-    if turned == set(lights[light]) and (total(printed) - size[light]) % 2 == 0:
+    whole = {(len(rows) - 1 - y, len(rows[0]) - 1 - x) for y, x in cells} == set(cells)
+    if len(group) > 1 and not (whole and all((said := POINTS_BACK.fullmatch((clues.get(k) or ("",))[0] or "")) and said[1] == light.split("-")[0]
+                                             for clues in lists for k in group[1:])):
         return None
-    return light, printed, size[light]
+    if whole and (total(printed) - len(cells)) % 2 == 0:
+        return None
+    return light, printed, len(cells)
 
 
 def steady_shift(pid, preamble):
