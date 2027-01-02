@@ -3,6 +3,7 @@
 # (tools/cloud_burn.py apply_hints), with the real checks in a scratch repo:
 #   - a partial redo fills the missing clue and leaves every hint on file byte for byte;
 #   - hints that would replace a good one, or that spell another word than the published answer, are not written;
+#   - a clue hinted or withheld for good while the run was out keeps what master says, and the rest of the file lands;
 #   - a correction of a misread clue goes through its own checks again, and lands with its hint;
 #   - a puzzle with nothing due is left alone;
 #   - a bag's bad puzzle costs that puzzle only;
@@ -124,6 +125,22 @@ class Hints(unittest.TestCase):
         for worse in ({**other, "walkthrough": "Something else and worse."}, None):
             self.land({pid: {due: hint, good: worse}}, "hint")
             self.assertEqual(self.hints(pid)[good], before[good])
+
+    def test_a_clue_settled_while_the_run_was_out_costs_only_itself(self):
+        pid, [(due, hint), (good, other), *_] = IDS[0], self.clues(IDS[0])
+        new = {**other, "walkthrough": "Something else."}
+        for withheld in (False, True):
+            filed = self.without(pid, due, *([good] if withheld else []))
+            for e in filed["entries"]:
+                if withheld and entry_id(e) == good:
+                    e["annotationWithheld"] = {"why": "no reading of it was found", "clue": e["clue"]["text"]}
+            self.commit({pid: filed})
+            before = self.now(pid)
+            for kind in ("hint", "bag"):
+                self.assertEqual(self.land({pid: {due: hint, good: new}}, kind), "")
+                self.assertTrue(self.hints(pid)[due], "the hint still due was lost")
+                self.assertEqual(self.now(pid)[good], before[good])
+                git(self.repo, "checkout", "--", ".")
 
     def test_a_result_that_contradicts_the_published_answer_is_refused(self):
         pid, [(due, _), (_, another), *_] = IDS[0], self.clues(IDS[0])

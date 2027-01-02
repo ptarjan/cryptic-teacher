@@ -2266,18 +2266,21 @@ def filed_there(pid, folder):
     return out
 
 
-def hinted_since(pid, folder, puzzle, ann):
-    """The clues of `ann`, the hints of the result `folder`, that had none when its run read the file and have one on
-    `puzzle` now with nothing due on them: another's hint, which stands."""
+def not_due_now(path, puzzle, ann):
+    """The clues of `ann`, a run's hints for `puzzle`, that its view at `path` does not let a run write now: hinted by
+    another or mended in code while the run was out, or withheld for good. What master says of them stands and the rest
+    of `ann` lands. apply_annotations refuses the whole file for one of them, and 11 clues mended in code during a
+    batch lost the 28 other hints of eight puzzles (2027-01-01). One the run corrects the source of is left to that
+    correction's own checks."""
     import annotate_check
+    import apply_annotations
     import puzzle_io
-    try:
-        read = json.loads(git("show", f"{(folder / 'base').read_text().strip()}:{_rel(pid, 'HEAD')}"))
-    except UNREAD:
+    only = apply_annotations.annotate_only(path)
+    if only is None:   # the whole puzzle is due
         return set()
-    due = annotate_check.to_write(puzzle, None)
-    had, has = ({cid for cid, e in puzzle_io.clues_by_id(p) if e.get("annotation")} for p in (read, puzzle))
-    return {cid for cid in ann if cid in has - had and due is not None and cid not in due}
+    clues = {cid for cid, _ in puzzle_io.clues_by_id(puzzle)}
+    return {cid for cid, hint in ann.items() if cid in clues and cid not in only
+            and not (isinstance(hint, dict) and set(hint) & set(annotate_check.FILED))}
 
 
 def put_hints(pid, folder, by, partial):
@@ -2325,7 +2328,7 @@ def _put_hints(pid, folder, by, partial):
     shutil.copyfile(ann, pending)
     with contextlib.suppress(ValueError, AttributeError):   # one that does not parse is annotate_check's to refuse
         wrote = json.loads(ann.read_text())
-        if stands := hinted_since(pid, folder, puzzle, wrote):
+        if stands := not_due_now(path, puzzle, wrote):
             pending.write_text(json.dumps({k: v for k, v in wrote.items() if k not in stands}, ensure_ascii=False))
     said = io.StringIO()
     with contextlib.redirect_stdout(said):
