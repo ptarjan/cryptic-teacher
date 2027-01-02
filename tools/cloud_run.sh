@@ -169,7 +169,7 @@ fetch_kept() {
 
 # Puzzle $1's run ended with $2: one more in a row that a limit, the login or the network ended, or none.
 count_cut_off() {
-  if [ "$2" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$RUNS/$1.log"; then
+  if [ "$2" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; t = open(sys.argv[1], errors="replace").read(); sys.exit(bool(f.BLOCKED.search(t)) or not f.TRANSIENT.search(t))' "$RUNS/$1.log"; then
     echo "$1" >>"$WORK/cut-off"
   else
     rm -f "$WORK/cut-off"

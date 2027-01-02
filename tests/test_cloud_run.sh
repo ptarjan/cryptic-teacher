@@ -39,7 +39,7 @@ grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_back
 printf 'import os, sys\nif sys.argv[1] == "times-12" and not os.path.exists("tools/ok"): sys.exit("  ERROR: 1A: no")\n' >tools/validate_annotations.py
 # The modules the script asks, the real ones.
 printf 'import sys\nsys.path.insert(0, "%s")\nimport cloud_burn\ncloud_burn.REPO = cloud_burn.Path.cwd()\nsys.exit(cloud_burn.main(sys.argv[1:]))\n' "$REPO/tools" >tools/cloud_burn.py
-printf 'import re\nTRANSIENT = re.compile("weekly limit")\n' >tools/failed_inputs.py
+printf 'import re\nTRANSIENT = re.compile("weekly limit|API Error")\nBLOCKED = re.compile("Output blocked")\n' >tools/failed_inputs.py
 printf 'def session_model(sid, pid): return "claude-opus-5-6"\n' >tools/apply_annotations.py
 echo 'print("tools/data/other.json")' >tools/own_rows.py
 printf 'import sys\nopen(sys.argv[2], "w").write(" ".join(sys.argv[3:]) + " | " + " ".join(open("applies").read().split()))\n' >tools/second_look.py
@@ -58,6 +58,7 @@ worker_annotate() {   # id log sidfile task note fill
     echo "$1 $(git show "HEAD:puzzles/times/2000/$1.json" | grep -c preambleGrants)" >>"$PWD/began"
     echo '{"preamble": "Read me", "preambleGrants": ["mine"]}' >"puzzles/times/2000/$1.json" ;;
   esac
+  case "$1" in times-5[0-9]) echo "API Error: Output blocked by content filtering policy" >"$2"; return 1 ;; esac
   case "$1" in times-[4-9]*) echo "You've hit your weekly limit" >"$2"; return 1 ;; esac
   echo "ran $1${5:+ again: $5}" >"$2"
   if [ -n "${6:-}" ]; then
@@ -208,6 +209,11 @@ tools/cloud_run.sh start b-old cw-5 opus medium times-24 times-1 >/dev/null
 out=$(wait_out b-old)
 check "one master changed since is not run, the next is" "1 1" \
   "$(grep -c '^times-24 is left for home, master has changed it since$' <<<"$out") $(grep -c '^times-1 finished' <<<"$out")"
+
+# Blocked output is the item's: it breaks the row of runs cut off.
+tools/cloud_run.sh start b-block cw-6 opus medium times-41 times-42 times-43 times-50 times-44 times-45 >/dev/null
+out=$(wait_out b-block)
+check "a run with blocked output is not one cut off" "6 of 6 finished" "$(tail -n 2 <<<"$out" | head -n 1)"
 
 # Anything else in the clone that pushes meets the hook.
 leak() {   # name, from file: a commit on master's with that file, pushed

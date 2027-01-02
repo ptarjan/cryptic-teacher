@@ -82,6 +82,7 @@ and bounded size, tables that parse, and never the puzzle's own file or tools/so
 to the committed puzzle with the checks a local run's work gets: a fill and its annotations in puzzle_worker.sh
 worker_apply, hints on answers already held in apply_hints, and then both in worker_finish.
 """
+import argparse
 import collections
 import contextlib
 import fcntl
@@ -763,7 +764,8 @@ class Whose:
         return len(counted) >= TRIES and self.now - counted[-1] < REST_DAY_S
 
     def withdrew(self, pid):
-        """Whether the last run on `pid` took its own work back and nothing has changed since (failed_inputs.due). The
+        """Whether the last run on `pid` took its own work back, or had its output blocked, and nothing has changed
+        since (failed_inputs.due). The
         plan leaves such a one out of a new queue, but a batch's puzzles stay in the queue they were lent from: 87 were
         sent again unchanged in the two days to 2027-01-01, and 70 of them were withdrawn again."""
         if pid not in self.taken_back:
@@ -831,11 +833,12 @@ class Whose:
 
 
 def withdrawals():
-    """{id: its record} of the failure ledger's withdrawn runs, read as they are: failed_inputs.load() would write to it."""
+    """{id: its record} of the failure ledger's withdrawn runs and blocked outputs (failed_inputs.REFUSAL), read as they are: failed_inputs.load() would write to it."""
     import failed_inputs
     try:
         records = json.loads(failed_inputs.LEDGER.read_text()).get("annotate", {})
-        return {pid: rec for pid, rec in records.items() if "puzzle" in rec and failed_inputs.withdrawn("annotate", rec)}
+        return {pid: rec for pid, rec in records.items()
+                if "puzzle" in rec and (failed_inputs.withdrawn("annotate", rec) or rec.get("reason") == failed_inputs.REFUSAL)}
     except (OSError, ValueError, AttributeError):
         return {}
 
@@ -1012,7 +1015,7 @@ def pick_many(batch, most, size, queue):
 
 
 RESTING = f"sent {TRIES} times or more this week with nothing landed: the cloud's again a day after the last"
-WITHDREW = "its last run withdrew its work, and the puzzle is as it was: queued again when it changes or is cleared"
+WITHDREW = "its last run withdrew its work or had its output blocked, and the puzzle is as it was: queued again when it changes or is cleared"
 
 
 def count(queue):
@@ -1823,6 +1826,16 @@ def fetch_batch(batch):
         f"+refs/heads/{BRANCH}{batch}:{REF + batch}", "refs/heads/master")
 
 
+def record_blocked(pid):
+    """The ledger row a run at home leaves for a run whose output the content filter blocked
+    (prereset_backfill.sh drop_failed): under annotate, and for a bag under its first puzzle alone."""
+    import failed_inputs
+    # stdout is a pick's ids. An exit is record's refusal to charge the puzzle (the media disk is gone).
+    with contextlib.redirect_stdout(sys.stderr), contextlib.suppress(SystemExit):
+        failed_inputs.cmd_record(argparse.Namespace(kind="annotate", id=pid, reason=failed_inputs.BLOCKED.pattern,
+                                                    judged=False, hold=False, withdrawn=False))
+
+
 def take_result(batch, job, listed, read, left=None):
     """One pushed result home, or its puzzles back in the queue. Returns what became of it. `left` is why a GitHub
     runner left it to home ("" when it never looked): it is on the log as back since the runner was given it. `read` gives a blob's bytes."""
@@ -1836,16 +1849,26 @@ def take_result(batch, job, listed, read, left=None):
             raise Refused(f"{len(listed)} files")
         files = read_result(job, {rel: (mode, read(blob) if mode.startswith("100") else b"")
                                   for rel, (mode, blob) in listed.items()})
-        # A limit or the network ended the run: no verdict on the puzzle.
-        if files["rc"].strip() != b"0" and failed_inputs.TRANSIENT.search(files.get("log", b"").decode("utf-8", "replace")):
-            why = CUT_OFF
+        if files["rc"].strip() != b"0":
+            output = files.get("log", b"").decode("utf-8", "replace")
+            # The run's last words, kept here: its branch, with its log, is deleted hours later.
+            log("ended", batch, ids[0], rc=files["rc"].decode("ascii", "replace").strip(),
+                said="\n".join([line for line in output.splitlines() if line.strip()][-8:])[-1500:])
+            # Blocked output is the item's and would be blocked again. Else a limit or the network ended the
+            # run: no verdict on the puzzle.
+            if failed_inputs.BLOCKED.search(output):
+                why = failed_inputs.REFUSAL
+            elif failed_inputs.TRANSIENT.search(output):
+                why = CUT_OFF
     except Refused as e:
         why = f"refused: {e}"
     with locked():
         if not all(holds(p, batch) for p in ids):
             return "late: its lease had ended"
         if why:
-            if why == CUT_OFF:
+            if why == failed_inputs.REFUSAL:
+                record_blocked(ids[0])
+            if why in (CUT_OFF, failed_inputs.REFUSAL):
                 keep_cut_off(job, files)
             _give_back(batch, ids, why)
             return why

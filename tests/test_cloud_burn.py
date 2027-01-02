@@ -1425,6 +1425,30 @@ class Poll(Origin):
             self.assertEqual(cb.Whose().resting("times-1"), n + 1 >= cb.TRIES)
         self.assertEqual((cb.root() / "again").read_text().split(), ["times-1", "times-2"] * (cb.TRIES + 1))
 
+    def test_blocked_output_is_a_refusal_and_not_a_cut_off_run(self):
+        words = b"x" * 9 + b"\nAPI Error: Output blocked by content filtering policy\n"
+        blocked = result(rc=b"1", log=words, fill__json=None, ann__json=None)
+        jobs = [solve("times-1"), hints("times-2", "times-3"), solve("times-4")]
+        cut = result(rc=b"1", log=b"API Error: 529 overloaded", fill__json=None, ann__json=None)
+        self.lend("batch-a", jobs=jobs)
+        said = []
+        with mock.patch.object(failed_inputs, "input_hash", lambda pid, held=None: "as it is"), \
+             mock.patch.object(failed_inputs, "committed", lambda pid: None), \
+             mock.patch.object(failed_inputs, "code_version", lambda *a: "code"):
+            for job, files in zip(jobs, (blocked, blocked, cut)):
+                said.append(cb.take_result("batch-a", job, files, lambda blob: blob))
+            self.assertEqual(said, [failed_inputs.REFUSAL, failed_inputs.REFUSAL, cb.CUT_OFF])
+            rows = json.loads(failed_inputs.LEDGER.read_text())["annotate"]
+            # A bag under its first puzzle alone, as at home.
+            self.assertEqual({p: r["reason"] for p, r in rows.items()},
+                             dict.fromkeys(("times-1", "times-2"), failed_inputs.REFUSAL))
+            whose = cb.Whose()
+            self.assertEqual([whose.known(p) for p in ("times-1", "times-2")], [cb.WITHDREW] * 2)
+            self.assertNotEqual(whose.known("times-4"), cb.WITHDREW)
+        ended = {r["id"]: r["said"] for r in cb.log_rows() if r["event"] == "ended"}
+        self.assertIn("content filtering policy", ended["times-1"])
+        self.assertIn("529 overloaded", ended["times-4"])
+
     def test_a_changed_file_or_a_clear_by_hand_ends_the_rest(self):
         resting = lambda: cb.Whose().resting("times-1")
         clear = lambda *more: failed_inputs.cmd_clear(argparse.Namespace(
