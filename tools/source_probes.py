@@ -319,6 +319,21 @@ LETTER_COUNT = re.compile(r"\(\d[\d\s,'\u2019-]*\)")
 MIN_CLUES = 10
 
 
+#: A post is written up to about this long after its puzzle's block: a prize puzzle's waits for the closing date.
+POST_LAG_DAYS = 180
+
+
+def posted_late(target, post):
+    """Whether `post` is dated long after the block's print dates: its title has another puzzle's number by a slip
+    (fifteensquared's post of 19 Oct 2014 titled "Azed 2120" is No 2210's, of 12 Oct 2014; 2120 is January 2013's)."""
+    import datetime
+    last = (target.dates or (None,))[-1]
+    if not last or not post.get("date"):
+        return False
+    days = datetime.date.fromisoformat(post["date"][:10]) - datetime.date.fromisoformat(str(last))
+    return days.days > POST_LAG_DAYS
+
+
 def wp_judge(probe, target, ask, reply):
     if reply.status != 200:
         return Verdict("error", [f"HTTP {reply.status}"])
@@ -332,8 +347,11 @@ def wp_judge(probe, target, ask, reply):
     held = cached_post_ids(blog)
     fresh = [p for p in found if p.get("id") not in held]
     printed = [p for p in fresh if len(LETTER_COUNT.findall(_plain(p["content"]["rendered"]))) >= MIN_CLUES]
+    own = [p for p in printed if not posted_late(target, p)]
+    if own:
+        return Verdict("hit", [p["link"] for p in own[:3]], "fan-blog", (n,))
     if printed:
-        return Verdict("hit", [p["link"] for p in printed[:3]], "fan-blog", (n,))
+        return Verdict("candidate", [f"No {n}: {p['link']} is dated {p['date'][:10]}, long after it" for p in printed[:3]])
     if fresh:
         return Verdict("miss", [f"No {n}: {p['link']} prints no clues" for p in fresh[:3]])
     if found:
@@ -439,7 +457,7 @@ PROBES = [
            host="web.archive.org"),
     _probe("arquivo_cdx", "memento_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge, host="arquivo.pt"),
     *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host,
-             v=5)
+             v=6)
       for name, (host, year) in BLOGS.items()],
     _probe("web_search_numbered", "web_search", None, (1900, 2030), 180, search_asks, search_judge, browser=True),
     _probe("web_search_setters", "web_search", tuple(SETTERS), (1900, 2030), 365, search_asks, search_judge,

@@ -225,6 +225,11 @@ false_posts = titled("Financial Times 17,737     MUDD", "Cryptic crossword No 27
 check(wp.judge(wp, jumbo, sp.Ask("Times Jumbo 737", "u", "http"), sp.Reply(200, false_posts)).status == "miss", "false posts")
 v = wp.judge(wp, jumbo, sp.Ask("Times Jumbo 737", "u", "http"), sp.Reply(200, titled("Times Jumbo Cryptic 737 by Mudd")))
 check(v.status == "hit" and v.keys == (737,), v)
+# A post dated long after the block is another puzzle's, its number mistyped: a lead to look at, no hit.
+for day, status in (("2012-03-01T09:00:00", "hit"), ("2013-08-01T09:00:00", "candidate")):
+    dated = json.dumps([{**json.loads(titled("Times Jumbo Cryptic 737 by Mudd"))[0], "date": day}])
+    v = wp.judge(wp, jumbo, sp.Ask("Times Jumbo 737", "u", "http"), sp.Reply(200, dated))
+    check(v.status == status, (day, v))
 daily = sp.Target("times", 27700, 27799, "numbers", ("2019-01-01", "2019-12-31"))
 check(wp.judge(wp, daily, sp.Ask("Times 737", "u", "http"), sp.Reply(200, titled("Times 27,737 by Mudd"))).status == "miss", "737 is not 27,737")
 check(wp.judge(wp, daily, sp.Ask("Times 27737", "u", "http"), sp.Reply(200, titled("Times 27,737 by Mudd"))).status == "hit", "27,737")
