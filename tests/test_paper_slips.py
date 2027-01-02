@@ -1,6 +1,6 @@
 """The paper's own slips that two typings of a page prove: one count its light does not fill, and a linked head printed with
 a space for its comma."""
-import _path  # noqa: F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 import _calls
 import file_typed_pages as typed
 import settled_grid
