@@ -59,6 +59,14 @@ def orphans(white, cols, rows):
     return sorted((c for c in white if (cols - 1 - c[0], rows - 1 - c[1]) not in white), key=lambda c: (c[1], c[0]))
 
 
+def lopsided(puzzle, white, cols, rows):
+    """orphans() of the grid; of a grid that is several diagrams (`numberedParts`), each diagram's own."""
+    parts = puzzle.get("numberedParts") or [{"x": 0, "y": 0, "cols": cols, "rows": rows}]
+    return [(x + p["x"], y + p["y"]) for p in parts
+            for x, y in orphans({(x - p["x"], y - p["y"]) for x, y in white
+                                 if 0 <= x - p["x"] < p["cols"] and 0 <= y - p["y"] < p["rows"]}, p["cols"], p["rows"])]
+
+
 def in_scope(puzzle):
     """Whether the half-turn rule is one this puzzle's grid is held to."""
     if puzzle.get("bars") or puzzle.get("unclued") or not puzzle.get("entries") or not puzzle.get("dimensions"):
@@ -82,7 +90,7 @@ def grid_of(puzzle):
 def symmetric(puzzle):
     """Whether this is a blocked grid that is in fact half-turn symmetric."""
     grid = grid_of(puzzle)
-    return bool(grid) and not puzzle.get("bars") and not orphans(grid[2], grid[0], grid[1])
+    return bool(grid) and not puzzle.get("bars") and not lopsided(puzzle, grid[2], grid[0], grid[1])
 
 
 def carry(old, puzzle, record=None):
@@ -105,7 +113,7 @@ def broken(puzzle):
     if not in_scope(puzzle):
         return []
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    return orphans(white_of(puzzle["entries"], cols, rows), cols, rows)
+    return lopsided(puzzle, white_of(puzzle["entries"], cols, rows), cols, rows)
 
 
 def held(puzzle):
@@ -175,6 +183,8 @@ def mend(puzzle):
     bad = broken(puzzle)
     if not bad:
         return None, "its grid is half-turn symmetric or not held to it"
+    if puzzle.get("numberedParts"):
+        return None, "its grid is several diagrams, each numbered on its own"
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     entries = puzzle["entries"]
     if not all(isinstance(e.get("number"), int) for e in entries):

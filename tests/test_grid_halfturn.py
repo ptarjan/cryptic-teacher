@@ -35,6 +35,14 @@ check("barred is not held", None, g.held(puzzle(CUT, bars=["x"])))
 check("a series that prints asymmetric grids", None, g.held(puzzle(CUT, pid="cyclops-9")))
 check("a feed's own grid", None, g.held(puzzle(CUT, by="tools/fetch_telegraph.py")))
 
+# Two diagrams side by side, the second smaller: each is held to its own half-turn, not the pair's.
+SMALL = [entry(1, "across", 6, 0, 3), entry(2, "across", 6, 2, 3), entry(1, "down", 6, 0, 3), entry(3, "down", 8, 0, 3)]
+PAIR = {"dimensions": {"cols": 9, "rows": 5}, "numberedParts": [{"name": "L", "x": 0, "y": 0, "cols": 5, "rows": 5},
+                                                                 {"name": "S", "x": 6, "y": 0, "cols": 3, "rows": 3}]}
+check("two symmetric diagrams are not held", None, g.held(puzzle(FULL + SMALL, **PAIR)))
+check("a cut diagram of two is held", True, bool(g.held(puzzle(CUT + SMALL, **PAIR))))
+check("nor is it mended by one numbering", None, g.mend(puzzle(CUT + SMALL, **PAIR))[0])
+
 # The partner lights print their counts: blackening the orphans would break them, so the completion is the one fix.
 new, why = g.mend(puzzle(CUT))
 check("mend", None, why)
