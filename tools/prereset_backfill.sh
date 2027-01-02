@@ -475,7 +475,8 @@ WORK_SEEN="$RUNS/.work_seen"
 WORK_POLL_SECS=120       # how often origin is asked
 WORK_MIN_SECS=600        # the backlog (40 s of planning) is not read again within this long
 WORK_CHECK_US=0
-work_read() { [ "$DRY_RUN" = 1 ] || git rev-parse origin/master >"$WORK_SEEN" 2>/dev/null || true; }
+# HEAD, never origin/master: the backlog is read from this tree, and what origin has past it is still unread.
+work_read() { [ "$DRY_RUN" = 1 ] || git rev-parse HEAD >"$WORK_SEEN" 2>/dev/null || true; }
 new_work() {
   local since
   since=$(cat "$WORK_SEEN" 2>/dev/null) && [ -n "$since" ] || return 1
@@ -3141,6 +3142,7 @@ SHAPE_SWEPT=0
 SHAPE_RULE_OF=()
 unset CT_BLOG_RECHECK CT_BACKFILL_FIELD   # an Annotate bag takes no blog or field clue it was not sent
 echo "=== round $BURN_ROUND: back to the un-annotated backlog ==="
+sync_wave   # the puzzles filed and released during the last round are only on origin until the tree moves
 read_annotate_backlog
 POOL_PHASE=annotate
 done
