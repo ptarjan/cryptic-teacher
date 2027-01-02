@@ -132,6 +132,12 @@ check("with the full stop each ends in", "", said(LISTED, 0, "21 + 16 + 15 + 14 
 check("and are held as tightly", [True] * 3, [want in said(p, 0, text) for p, want, text in (
     (LISTED, "right side", "21 + 16 + 15 + 14 = 67"), (LISTED, "in order", "16 + 21 + 15 + 14 = 66"),
     (with_answer(LISTED, 0, "UPAN"), "add to 52", "21 + 16 + 1 + 14 = 66"))])
+FOR_EACH = ("the number for each word being the sum of the positional numbers of its letters in the alphabet "
+            "(A=1, . . ., Z=26: the clue to ABBA would be 6, and to YUNX 84")
+check("and so worded, of the words clued by numbers alone", [], sums.page_faults({**LISTED, "preamble": FOR_EACH + ".).", "sums": {"in": "total", "words": FOR_EACH}}))
+placed = with_answer(LISTED, 0, "UPON")
+placed["entries"][0]["clue"]["text"] = "=1-25=66;"
+check("a total printed after the squares of its word", "", said(placed, 0, "21 + 16 + 15 + 14 = 66"))
 check("a number that is not said to be such a sum is none", 1, len(sums.page_faults({**LISTED, "sums": {"in": "total", "words": "Each word is clued by a number"}})))
 check("a long dash is a minus", "O + ROSE - EBON = ENA", sums.clue_reading(CODE, CODE["entries"][2]["clue"]["text"], "ENA"))
 for what, more in (("a code with no key", {}), ("a key with a letter twice", {"key": "SOLVERMATCHDBUNS"})):

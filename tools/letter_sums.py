@@ -39,6 +39,7 @@ SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:
                               re.DOTALL),
         "total": re.compile(r"(?i)(?:\bare the numerical totals of the letters in each word\b"
                             r"|\beach word is clued by a number, which is the sum of the positional numbers of its letters in the alphabet\b"
+                            r"|\bthe number for each word being the sum of the positional numbers of its letters in the alphabet\b"
                             r"|\bthe resulting number represents the sum of the positional numbers of its letters\b"
                             r"|\blights have been clued by summation\b)"
                             r".*\bA\s*=?\s*1\b.*\bZ\s*=?\s*26\b", re.DOTALL),
@@ -452,13 +453,19 @@ def total(word):
 ALPHABETICAL = re.compile(r"(?i)\blights have been clued in alphabetical order\b")
 
 
+def _number(clue):
+    """The total a clue line prints, in figures, or None: "66.", and "=1-25=34;" after the squares its word runs between (Listener 916)."""
+    said = re.fullmatch(r"(?:=(?:\d+-\d+=)?)?(\d+)\s*[.;]?", clue.replace(",", "").strip())
+    return int(said[1]) if said else None
+
+
 def loose_faults(puzzle):
     """What is wrong with the answers of a "total" page whose clues name no light: each comes to its clue, and they stand in the order of
     the alphabet where the preamble says so."""
     lines = [((item.get("clue") or {}).get("text") or "", az_letters.letters(item["solution"]))
              for item in puzzle.get("offGrid") or () if item.get("solution")]
     out = [f"{KEY}: the letters of {answer} come to {total(answer)}, and its clue is {clue}" for clue, answer in lines
-           if re.fullmatch(r"\d+\.?", clue.strip()) and total(answer) != int(clue.strip(" ."))]
+           if _number(clue) not in (None, total(answer))]
     if ALPHABETICAL.search(" ".join(str(puzzle.get("preamble") or "").split())):
         out += [f"{KEY}: {after} stands after {before}, and the clues are in the order of the alphabet"
                 for (_, before), (_, after) in zip(lines, lines[1:]) if after < before]
@@ -558,10 +565,10 @@ def _letters_faults(kind, sum_, clue, answer):
     parts, values = leaves(sum_[1]), [value(ch) or 26 for ch in answer]
     if [f[1] for f in parts if f[0] == "int"] != values or len(parts) != len(values) or made(values) != work(sum_[1], {}):
         return [f"sum: the left side is the values of the answer's letters {done}, in order: {f' {sign} '.join(map(str, values))}"]
-    number = clue.replace(",", "").strip().removesuffix(".")    # "66.", as Listener 1119 ends its clues
-    if not number.isdigit() or sum_[2] != ("int", int(number)):
+    number = _number(clue)
+    if number is None or sum_[2] != ("int", number):
         return ["sum: the right side is the number the clue prints"]
-    return [] if made(values) == int(number) else [f"sum: not true: the letters of {answer} {comes} {made(values)}, never {clue}"]
+    return [] if made(values) == number else [f"sum: not true: the letters of {answer} {comes} {made(values)}, never {clue}"]
 
 
 def product_reading(clue, answer):

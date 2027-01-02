@@ -1612,6 +1612,11 @@ STANDS = {
     # newspaper page changes, and the filed puzzles it moves were rewritten with the edit. Reasoned, not measured on kept results.
     "a879ad98d20062dc": "6e79ef1dde103e84",  # the readKey: laptop_ocr.read_key, warm_first
     "382b5388becbad1c": "de9b4a56c3bf1aa4",  # file_gale_listener's join_key
+    # letter_sums reads the total of a light's letters in one more wording and after the squares a word runs between (Listener
+    # 916): asked only of a puzzle with `sums`, which a person files. So no read or join changes. Reasoned, not measured on kept
+    # results. The keys stood as are those computed on master before the edit.
+    "6142d0cbe09eead2": "07a638727360b028",  # the readKey: laptop_ocr.read_key, warm_first
+    "7114cc527b9064c3": "87f536144410d0c5",  # file_gale_listener's join_key
 }
 
 
