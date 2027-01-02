@@ -267,6 +267,18 @@ class Ledger(t.Origin):
         self.git("push", "-q", "-f", "origin", f"{new}:refs/heads/{branch}")
         self.assertAlmostEqual(cl.read()[0]["batch-a"]["done"]["times-1"]["at"], time.time(), delta=60)
 
+    def test_one_sent_back_to_be_solved_is_said_to_be(self):
+        self.offered("batch-a", "times-1", "times-2")
+        self.push("batch-a", {p: t.result(base=self.base) for p in ("times-1", "times-2")})
+        for sub, names in (("passed", ("times-1", "times-2")), ("reopened", ("times-2",))):
+            (self.dir / "turn" / sub).mkdir(parents=True)
+            for name in names:
+                (self.dir / "turn" / sub / name).write_text(name + "\n")
+        new, branch, _ = cl.verdicts(self.dir / "turn").split()
+        self.git("push", "-q", "-f", "origin", f"{new}:refs/heads/{branch}")
+        cb.poll()
+        self.assertEqual((cb.root() / "published").read_text(), "times-1\ntimes-2 reopened\n")
+
     def test_home_lands_them_when_the_setting_goes_back(self):
         self.offered("batch-a", "times-1")
         self.push("batch-a", {"times-1": t.result(base=self.base)})

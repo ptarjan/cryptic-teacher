@@ -2176,7 +2176,7 @@ worker_commit_one() {   # id what partial verdict pending
 # failing, or cleared. $2 is "p" when clues were dropped to ship it.
 worker_settle() {   # id partial verdict pending
   if [ -n "$2" ] && [ "$3" = retry ]; then
-    worker_note_committed "$1" # Left unparked: the dropped clues are due, and the next pick is their tail.
+    : # Left unparked and unnoted: the dropped clues are due, and the next pick, their tail, is what --tighten records.
   elif [ -n "$4" ]; then
     worker_note_committed "$1"
     python3 tools/failed_inputs.py record annotate "$1" --judged --reason "$4" || true

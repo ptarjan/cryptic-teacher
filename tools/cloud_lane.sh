@@ -354,14 +354,19 @@ cloud_apply() {   # in kind id...
 # Puzzles a GitHub runner checked and published (tools/cloud_publish.sh; cloud_burn.py poll learns of them): what
 # their commit changes in the ledgers here, as worker_finish does for one committed here.
 cloud_published() {
-  local id
-  local -a ids=()
+  local id reopened
+  local -a ids=() clean=() back=()
   if [ ! -s "$CLOUD_DIR/.published" ]; then   # there when a stop came before the last ones were settled
     [ -s "$CLOUD_DIR/published" ] || return 0
     ( flock 7 && mv "$CLOUD_DIR/published" "$CLOUD_DIR/.published" ) 7>>"$CLOUD_DIR/lock" || return 0
   fi
-  mapfile -t ids <"$CLOUD_DIR/.published"
-  worker_settle_clean "${ids[@]}"
+  while read -r id reopened; do
+    ids+=("$id")
+    if [ -n "$reopened" ]; then back+=("$id"); else clean+=("$id"); fi
+  done <"$CLOUD_DIR/.published"
+  worker_settle_clean ${clean[@]+"${clean[@]}"}
+  # One sent back to be solved again is not finished: its next solve, not this, is what the closing --tighten records.
+  WORKER_COMMITTED_IDS="" worker_settle_clean ${back[@]+"${back[@]}"}
   for id in "${ids[@]}"; do pool_forget "$id"; done
   rm -f "$CLOUD_DIR/.published"
   echo "  [${ids[*]}] checked and published in the cloud"

@@ -523,11 +523,14 @@ wide=1
   [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
 rm -f "$CLOUD_DIR/pictures"; echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
 # --- published by a runner-----------------------------------------------------------
-worker_settle_clean() { echo "settled $*" >>"$d/calls"; }
+worker_settle_clean() { [ $# -eq 0 ] || echo "settled $*${WORKER_COMMITTED_IDS:+, noted}" >>"$d/calls"; }
 : >"$d/calls"
-printf '%s\n' "$P-7" "$P-8" >"$CLOUD_DIR/published"
+printf '%s\n' "$P-7" "$P-9 reopened" "$P-8" >"$CLOUD_DIR/published"
+WORKER_COMMITTED_IDS="$d/noted"
 cloud_tick 1 >/dev/null; cloud_tick 0 >/dev/null
-check "what a runner published is settled in the ledgers here, once" "settled $P-7 $P-8" "$(cat "$d/calls")"
+unset WORKER_COMMITTED_IDS
+check "what a runner published is settled here, once, one sent back to be solved not noted as finished" \
+  "settled $P-7 $P-8, noted"$'\n'"settled $P-9" "$(cat "$d/calls")"
 echo "9999999999 landed" >"$CLOUD_DIR/lease/$P-42"
 echo "9999999999 batch-z" >"$CLOUD_DIR/lease/$P-43"
 queue=(done "$P-41" "$P-42" "$P-43") at=1

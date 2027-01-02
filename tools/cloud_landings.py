@@ -12,7 +12,8 @@ so back to home takes effect at the next poll, for what is out as well.
     python3 tools/cloud_burn.py land [home|cloud]
 
 THE LEDGER is one commit without a parent on the branch BRANCH, holding FILE: {batch: {"jobs": [{ids, solve}], "until":
-epoch, "done": {a job's first id: {"what": "landed" or "home", "why", "reread", "at": when the runner said it}}}}. Home writes a batch in as it sends
+epoch, "done": {a job's first id: {"what": "landed" or "home", "why", "reread", "at": when the runner said it,
+"reopened": true when it went out with a doubted answer blanked}}}}. Home writes a batch in as it sends
 it, with the jobs it lent, so nothing else a session pushes is looked at. A job is settled by the first "what" written, and every
 write names the ledger it was made from (git's --force-with-lease), so of two at once one is refused and reads again. The
 runner writes "landed" in the same atomic push as the puzzles (tools/push_puzzle_commit.sh PUSH_WITH): a result is on
@@ -139,11 +140,12 @@ def change(edit):
     raise AssertionError("not reached")
 
 
-def settle(ledger, batch, lead, what, why="", reread=None, at=None):
+def settle(ledger, batch, lead, what, why="", reread=None, at=None, reopened=False):
     """Write what became of a job, unless that stands already. A batch the ledger lacks cannot be landed by the runner."""
     if batch in ledger:
         ledger[batch]["done"].setdefault(lead, {"what": what, **({"why": why[:300]} if why else {}),
-                                                **({"reread": reread} if reread else {}), **({"at": at} if at else {})})
+                                                **({"reread": reread} if reread else {}), **({"at": at} if at else {}),
+                                                **({"reopened": True} if reopened else {})})
 
 
 # --- home -----------------------------------------------------------------------
@@ -435,7 +437,8 @@ def verdicts(folder):
             if path.name in batch_of:
                 asks = Path(folder) / "reread" / path.name
                 settle(ledger, batch_of[path.name], path.name, what, path.read_text().strip() if what == "home" else "",
-                       json.loads(asks.read_text()) if what == "landed" and asks.exists() else None, at=int(time.time()))
+                       json.loads(asks.read_text()) if what == "landed" and asks.exists() else None, at=int(time.time()),
+                       reopened=what == "landed" and (Path(folder) / "reopened" / path.name).exists())
     return "" if json.dumps(ledger, sort_keys=True) == before else f"{commit(ledger)} {BRANCH} {was}"
 
 

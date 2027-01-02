@@ -1780,7 +1780,7 @@ def landed_there(batch, job, listed, said, read):
                 waits[pid] = blobs["base"].strip()
         _replace(root() / "landed.json", json.dumps(waits))
         with open(root() / "published", "a") as f:
-            f.writelines(pid + "\n" for pid in job["ids"])
+            f.writelines(pid + (" reopened" if said.get("reopened") else "") + "\n" for pid in job["ids"])
 
 
 def _landed_waits():
